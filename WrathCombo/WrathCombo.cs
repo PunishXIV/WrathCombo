@@ -141,12 +141,12 @@ public sealed partial class WrathCombo : IDalamudPlugin
         ActionRequestIPCProvider.ResetAllRequests();
         UpcomingPositionalHintService.Reset();
         CustomComboFunctions.CleanupExpiredLineOfSightCache();
-        TM.DelayNext(1000);
         TM.Enqueue(() =>
         {
             if (!Player.Available)
                 return false;
 
+            Service.ActionReplacer.UpdateFilteredCombos();
             P.ActionRetargeting.ClearCachedRetargets();
             if (onJobChange)
                 PvEFeatures.OpenToCurrentJob(true);
@@ -155,7 +155,6 @@ public sealed partial class WrathCombo : IDalamudPlugin
                 WrathOpener.CurrentOpener?.CacheReady = false;
                 WrathOpener.CurrentOpener?.ResetOpener(); //Clears opener values, just in case
                 WrathOpener.SelectOpener();
-                Service.ActionReplacer.UpdateFilteredCombos();
                 Svc.Framework.RunOnTick(Provider.BuildCachesAction());
                 P.IPCSearch.UpdateActiveJobPresets();
                 P.IPC.Leasing.SuspendLeases(CancellationReason.JobChanged);
