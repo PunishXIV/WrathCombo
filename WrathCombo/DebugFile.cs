@@ -914,7 +914,7 @@ public static class DebugFile
         AddLine($"Total Plugins Loaded: {plugins.Length}");
 
         AddLine("START PLUGIN LIST");
-        foreach (var plugin in plugins)
+        foreach (var plugin in plugins.OrderBy(x => x.Name))
         {
             AddLine($"- {plugin.InternalName} ({plugin.Name}) v{plugin.Version}");
         }

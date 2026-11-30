@@ -228,11 +228,9 @@ internal sealed class ActionReplacer : IDisposable
             };
         }).ToList();
 
-        var filteredCombos = FilteredCombos as CustomCombo[] ?? FilteredCombos.ToArray();
-
         Svc.Log.Debug(
-            $"Now running {filteredCombos.Length} combos\n" +
-            string.Join("\n", filteredCombos.Select(x => x.Preset.Attributes().Name)));
+            $"Now running {FilteredCombos.Count()} combos\n" +
+            string.Join("\n", FilteredCombos.Select(x => x.Preset.Attributes().Name)));
     }
 
     #endregion
