@@ -200,4 +200,403 @@ to prevent unexpected behavior and bugs.</value>
   <data name="Button_About" xml:space="preserve">
     <value>About</value>
   </data>
+  <data name="Button_Tutorials" xml:space="preserve">
+    <value>Tutorials</value>
+  </data>
+  <data name="Tutorials_Intro" xml:space="preserve">
+    <value>Guided walkthroughs of Wrath Combo. Pick one to start it; you can leave at any time.</value>
+  </data>
+  <data name="Tutorials_GettingStarted_Title" xml:space="preserve">
+    <value>Getting started</value>
+  </data>
+  <data name="Tutorials_GettingStarted_Description" xml:space="preserve">
+    <value>Simple and Advanced modes, and putting combos on your hotbar.</value>
+  </data>
+  <data name="Description_CustomActionsRotationButtons" xml:space="preserve">
+    <value>Stand-ins for Simple and Advanced combos</value>
+  </data>
+  <data name="Description_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>Buttons that control the plugin</value>
+  </data>
+  <data name="Button_CustomActions" xml:space="preserve">
+    <value>Custom Actions</value>
+  </data>
+  <data name="Label_CustomActionsRotationButtons" xml:space="preserve">
+    <value>Rotation Buttons</value>
+  </data>
+  <data name="Label_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>Utility Buttons</value>
+  </data>
+  <data name="Info_CustomActionsIntro" xml:space="preserve">
+    <value>This section contains a range of bespoke "Custom Actions" which can be used as replacements for either base action replacements or specific macros.</value>
+  </data>
+  <data name="Info_CustomActionsRotationButtons" xml:space="preserve">
+    <value>These buttons replace the need to replace actions for all features marked as either Simple or Advanced. Enable the type of combo you're wanting to use custom actions for, and drag the icon to your hotbar.
+
+This frees up the actions for manual use, for example, for downtime where you only want to use 1-2-3 combos, or for healers to always have access to basic healing actions.</value>
+  </data>
+  <data name="Info_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>These are buttons which serve to control the plugin in some way. Just drag the icon to your hotbar to use them.</value>
+  </data>
+  <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
+    <value>Don't Override Icons with Job Actions (drag action to hotbar again to take effect)</value>
+  </data>
+  <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
+    <value>This will hide all combo outputs on custom actions, leaving only these icons showing. This is not advised if you wish to see the real actions being output by the combos on your hotbar, and should only be used if you feel it's something you want.</value>
+  </data>
+  <data name="Palette_Hint" xml:space="preserve">
+    <value>Jump to a tab, job, setting or feature...</value>
+  </data>
+  <data name="Palette_Tab" xml:space="preserve">
+    <value>Tab</value>
+  </data>
+  <data name="Palette_Job" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="Palette_Feature" xml:space="preserve">
+    <value>Feature</value>
+  </data>
+  <data name="Ipc_Controlled" xml:space="preserve">
+    <value>Controlled</value>
+  </data>
+  <data name="Ipc_ControlledBy" xml:space="preserve">
+    <value>Controlled by {0}</value>
+  </data>
+  <data name="Ipc_IndicatorTooltip" xml:space="preserve">
+    <value>{0} is controlling this through IPC, so it can't be changed here.
+Use the X to revoke control and get it back.</value>
+  </data>
+  <data name="Ipc_IndicatorTooltipOpenJob" xml:space="preserve">
+    <value>{0} is controlling this job through IPC.
+Open the job to revoke control.</value>
+  </data>
+  <data name="Ipc_RevokeTooltip" xml:space="preserve">
+    <value>Revoke control from {0}</value>
+  </data>
+  <data name="Ipc_OptionTooltip" xml:space="preserve">
+    <value>Controlled by {0}, so this can't be changed here.
+Revoke control with the X on the "Controlled by" badge for this job, feature or Auto-Rotation.</value>
+  </data>
+  <data name="Palette_Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Tutorial_TakeTour" xml:space="preserve">
+    <value>Take basic tutorial</value>
+  </data>
+  <data name="Tutorial_NotNow" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Tutorial_NeverAsk" xml:space="preserve">
+    <value>Don't ask again</value>
+  </data>
+  <data name="Tutorial_Skip" xml:space="preserve">
+    <value>End tutorial</value>
+  </data>
+  <data name="Tutorial_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Tutorial_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Tutorial_Finish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="Tutorial_StepOf" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Tutorial_Offer_Title" xml:space="preserve">
+    <value>Welcome to Wrath Combo</value>
+  </data>
+  <data name="Tutorial_Offer_Body" xml:space="preserve">
+    <value>New here? A quick tour shows you how the plugin works and how to set up your first one-button rotation. It only takes a minute.</value>
+  </data>
+  <data name="Tutorial_Welcome_Title" xml:space="preserve">
+    <value>How Wrath Combo works</value>
+  </data>
+  <data name="Tutorial_Welcome_Body" xml:space="preserve">
+    <value>Wrath Combo condenses many actions into one button.
+
+When you turn on a feature, an action on your hotbar starts changing into whatever your job should use next: combo steps, cooldowns, buffs and more. You keep pressing the same button, and the plugin picks the right action each time.</value>
+  </data>
+  <data name="Tutorial_Simple_Title" xml:space="preserve">
+    <value>Simple Modes</value>
+  </data>
+  <data name="Tutorial_Simple_Body" xml:space="preserve">
+    <value>These are {0}'s Simple Modes: one-button rotations, one for single target and one for AoE. Turn one on and it handles that part of the rotation on a single button. {0} is just the example here: every job has its own Simple Modes, so regardless of what job you play you have access to a quick setup one-button rotation.</value>
+  </data>
+  <data name="Tutorial_Advanced_Title" xml:space="preserve">
+    <value>Advanced Modes</value>
+  </data>
+  <data name="Tutorial_Advanced_Body" xml:space="preserve">
+    <value>Advanced Modes are also one-button rotations, again one for single target and one for AoE. The only difference is customisation: they come with options to choose exactly which actions are used, and when.</value>
+  </data>
+  <data name="Tutorial_Drag_Title" xml:space="preserve">
+    <value>Put it on your hotbar</value>
+  </data>
+  <data name="Tutorial_Drag_Body" xml:space="preserve">
+    <value>This is the action the feature replaces. Drag the icon straight from this window onto your hotbar, then press that button in combat to use the rotation.</value>
+  </data>
+  <data name="Tutorial_Finish_Title" xml:space="preserve">
+    <value>You're all set</value>
+  </data>
+  <data name="Tutorial_Finish_Body" xml:space="preserve">
+    <value>That's the basics. You can take this tour again any time with /wrath tutorial, or from the "{0}" tab.</value>
+  </data>
+  <data name="Tutorial_Healing_Title" xml:space="preserve">
+    <value>One-button healing</value>
+  </data>
+  <data name="Tutorial_Healing_Body" xml:space="preserve">
+    <value>As a healer, you also get one-button healing: one for single-target heals and one for AoE heals. Like the damage rotations, they come in Simple and Advanced versions.</value>
+  </data>
+  <data name="Tutorials_AutoRotation_Title" xml:space="preserve">
+    <value>Auto-Rotation</value>
+  </data>
+  <data name="Tutorials_AutoRotation_Description" xml:space="preserve">
+    <value>Let Wrath play your rotation for you, and choose how it behaves.</value>
+  </data>
+  <data name="Tutorial_Auto_Feature_Title" xml:space="preserve">
+    <value>Add a feature to Auto-Rotation</value>
+  </data>
+  <data name="Tutorial_Auto_Feature_Body" xml:space="preserve">
+    <value>Auto-Rotation uses the actions from your features automatically, so you don't have to press their buttons yourself.
+
+First turn on the feature itself, here {0}'s "Simple Mode", then flip its "Auto-Mode" switch at the top of the card.
+
+Auto-Rotation only uses features with "Auto-Mode" on, and every job's one-button rotations have this switch.</value>
+  </data>
+  <data name="Tutorial_Auto_Enable_Title" xml:space="preserve">
+    <value>Turn Auto-Rotation on</value>
+  </data>
+  <data name="Tutorial_Auto_Enable_Body" xml:space="preserve">
+    <value>Next, switch Auto-Rotation itself on here with "{0}".
+
+You don't have to come back to this tab every time: you can also toggle it with the /wrath auto command, with the Auto-Rotation buttons on the "{1}" tab, or by left-clicking Wrath Combo in the server info bar.</value>
+  </data>
+  <data name="Tutorial_Auto_Combat_Title" xml:space="preserve">
+    <value>Combat Settings</value>
+  </data>
+  <data name="Tutorial_Auto_Combat_Body" xml:space="preserve">
+    <value>Now choose how Auto-Rotation behaves, starting with "{0}".
+
+"{1}" makes it wait until you're already in combat before it does anything. If you're playing in a group and it isn't your job to pull, leave this on so you don't pull enemies by accident.
+
+While it's on, the options under it let it act outside combat anyway: "{2}", "{3}" and "{4}". You can also set a "{5}".</value>
+  </data>
+  <data name="Tutorial_Auto_Damage_Title" xml:space="preserve">
+    <value>Damage Settings</value>
+  </data>
+  <data name="Tutorial_Auto_Damage_Body" xml:space="preserve">
+    <value>"{0}" control what Auto-Rotation attacks, and the most important one is the "{1}".
+
+"Manual" leaves targeting to you: it only attacks what you target. The other modes pick targets for you, such as "Lowest Current" HP, "Nearest" or "Tank Target". Hover the (?) to see every mode.
+
+In "Manual", two more options appear: "{2}" lets AoE attacks pick whichever target hits the most enemies (the other modes always do this), and "{3}" waits for you to pick a target first.</value>
+  </data>
+  <data name="Tutorial_Auto_Healing_Title" xml:space="preserve">
+    <value>Healing Settings</value>
+  </data>
+  <data name="Tutorial_Auto_Healing_Body" xml:space="preserve">
+    <value>"{0}" apply whenever you play a healer, so they're worth setting up even if you aren't one right now. A healer uses the "{1}" too, for when nobody needs healing.
+
+The "{2}" chooses who gets healed: "Manual" only heals the party member you target, and attacks instead if they don't need it. "Highest Current" and "Lowest Current" pick the party member with the highest or lowest HP%.</value>
+  </data>
+  <data name="Tutorial_Auto_Queue_Title" xml:space="preserve">
+    <value>Queue Window</value>
+  </data>
+  <data name="Tutorial_Auto_Queue_Body" xml:space="preserve">
+    <value>The "{0}" sets how long before your global cooldown finishes Auto-Rotation queues up its next weaponskill or spell.
+
+It's there so you can step in yourself: use an action before Auto-Rotation queues its own and yours goes off instead.
+
+A smaller window gives you more time to step in, and a larger one has Auto-Rotation queue its action sooner.</value>
+  </data>
+  <data name="Tutorial_Auto_Pauses_Title" xml:space="preserve">
+    <value>Pausing</value>
+  </data>
+  <data name="Tutorial_Auto_Pauses_Body" xml:space="preserve">
+    <value>These options make Auto-Rotation stop when acting would do more harm than good.
+
+"{0}" clears your target and stops using actions while you have a debuff that punishes you for acting, like {1} or {2}.
+
+"{3}" stops it using anything while there's no target, which stops self-targeted actions like {4}'s {5} being used when there's nothing to fight.</value>
+  </data>
+  <data name="Tutorial_Auto_DamageRange_Title" xml:space="preserve">
+    <value>AoE and Range</value>
+  </data>
+  <data name="Tutorial_Auto_DamageRange_Body" xml:space="preserve">
+    <value>"{0}" sets how many enemies must be in range before AoE attacks are used, for every role; set it to 0 to turn AoE attacks off.
+
+"{1}" limits how far away the automatic targeting modes look for enemies, and "{2}" lifts that limit during boss fights.</value>
+  </data>
+  <data name="Tutorial_Auto_DamagePriority_Title" xml:space="preserve">
+    <value>Target Priorities</value>
+  </data>
+  <data name="Tutorial_Auto_DamagePriority_Body" xml:space="preserve">
+    <value>These options decide which enemies to go for first: "{0}", "{1}" and "{2}", which follows the numbered markers on treasure map enemies.
+
+"{3}" goes for fresh enemies first, while "{4}" never starts a fight with something new. Only one of those last two can be on at a time.</value>
+  </data>
+  <data name="Tutorial_Auto_DamageIgnored_Title" xml:space="preserve">
+    <value>Hard Targeting and Ignored NPCs</value>
+  </data>
+  <data name="Tutorial_Auto_DamageIgnored_Body" xml:space="preserve">
+    <value>Auto-Rotation doesn't need to change your target to attack something, but "{0}" makes it target whatever it attacks, so you can see what it's doing.
+
+"{1}" are never picked by the automatic targeting modes, though you can still attack them yourself in "Manual". Target an enemy and use /wrath ignore to add it, or pick one here and press "{2}" to remove it.</value>
+  </data>
+  <data name="Tutorial_Auto_HealingThresholds_Title" xml:space="preserve">
+    <value>When to Heal</value>
+  </data>
+  <data name="Tutorial_Auto_HealingThresholds_Body" xml:space="preserve">
+    <value>The HP% thresholds set how low someone's HP must fall before a heal is used: "{0}", lower ones for targets that already have {1}, {2} or {3}, and "{4}".
+
+"{5}" counts shields as HP. "{6}" sets how many party members must need healing before an AoE heal is used (0 turns AoE heals off).
+
+"{7}" adds a short pause before healing; 1 to 2 seconds feels like a natural reaction.</value>
+  </data>
+  <data name="Tutorial_Auto_HealingRaise_Title" xml:space="preserve">
+    <value>Raising</value>
+  </data>
+  <data name="Tutorial_Auto_HealingRaise_Body" xml:space="preserve">
+    <value>"{0}" raises fallen party members.
+
+When it's on, more options appear: "{1}", "{2}" so you never hard-cast a raise, "{3}" to let those jobs raise too, and "{4}" to limit those two to raising healers and other raisers.</value>
+  </data>
+  <data name="Tutorial_Auto_HealingExtras_Title" xml:space="preserve">
+    <value>Extra Healer Options</value>
+  </data>
+  <data name="Tutorial_Auto_HealingExtras_Body" xml:space="preserve">
+    <value>"{0}" removes cleansable debuffs, after any healing that's needed.
+
+{1} can "{2}", moving it to whoever enemies are attacking, or only ever to tanks.
+
+You can also "{3}" before a pull, even with "{4}" on, and "{5}", which helps in healer quests.</value>
+  </data>
+  <data name="Tutorial_Auto_HealingMitigation_Title" xml:space="preserve">
+    <value>Raidwides and Tankbusters</value>
+  </data>
+  <data name="Tutorial_Auto_HealingMitigation_Body" xml:space="preserve">
+    <value>"{0}" makes healing target whoever is being healed, like the damage option does for attacks.
+
+"{1}" uses up to three actions before incoming party-wide damage to mitigate it or top everyone up, and "{2}" uses one before a tankbuster to protect its target.</value>
+  </data>
+  <data name="Tutorial_Auto_Finish_Title" xml:space="preserve">
+    <value>That's the end of the tutorial</value>
+  </data>
+  <data name="Tutorial_Auto_Finish_Body" xml:space="preserve">
+    <value>You now know how to add features to Auto-Rotation, turn it on, and set how it behaves.
+
+You can come back to the "{0}" tab to change these settings at any time, and take this tutorial again from the "{1}" tab.</value>
+  </data>
+  <data name="Tutorial_KeysHint" xml:space="preserve">
+    <value>Left/Right arrow keys or Space to move between steps, Esc to end the tutorial.</value>
+  </data>
+  <data name="Tutorials_CustomActions_Title" xml:space="preserve">
+    <value>Custom Actions</value>
+  </data>
+  <data name="Tutorials_CustomActions_Description" xml:space="preserve">
+    <value>One set of buttons for every job's combos, and buttons that control the plugin.</value>
+  </data>
+  <data name="Tutorial_CA_Intro_Title" xml:space="preserve">
+    <value>Custom Actions</value>
+  </data>
+  <data name="Tutorial_CA_Intro_Body" xml:space="preserve">
+    <value>Custom Actions are special buttons from Wrath Combo that you can put on your hotbar like any other action.
+
+There are two kinds: "{0}", which stand in for your Simple and Advanced combos, and "{1}", which control the plugin itself.</value>
+  </data>
+  <data name="Tutorial_CA_Rotation_Title" xml:space="preserve">
+    <value>Rotation Buttons</value>
+  </data>
+  <data name="Tutorial_CA_Rotation_Body" xml:space="preserve">
+    <value>There's a Rotation Button for each type of combo: "Single Target DPS", "AoE DPS", "Single Target Heals" and "AoE Heals".
+
+Once one is turned on, it replaces all the buttons that combos of that type replace, on every job. Instead of finding the right action to use for each job's combo, you put this one button on your hotbar.
+
+That also frees up the job's own actions to use by hand, for example a plain 1-2-3 combo during downtime, or basic heals for a healer. To add a Rotation Button to your hotbar, drag its icon straight from this window onto a hotbar slot, just like dragging an action from the game's own "{0}" window.</value>
+  </data>
+  <data name="Tutorial_CA_DemoOn_Title" xml:space="preserve">
+    <value>Let's try it</value>
+  </data>
+  <data name="Tutorial_CA_DemoOn_Body" xml:space="preserve">
+    <value>To show you what this does, we've turned on "Single Target DPS" for now. It'll be turned back off before the tutorial ends.</value>
+  </data>
+  <data name="Tutorial_CA_DemoReplaced_Title" xml:space="preserve">
+    <value>The feature now uses the custom action</value>
+  </data>
+  <data name="Tutorial_CA_DemoReplaced_Body" xml:space="preserve">
+    <value>This is {0}'s single-target "Simple Mode". The icon next to "{1}" has changed from the job's own action to the "Single Target DPS" custom action.
+
+That's now the button to put on your hotbar for this feature, and for every other single-target DPS combo on every job.</value>
+  </data>
+  <data name="Tutorial_CA_DemoOff_Title" xml:space="preserve">
+    <value>Turning it off</value>
+  </data>
+  <data name="Tutorial_CA_DemoOff_Body" xml:space="preserve">
+    <value>Now we've turned "Single Target DPS" back off.</value>
+  </data>
+  <data name="Tutorial_CA_DemoRestored_Title" xml:space="preserve">
+    <value>Back to the game's actions</value>
+  </data>
+  <data name="Tutorial_CA_DemoRestored_Body" xml:space="preserve">
+    <value>With it off, the feature replaces the job's regular game actions again, so those are what you'd put on your hotbar instead.</value>
+  </data>
+  <data name="Tutorial_CA_Icons_Title" xml:space="preserve">
+    <value>Showing the Next Action</value>
+  </data>
+  <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
+    <value>On your hotbar, a Rotation Button normally shows the icon of the action its combo will use next, just like any other combo button.
+
+"{0}" keeps the custom action's own icon showing instead. Most people will want this off so they can see what's coming. If you change it, drag the button onto your hotbar again for it to take effect.</value>
+  </data>
+  <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
+    <value>Utility Buttons</value>
+  </data>
+  <data name="Tutorial_CA_Utility_Body" xml:space="preserve">
+    <value>Utility Buttons control the plugin itself, such as turning Auto-Rotation on or off, or toggling it.
+
+Unlike Rotation Buttons, there's nothing to turn on here: they just work. Drag its icon straight from this window onto your hotbar, just like dragging an action from the game's own "{0}" window, then press it like any other action.</value>
+  </data>
+  <data name="Tutorial_CA_Finish_Title" xml:space="preserve">
+    <value>That's the end of the tutorial</value>
+  </data>
+  <data name="Tutorial_CA_Finish_Body" xml:space="preserve">
+    <value>You now know how Rotation Buttons let you use the same buttons for every job's combos, and how to put Utility Buttons on your hotbar.
+
+You can take this tutorial again from the "{0}" tab.</value>
+  </data>
+  <data name="Tutorial_CA_AlreadyOn_Title" xml:space="preserve">
+    <value>The feature uses the custom action</value>
+  </data>
+  <data name="Tutorial_CA_AlreadyOn_Body" xml:space="preserve">
+    <value>You already have "Single Target DPS" turned on, so here's what it does. This is {0}'s single-target "Simple Mode": the icon next to "{1}" is the "Single Target DPS" custom action instead of the job's own action.
+
+That's the button to put on your hotbar for this feature, and for every other single-target DPS combo on every job.</value>
+  </data>
+  <data name="Tutorials_New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Conflict_ClickPlugin" xml:space="preserve">
+    <value>Click to open this plugin in the plugin installer.</value>
+  </data>
+  <data name="Conflict_ClickSetting" xml:space="preserve">
+    <value>Click to go to this setting.</value>
+  </data>
+  <data name="Conflict_ClickDalamud" xml:space="preserve">
+    <value>Click to open Dalamud's Server Info Bar settings.</value>
+  </data>
+  <data name="Conflict_ClickGame" xml:space="preserve">
+    <value>Click to change this game setting for you.</value>
+  </data>
+  <data name="Tutorial_Small_Title" xml:space="preserve">
+    <value>Smaller features</value>
+  </data>
+  <data name="Tutorial_Small_Body" xml:space="preserve">
+    <value>Not everything has to be a whole rotation on one button. Further down the page are smaller features, like "{0}", that each condense just one part of {1}'s kit onto a button.
+
+They do less overall, so they're handy if you only want to tidy up some things and keep pressing the rest yourself. Turn on as many or as few as you like.</value>
+  </data>
+  <data name="Tutorial_TakeNamed" xml:space="preserve">
+    <value>Take the {0} tutorial</value>
+  </data>
 </root>

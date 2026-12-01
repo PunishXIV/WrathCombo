@@ -1,6 +1,7 @@
 ﻿#region
 
-using Dalamud.Interface.Colors;
+using Dalamud.Interface;
+using Dalamud.Interface.Utility.Raii;
 using ECommons.DalamudServices;
 using ECommons.ExcelServices;
 using ECommons.ImGuiMethods;
@@ -12,6 +13,8 @@ using System.Numerics;
 using WrathCombo.API.Attribute;
 using WrathCombo.API.Enum;
 using WrathCombo.Extensions;
+using WrathCombo.Resources.Localization.UI.MainWindow;
+using WrathCombo.Window;
 
 // ReSharper disable VariableHidesOuterVariable
 
@@ -246,31 +249,6 @@ public class UIHelper(Leasing leasing)
 
     #region Helper methods for the UI
 
-    #region Style Variables
-
-    private readonly Vector4 _backgroundColor = new(0.68f, 0.77f, 0.80f, 1);
-    private readonly Vector4 _hoverColor = new(0.84f, 0.92f, 0.96f, 1);
-    private readonly Vector4 _textColor = new(0.05f, 0.05f, 0.05f, 1);
-    private readonly Vector2 _padding = new(14f.Scale(), 2f);
-    private readonly Vector2 _spacing = new(0, 0);
-    private readonly float _rounding = 8f;
-
-    #endregion
-
-    #region Tooltips
-
-    private const string IndicatorTooltip =
-        "This option is controlled by another plugin.\n" +
-        "Click the X to revoke control.";
-
-    private const string OptionTooltip =
-        "This option is controlled by another plugin.\n" +
-        "There is a 'Controlled by:' label above this option,\n" +
-        "which lists the plugins controlling this option,\n" +
-        "and a 'X' button to revoke control.";
-
-    #endregion
-
     internal int ShowNumberOfLeasees() => _leasing.Registrations.Count;
 
     internal (string pluginName, int configurationsCount)[] ShowLeasees() =>
@@ -278,7 +256,73 @@ public class UIHelper(Leasing leasing)
             .Select(l => (l.PluginName, l.SetsLeased))
             .ToArray();
 
-    // Method to display the controlled indicator, which lists the plugins
+    #region Indicator pill
+
+    /// <summary>
+    ///     Resolves who controls the given target (exactly one of the
+    ///     arguments should be set), or null if nobody does.
+    /// </summary>
+    private string? ControllersOf(
+        bool? forAutoRotation = null,
+        Job? forJob = null,
+        Preset? forPreset = null,
+        string? forAutoRotationConfig = null)
+    {
+        try
+        {
+            if (forAutoRotation is not null)
+                return AutoRotationStateControlled()?.controllers;
+            if (forJob is { } job)
+                return JobControlled(job)?.controllers;
+            if (forPreset is { } preset)
+                return PresetControlled(preset)?.controllers;
+            if (forAutoRotationConfig is not null)
+                return AutoRotationConfigControlled(forAutoRotationConfig)?.controllers;
+        }
+        catch (Exception e)
+        {
+            Logging.Error("Error in UIHelper.\n" + e);
+        }
+
+        return null;
+    }
+
+    private static string PillText(string controllers, bool shortDisplay) =>
+        shortDisplay
+            ? MainWindowUI.Ipc_Controlled
+            : string.Format(MainWindowUI.Ipc_ControlledBy, controllers);
+
+    /// <summary>Height of the indicator pill, for vertically centring it.</summary>
+    internal static float IndicatorHeight =>
+        ImGui.GetTextLineHeight() + Theme.Px(4f) * 2f;
+
+    /// <summary>
+    ///     The width the indicator pill will take for a job, so a layout can
+    ///     reserve exactly that much room. Zero if the job isn't controlled.
+    /// </summary>
+    internal float IndicatorWidth(Job job, bool showX = true, bool shortDisplay = false) =>
+        ControllersOf(forJob: job) is { Length: > 0 } controllers
+            ? MeasurePill(PillText(controllers, shortDisplay), showX).Total
+            : 0f;
+
+    private static float PillGap => Theme.Px(Theme.Space.Xs + 2f);
+
+    private static (float Body, float Revoke, float Total) MeasurePill(string text, bool showX)
+    {
+        var padX = Theme.Px(Theme.Space.Sm);
+        Vector2 glyph;
+        using (ImRaii.PushFont(UiBuilder.IconFont))
+            glyph = ImGui.CalcTextSize(FontAwesomeIcon.Plug.ToIconString());
+        var body = padX + glyph.X + PillGap + ImGui.CalcTextSize(text).X + padX;
+        var revoke = showX ? IndicatorHeight : 0f;
+        return (body, revoke, body + revoke);
+    }
+
+    /// <summary>
+    ///     A rounded "plug  Controlled by X" pill in the info tone. With
+    ///     <paramref name="showX"/>, its right end is a revoke button that
+    ///     turns red on hover.
+    /// </summary>
     private bool ShowIPCControlledIndicator
     (bool? forAutoRotation = null,
         Job? forJob = null,
@@ -287,101 +331,163 @@ public class UIHelper(Leasing leasing)
         bool showX = true,
         bool shortDisplay = false)
     {
-        (string controllers, object state)? controlled = null;
-        var revokeID = "RevokeControl";
-
-        #region Bail if not needed
-
-        if (forAutoRotation is not null)
-        {
-            if ((controlled = AutoRotationStateControlled()) is null)
-                return false;
-            revokeID += "ar" + forAutoRotation;
-        }
-
-        if (forJob is Job job)
-        {
-            if ((controlled = JobControlled(job)) is null)
-                return false;
-            revokeID += "jb" + forJob;
-        }
-
-        if (forPreset is not null)
-        {
-            var check = PresetControlled((Preset)forPreset);
-            if (check is null)
-                return false;
-            controlled = (check.Value.controllers, check.Value.enabled);
-            revokeID += "pr" + forPreset;
-        }
-
-        if (forAutoRotationConfig is not null)
-        {
-            if ((controlled =
-                    AutoRotationConfigControlled(forAutoRotationConfig)) is null)
-                return false;
-            revokeID += "ac" + forAutoRotationConfig;
-        }
-
-        if (controlled is null)
+        var controllers = ControllersOf(
+            forAutoRotation, forJob, forPreset, forAutoRotationConfig);
+        if (string.IsNullOrEmpty(controllers))
             return false;
 
-        #endregion
+        var id = "ipcPill" + forAutoRotation + forJob + forPreset + forAutoRotationConfig;
+        var text = PillText(controllers, shortDisplay);
+        var (bodyWidth, revokeWidth, total) = MeasurePill(text, showX);
+        var height = IndicatorHeight;
+        var rounding = height / 2f;
+        var tone = Theme.Info;
 
-        revokeID += controlled.Value.controllers + controlled.Value.state;
+        var pos = ImGui.GetCursorScreenPos();
+        var draw = ImGui.GetWindowDrawList();
 
-        ImGui.BeginGroup();
-        ImGui.PushStyleColor(ImGuiCol.Button, _backgroundColor);
-        ImGui.PushStyleColor(ImGuiCol.Text, _textColor);
-        ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, _padding);
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, _rounding);
-        ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, _spacing);
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 0f);
+        ImGui.PushID(id);
 
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, _backgroundColor);
-        ImGui.PushStyleColor(ImGuiCol.ButtonActive, _backgroundColor);
-        var buttonText = shortDisplay
-            ? "Controlled"
-            : "Controlled by: " + controlled.Value.controllers;
-        ImGui.SmallButton(buttonText);
-        ImGui.PopStyleColor(2);
+        // Body: shows who is in control (hover for the details)
+        ImGui.InvisibleButton("##body", new Vector2(bodyWidth, height));
+        var bodyHovered = ImGui.IsItemHovered();
+
+        // Revoke segment
+        var revokeHovered = false;
+        var revokeFocused = false;
+        if (showX)
+        {
+            ImGui.SameLine(0, 0);
+            if (ImGui.InvisibleButton("##revoke", new Vector2(revokeWidth, height)))
+                RevokeControl(controllers);
+            revokeHovered = ImGui.IsItemHovered();
+            revokeFocused = Widgets.HasNavFocus();
+        }
+
+        var end = pos + new Vector2(total, height);
+        draw.AddRectFilled(pos, end, Theme.U32(Theme.WithAlpha(tone, 0.14f)), rounding);
+        draw.AddRect(pos, end, Theme.U32(Theme.WithAlpha(tone, 0.40f)), rounding,
+            ImDrawFlags.None, 1f);
+
+        var padX = Theme.Px(Theme.Space.Sm);
+        var glyph = FontAwesomeIcon.Plug.ToIconString();
+        Vector2 glyphSize;
+        using (ImRaii.PushFont(UiBuilder.IconFont))
+        {
+            glyphSize = ImGui.CalcTextSize(glyph);
+            draw.AddText(pos + new Vector2(padX, (height - glyphSize.Y) / 2f),
+                Theme.U32(tone), glyph);
+        }
+
+        var textSize = ImGui.CalcTextSize(text);
+        draw.AddText(pos + new Vector2(padX + glyphSize.X + PillGap, (height - textSize.Y) / 2f),
+            Theme.U32(Theme.Lerp(tone, Theme.Text, 0.35f)), text);
 
         if (showX)
         {
-            ImGui.SameLine();
+            var segMin = pos + new Vector2(bodyWidth, 0);
+            var hot = revokeHovered || revokeFocused;
+            var hoverT = Anim.ForItem(Anim.Hover, hot);
 
-            ImGui.PushStyleColor(ImGuiCol.ButtonHovered, _hoverColor);
-            ImGui.PushStyleColor(ImGuiCol.ButtonActive, _hoverColor);
-            ImGui.PushStyleColor(ImGuiCol.Text, _textColor);
-            ImGui.SetCursorPosX(ImGui.GetCursorPosX() - 12f.Scale());
-            if (ImGui.SmallButton("X###" + revokeID))
-                RevokeControl(controlled.Value.controllers);
-            ImGui.PopStyleColor(3);
+            // A hairline between the label and the revoke segment
+            draw.AddLine(segMin + new Vector2(0, Theme.Px(4f)),
+                segMin + new Vector2(0, height - Theme.Px(4f)),
+                Theme.U32(Theme.WithAlpha(tone, 0.40f)), 1f);
+            if (hoverT > 0f)
+                draw.AddRectFilled(segMin, end,
+                    Theme.U32(Theme.WithAlpha(Theme.Danger, 0.28f * hoverT)),
+                    rounding, ImDrawFlags.RoundCornersRight);
 
-            ImGui.PopStyleVar(4);
-            ImGui.PopStyleColor(2);
-            ImGui.EndGroup();
+            var x = FontAwesomeIcon.Times.ToIconString();
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+            {
+                var xSize = ImGui.CalcTextSize(x);
+                draw.AddText(segMin + (new Vector2(revokeWidth, height) - xSize) / 2f,
+                    Theme.U32(Theme.Lerp(tone, Theme.Danger, hoverT)), x);
+            }
 
-            if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(IndicatorTooltip);
+            if (revokeFocused)
+                Widgets.FocusRing(segMin, end, rounding);
+            if (hot)
+                ImGui.SetTooltip(string.Format(MainWindowUI.Ipc_RevokeTooltip, controllers));
         }
-        else
-        {
-            ImGui.PopStyleVar(4);
-            ImGui.PopStyleColor(2);
-            ImGui.EndGroup();
 
-            if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(
-                    IndicatorTooltip.Split("X")[0]
-                    + "Job to revoke control inside.");
-        }
+        ImGui.PopID();
+
+        if (bodyHovered)
+            ImGui.SetTooltip(string.Format(
+                showX ? MainWindowUI.Ipc_IndicatorTooltip : MainWindowUI.Ipc_IndicatorTooltipOpenJob,
+                controllers));
 
         return true;
     }
 
-    // Method to display a differently-styled and disabled checkbox if controlled
-    // ReSharper disable ConstantConditionalAccessQualifier
+    /// <summary>
+    ///     A small plug glyph on a job card, its top-right corner at
+    ///     <paramref name="topRight"/>, with the controllers in a tooltip.
+    /// </summary>
+    /// <returns>The glyph's width (0 if the job isn't controlled).</returns>
+    internal float DrawJobCardIndicator(Job job, Vector2 topRight, bool cardHovered)
+    {
+        if (ControllersOf(forJob: job) is not { Length: > 0 } controllers)
+            return 0f;
+
+        var glyph = FontAwesomeIcon.Plug.ToIconString();
+        Vector2 size;
+        using (ImRaii.PushFont(UiBuilder.IconFont))
+        {
+            size = ImGui.CalcTextSize(glyph);
+            ImGui.GetWindowDrawList().AddText(topRight - new Vector2(size.X, 0),
+                Theme.U32(Theme.Info), glyph);
+        }
+
+        var min = topRight - new Vector2(size.X + Theme.Px(4f), Theme.Px(4f));
+        var max = topRight + new Vector2(Theme.Px(4f), size.Y + Theme.Px(4f));
+        if (cardHovered && ImGui.IsMouseHoveringRect(min, max))
+            ImGui.SetTooltip(string.Format(MainWindowUI.Ipc_IndicatorTooltipOpenJob, controllers));
+
+        return size.X;
+    }
+
+    #endregion
+
+    #region Controlled inputs
+
+    // A controlled option is drawn as its normal control, disabled and showing
+    // the value the other plugin set, followed by a plug glyph. Hovering either
+    // explains who is in control and how to take it back.
+
+    /// <summary>
+    ///     The width <see cref="ControlledSuffix"/> adds after a preset's
+    ///     controls (enable / Auto-Mode) when the preset is controlled, so a
+    ///     right-aligned row can allow for it. Zero when it isn't controlled.
+    /// </summary>
+    internal float ControlledSuffixWidth(Preset preset)
+    {
+        if (ControllersOf(forPreset: preset) is not { Length: > 0 })
+            return 0f;
+
+        using (ImRaii.PushFont(UiBuilder.IconFont))
+            return Theme.Px(Theme.Space.Sm) +
+                   ImGui.CalcTextSize(FontAwesomeIcon.Plug.ToIconString()).X;
+    }
+
+    /// <summary>The plug glyph after a controlled control, and the shared tooltip.</summary>
+    private static void ControlledSuffix(string controllers)
+    {
+        var controlHovered = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled);
+
+        ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+        ImGui.AlignTextToFramePadding();
+        using (ImRaii.PushFont(UiBuilder.IconFont))
+        using (ImRaii.PushColor(ImGuiCol.Text, Theme.Info))
+            ImGui.TextUnformatted(FontAwesomeIcon.Plug.ToIconString());
+
+        if (controlHovered || ImGui.IsItemHovered())
+            ImGui.SetTooltip(string.Format(MainWindowUI.Ipc_OptionTooltip, controllers));
+    }
+
+    // Method to display a disabled toggle/checkbox holding the controlled value
     private bool ShowIPCControlledCheckbox
     (string label, ref bool backupVar,
         bool? forAutoRotation = null,
@@ -390,142 +496,62 @@ public class UIHelper(Leasing leasing)
         bool presetShowState = true,
         string? forAutoRotationConfig = null)
     {
-        bool DefaultUI(string label, ref bool backupVar)
-        {
-            return ImGui.Checkbox(label, ref backupVar);
-        }
+        // A preset's controls (enable and Auto-Mode) and the Auto-Rotation
+        // master switch are toggle switches; the other options are checkboxes
+        var asToggle = forPreset is not null || forAutoRotation is not null;
+
+        bool Control(string label, ref bool value) =>
+            asToggle
+                ? Widgets.ToggleSwitchLabeled(label, ref value)
+                : ImGui.Checkbox(label, ref value);
 
         (string controllers, bool state)? controlled = null;
-
-        #region Bail if not needed
-
         try
         {
             if (forAutoRotation is not null)
                 controlled = AutoRotationStateControlled();
-            if (forJob is Job job)
+            if (forJob is { } job)
                 controlled = JobControlled(job);
-            if (forPreset is not null)
-            {
-                var check =
-                    PresetControlled((Preset)forPreset);
-                if (check is null)
-                    controlled = null;
-                else
-                {
-                    controlled = presetShowState
-                        ? (check?.controllers ?? "", check?.enabled ?? false)
-                        : (check?.controllers ?? "", check?.autoMode ?? false);
-                }
-            }
-
-            if (forAutoRotationConfig is not null)
-            {
-                var check = AutoRotationConfigControlled(forAutoRotationConfig);
-                if (check is null)
-                    controlled = null;
-                else
-                    controlled = (check.Value.controllers, check.Value.state == 1);
-            }
-
-            if (controlled is null)
-            {
-                return DefaultUI(label, ref backupVar);
-            }
+            if (forPreset is { } preset && PresetControlled(preset) is { } check)
+                controlled = (check.controllers,
+                    presetShowState ? check.enabled : check.autoMode);
+            if (forAutoRotationConfig is not null &&
+                AutoRotationConfigControlled(forAutoRotationConfig) is { } config)
+                controlled = (config.controllers, config.state == 1);
         }
         catch (Exception e)
         {
             Logging.Error("Error in UIHelper.\n" + e);
-            return DefaultUI(label, ref backupVar);
+            controlled = null;
         }
 
-        #endregion
+        if (controlled is not { } c || string.IsNullOrEmpty(c.controllers))
+            return Control(label, ref backupVar);
 
-        ImGui.BeginGroup();
-        ImGui.PushStyleColor(ImGuiCol.FrameBg, _backgroundColor);
-        ImGui.PushStyleColor(ImGuiCol.CheckMark, _textColor);
+        var shown = c.state;
+        using (ImRaii.Disabled())
+            Control(label, ref shown);
+        ControlledSuffix(c.controllers);
 
-        ImGui.BeginDisabled();
-        var hold = false;
-        var _ = controlled.Value.state;
-        if (forPreset is null)
-        {
-            ImGui.Checkbox("", ref _);
-        }
-        else if (label.StartsWith('#'))
-            hold = ImGui.Checkbox(label, ref _);
-        else
-            hold = ImGui.Checkbox("", ref _);
-
-        ImGui.EndDisabled();
-        ImGui.SameLine();
-
-        if (forPreset is null)
-            ImGui.TextColoredWrapped(ImGuiColors.DalamudGrey, label.Split('#')[0]);
-        else
-            ImGui.TextColoredWrapped(ImGuiColors.DalamudGrey,
-                label.Contains("Auto") ? "" : label.Split('#')[0]);
-
-        ImGui.PopStyleColor(2);
-        ImGui.EndGroup();
-
-        if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(OptionTooltip);
-
-        return hold;
+        return false;
     }
 
     private bool ShowIPCControlledSlider
         (string label, ref int backupVar, string? forAutoRotationConfig = null)
     {
-        bool DefaultUI(string label, ref int backupVar)
+        static bool Control(string label, ref int value)
         {
             ImGuiEx.SetNextItemWidthScaled(200);
-            return ImGuiEx.SliderInt(
-                label, ref backupVar, 1, 99, "%d%%");
+            return ImGuiEx.SliderInt(label, ref value, 1, 99, "%d%%");
         }
 
-        (string controllers, int state)? controlled = null;
+        if (forAutoRotationConfig is null ||
+            !TryGetConfig(forAutoRotationConfig, out var controllers, out var state))
+            return Control(label, ref backupVar);
 
-        #region Bail if not needed
-
-        try
-        {
-            if (forAutoRotationConfig is not null)
-                controlled = AutoRotationConfigControlled(forAutoRotationConfig);
-
-            if (controlled is null)
-            {
-                return DefaultUI(label, ref backupVar);
-            }
-        }
-        catch (Exception e)
-        {
-            Logging.Error("Error in UIHelper.\n" + e.Message);
-            return DefaultUI(label, ref backupVar);
-        }
-
-        #endregion
-
-        ImGui.BeginGroup();
-        ImGui.PushStyleColor(ImGuiCol.FrameBg, _backgroundColor);
-        ImGui.PushStyleColor(ImGuiCol.Text, _textColor);
-        ImGui.PushStyleColor(ImGuiCol.SliderGrab, _backgroundColor);
-
-        var _ = controlled.Value.state;
-        ImGui.BeginDisabled();
-        ImGuiEx.SetNextItemWidthScaled(200);
-        ImGuiEx.SliderInt("", ref _, 1, 99, "%d%%");
-        ImGui.EndDisabled();
-
-        ImGui.SameLine();
-        ImGui.TextColoredWrapped(ImGuiColors.DalamudGrey, label);
-
-        ImGui.PopStyleColor(3);
-        ImGui.EndGroup();
-
-        if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(OptionTooltip);
+        using (ImRaii.Disabled())
+            Control(label, ref state);
+        ControlledSuffix(controllers);
 
         return false;
     }
@@ -535,61 +561,26 @@ public class UIHelper(Leasing leasing)
         ref DPSRotationMode dpsVar, ref HealerRotationMode healVar,
         string? forAutoRotationConfig = null)
     {
-        bool DefaultUI
-        (string label, bool useDPSVar,
-            ref DPSRotationMode dpsVar,
-            ref HealerRotationMode healVar)
-        {
+        if (forAutoRotationConfig is null ||
+            !TryGetConfig(forAutoRotationConfig, out var controllers, out var state))
             return useDPSVar
                 ? ImGuiEx.EnumCombo(label, ref dpsVar)
                 : ImGuiEx.EnumCombo(label, ref healVar);
-        }
 
-        (string controller, int state)? controlled = null;
-
-        #region Bail if not needed
-
-        try
+        using (ImRaii.Disabled())
         {
-            if (forAutoRotationConfig is not null)
-                controlled = AutoRotationConfigControlled(forAutoRotationConfig);
-
-            if (controlled is null)
+            if (useDPSVar)
             {
-                return DefaultUI(label, useDPSVar, ref dpsVar, ref healVar);
+                var shown = (DPSRotationMode)state;
+                ImGuiEx.EnumCombo(label, ref shown);
+            }
+            else
+            {
+                var shown = (HealerRotationMode)state;
+                ImGuiEx.EnumCombo(label, ref shown);
             }
         }
-        catch (Exception e)
-        {
-            Logging.Error("Error in UIHelper.\n" + e.Message);
-            return DefaultUI(label, useDPSVar, ref dpsVar, ref healVar);
-        }
-
-        #endregion
-
-        ImGui.PushStyleColor(ImGuiCol.FrameBg, _backgroundColor);
-        ImGui.PushStyleColor(ImGuiCol.Text, _textColor);
-
-        var option = Enum.Parse<AutoRotationConfigOption>(forAutoRotationConfig!);
-        var valueType = option.GetType()
-            .GetField(option.ToString())
-            .GetCustomAttributes(typeof(ConfigValueTypeAttribute), false)
-            .Cast<ConfigValueTypeAttribute>()
-            .First().ValueType;
-        var value =
-            Enum.Parse(valueType, controlled.Value.state.ToString());
-        string valueString = value.ToString()!.Replace("_", " ");
-        string[] values = [valueString];
-
-        var _ = 0;
-        ImGui.BeginDisabled();
-        ImGui.Combo("", ref _, values, values.Length);
-        ImGui.EndDisabled();
-
-        ImGui.PopStyleColor(2);
-
-        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip(OptionTooltip);
+        ControlledSuffix(controllers);
 
         return false;
     }
@@ -597,50 +588,39 @@ public class UIHelper(Leasing leasing)
     private bool ShowIPCControlledNumberInput
         (string label, ref int? backupVar, string? forAutoRotationConfig = null)
     {
-        bool DefaultUI(string label, ref int? backupVar)
-        {
+        if (forAutoRotationConfig is null ||
+            !TryGetConfig(forAutoRotationConfig, out var controllers, out var state))
             return ImGuiEx.InputInt(100f.Scale(), label, ref backupVar);
-        }
 
-        (string controllers, int state)? controlled = null;
+        int? shown = state;
+        using (ImRaii.Disabled())
+            ImGuiEx.InputInt(100f.Scale(), label, ref shown);
+        ControlledSuffix(controllers);
 
-        #region Bail if not needed
+        return false;
+    }
 
+    /// <summary>The controllers and value of a controlled Auto-Rotation config.</summary>
+    private bool TryGetConfig(string configName, out string controllers, out int state)
+    {
+        controllers = string.Empty;
+        state = 0;
         try
         {
-            if (forAutoRotationConfig is not null)
-                controlled = AutoRotationConfigControlled(forAutoRotationConfig);
-
-            if (controlled is null)
-            {
-                return DefaultUI(label, ref backupVar);
-            }
+            if (AutoRotationConfigControlled(configName) is not { } c ||
+                string.IsNullOrEmpty(c.controllers))
+                return false;
+            (controllers, state) = c;
+            return true;
         }
         catch (Exception e)
         {
             Logging.Error("Error in UIHelper.\n" + e.Message);
-            return DefaultUI(label, ref backupVar);
+            return false;
         }
-
-        #endregion
-
-        ImGui.BeginGroup();
-        ImGui.PushStyleColor(ImGuiCol.FrameBg, _backgroundColor);
-        ImGui.PushStyleColor(ImGuiCol.TextDisabled, _textColor);
-
-        var _ = controlled?.state;
-        ImGui.BeginDisabled();
-        ImGuiEx.InputInt(100f.Scale(), label, ref _);
-        ImGui.EndDisabled();
-
-        ImGui.PopStyleColor(2);
-        ImGui.EndGroup();
-
-        if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(OptionTooltip);
-
-        return false;
     }
+
+    #endregion
 
     /// <summary>
     ///     Button click method for Indicator to cancel plugin control.

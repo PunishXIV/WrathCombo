@@ -1,6 +1,9 @@
 ﻿#region
 
+using Dalamud.Game.Config;
+using Dalamud.Interface;
 using Dalamud.Interface.Colors;
+using Dalamud.Interface.Utility.Raii;
 using ECommons;
 using ECommons.DalamudServices;
 using ECommons.ImGuiMethods;
@@ -26,34 +29,17 @@ namespace WrathCombo.Data.Conflicts;
 public static class ConflictingPlugins
 {
     /// <summary>
-    ///     Cache for <see cref="TryGetConflicts" /> results.
-    /// </summary>
-    private static Conflicts? _cachedConflicts;
-
-    /// <summary>
     ///     Gets all current conflicts.
     /// </summary>
     /// <param name="conflicts">
     ///     The output list of conflicts.
     /// </param>
-    /// <param name="forceRefresh">
-    ///     Whether to force a refresh of the conflicts, ignoring the cache.
-    /// </param>
     /// <returns>
     ///     Whether there are any conflicts at all.
     /// </returns>
-    public static bool TryGetConflicts
-        (out Conflicts conflicts, bool forceRefresh = false)
+    public static bool TryGetConflicts(out Conflicts conflicts)
     {
-        // Only check for new conflicts periodically, not refreshed on demand anyway
-        if (!EZ.Throttle("conflictCheck", TS.FromSeconds(1.5)) &&
-            _cachedConflicts is not null &&
-            !forceRefresh)
-        {
-            conflicts = _cachedConflicts;
-            return _cachedConflicts.ToArray().Length > 0;
-        }
-
+        // Worked out fresh every time, so the UI never shows stale conflicts
         conflicts = new Conflicts();
 
         // try/catch blocks are here for issues with the Conflict instantiations
@@ -135,7 +121,6 @@ public static class ConflictingPlugins
                 " " +
                 e.ToStringFull());
         }
-        _cachedConflicts = conflicts;
         return conflicts.ToArray().Length > 0;
     }
 
@@ -143,10 +128,14 @@ public static class ConflictingPlugins
     ///     Draws all conflicts for the user to see.<br />
     ///     For <see cref="Window.ConfigWindow" />.
     /// </summary>
+    /// <param name="compact">
+    ///     Draw each conflict as just a coloured warning icon (for the
+    ///     collapsed sidebar), with the same tooltip as the full label.
+    /// </param>
     /// <exception cref="ArgumentOutOfRangeException">
     ///     If a color was not added for a new <see cref="ConflictType" /> value.
     /// </exception>
-    public static void Draw()
+    public static void Draw(bool compact = false)
     {
         if (!TryGetConflicts(out var conflicts))
             return;
@@ -319,6 +308,24 @@ public static class ConflictingPlugins
                 ImGui.Spacing();
 
             var conflictMessage = currentConflicts.ToArray()[0].ConflictMessageParts;
+
+            if (compact)
+            {
+                // No room for the message: a warning icon in the same colour,
+                // with the same tooltip as the full label
+                // (centred by hand, not with LineCentered, so the icon itself
+                // is the last item and the hover check sees it)
+                var icon = FontAwesomeIcon.ExclamationTriangle.ToIconString();
+                using (ImRaii.PushFont(UiBuilder.IconFont))
+                {
+                    var iconWidth = ImGui.CalcTextSize(icon).X;
+                    ImGui.SetCursorPosX((ImGui.GetWindowWidth() - iconWidth) / 2f);
+                    ImGui.TextColored(color, icon);
+                }
+                HoverAndClick(type, tooltipText, currentConflicts);
+                return;
+            }
+
             var twoLines = ImGui.GetColumnWidth() <=
                            ImGui.CalcTextSize(conflictMessage[0] + " " +
                                               conflictMessage[1]).X.Scale();
@@ -343,10 +350,63 @@ public static class ConflictingPlugins
             ImGui.PopStyleVar();
             ImGui.EndGroup();
 
-            // Tooltip with explanation
-            if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(tooltipText);
+            // Tooltip with explanation; clicking opens what to change
+            HoverAndClick(type, tooltipText, currentConflicts);
         }
+    }
+
+    /// <summary>
+    ///     The explanation tooltip on a conflict warning, plus what clicking it
+    ///     opens: the plugin installer at the conflicting plugin, the Wrath
+    ///     setting, Dalamud's settings, or the game's Character Configuration.
+    /// </summary>
+    private static void HoverAndClick(ConflictType type, string tooltipText, Conflict[] conflicts)
+    {
+        var (open, hint) = ClickAction(type, conflicts);
+
+        if (ImGui.IsItemHovered())
+        {
+            if (open is not null)
+                ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+            ImGui.SetTooltip(hint is null ? tooltipText : $"{tooltipText}\n\n{hint}");
+        }
+
+        if (open is not null && ImGui.IsItemClicked(ImGuiMouseButton.Left))
+            open();
+    }
+
+    private static (System.Action? Open, string? Hint) ClickAction(ConflictType type, Conflict[] conflicts) =>
+        type switch
+        {
+            ConflictType.Combo or ConflictType.Settings or ConflictType.Targeting
+                when conflicts.Length > 0 =>
+                (() => Svc.PluginInterface.OpenPluginInstallerTo(
+                        PluginInstallerOpenKind.InstalledPlugins, conflicts[0].Name),
+                    MainWindowUI.Conflict_ClickPlugin),
+            ConflictType.WrathSetting =>
+                (() => Window.Tabs.Settings.Reveal(nameof(Configuration.ActionChanging)),
+                    MainWindowUI.Conflict_ClickSetting),
+            ConflictType.Dalamud =>
+                (() => Svc.PluginInterface.OpenDalamudSettingsTo(SettingsOpenKind.ServerInfoBar),
+                    MainWindowUI.Conflict_ClickDalamud),
+            ConflictType.GameSetting =>
+                (FixGameSettings, MainWindowUI.Conflict_ClickGame),
+            _ => (null, null),
+        };
+
+    /// <summary>
+    ///     Changes the conflicting game settings straight away: turns on
+    ///     "Automatically face target when using action", and turns off "Press
+    ///     action twice to execute" for ground-targeted actions (only the ones
+    ///     currently in conflict).
+    /// </summary>
+    private static void FixGameSettings()
+    {
+        var xiv = ConflictingPluginsChecks.XIV;
+        if (xiv.AutoFaceTargetConflicted)
+            Svc.GameConfig.Set(UiControlOption.AutoFaceTargetOnAction, true);
+        if (xiv.GroundTargetingPlacementConflicted)
+            Svc.GameConfig.Set(UiConfigOption.GroundTargetActionExcuteType, false);
     }
 
     #region Targeting Conflicts

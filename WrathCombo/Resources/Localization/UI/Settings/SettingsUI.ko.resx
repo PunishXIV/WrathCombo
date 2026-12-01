@@ -168,4 +168,64 @@
   <data name="HelpText_RaiseStack" xml:space="preserve">
     <value>다음은 부활 관련 기능에서 리타겟팅이 활성화되어 있을 경우, Wrath가 레이즈(부활) 대상을 선택하려고 시도하는 순서입니다.</value>
   </data>
+  <data name="Description_MainUIOptions" xml:space="preserve">
+    <value>창, 알림 및 표시</value>
+  </data>
+  <data name="Description_RotationBehaviorOptions" xml:space="preserve">
+    <value>대기 등록, 타이밍 및 이동</value>
+  </data>
+  <data name="Description_TargetingOptions" xml:space="preserve">
+    <value>대상 재지정 및 치유 순서</value>
+  </data>
+  <data name="Description_TroubleshootingOptions" xml:space="preserve">
+    <value>로그 및 디버그 파일</value>
+  </data>
+  <data name="Theme_FeatureList" xml:space="preserve">
+    <value>기능 목록</value>
+  </data>
+  <data name="Theme_OpeningTheWindow" xml:space="preserve">
+    <value>창 열기</value>
+  </data>
+  <data name="Theme_ServerInfoBar" xml:space="preserve">
+    <value>서버 정보 표시줄</value>
+  </data>
+  <data name="Theme_ChatAndMessages" xml:space="preserve">
+    <value>채팅 및 메시지</value>
+  </data>
+  <data name="Theme_AlertsAndHighlights" xml:space="preserve">
+    <value>알림 및 강조</value>
+  </data>
+  <data name="Theme_CoreBehavior" xml:space="preserve">
+    <value>기본 동작</value>
+  </data>
+  <data name="Theme_QueueingAndWeaving" xml:space="preserve">
+    <value>대기 등록 및 끼워 넣기</value>
+  </data>
+  <data name="Theme_TimingAndDistance" xml:space="preserve">
+    <value>타이밍 및 거리</value>
+  </data>
+  <data name="Theme_Other" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="Theme_Accessibility" xml:space="preserve">
+    <value>접근성</value>
+  </data>
+  <data name="Theme_Appearance" xml:space="preserve">
+    <value>외관</value>
+  </data>
+  <data name="Keybind_Waiting" xml:space="preserve">
+    <value>키를 누르세요... (Esc)</value>
+  </data>
+  <data name="Keybind_None" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="Keybind_Clear" xml:space="preserve">
+    <value>단축키 지우기</value>
+  </data>
+  <data name="Keybind_Reset" xml:space="preserve">
+    <value>기본값으로 초기화</value>
+  </data>
+  <data name="Warning_AccentContrast" xml:space="preserve">
+    <value>이 색은 어두운 창에서 잘 보이지 않아, 이 색을 쓰는 글자와 버튼이 보기 어려울 수 있습니다. 더 밝은 색을 사용해 보세요.</value>
+  </data>
 </root>

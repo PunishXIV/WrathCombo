@@ -106,13 +106,6 @@ public partial class Configuration : IPluginConfiguration
     public Vector4 TargetHighlightColor =
         new() { W = 1, X = 0.5f, Y = 0.5f, Z = 0.5f };
 
-    /// Whether to draw a box around Presets with children. Default: true.
-    /// <seealso cref="Presets.DrawPreset"/>
-    /// <seealso cref="InfoBox"/>
-    [SettingCategory(Main_UI_Options)]
-    [Setting(Setting.Type.Toggle)]
-    public bool ShowBorderAroundOptionsWithChildren = true;
-
     /// Whether to label Presets with their ID. Default: true.
     /// <seealso cref="Presets.DrawPreset"/>
     [SettingCategory(Main_UI_Options)]
@@ -125,6 +118,72 @@ public partial class Configuration : IPluginConfiguration
     [SettingCategory(Main_UI_Options)]
     [Setting(Setting.Type.Toggle)]
     public bool UIShowSearchBar = true;
+
+    /// Whether to turn off the window's animations (page fades and slides,
+    /// hover lifts, the sliding menu marker). Default: false.
+    /// <seealso cref="Window.Anim.Reduced"/>
+    [SettingCategory(Main_UI_Options)]
+    [Setting(Setting.Type.Toggle)]
+    public bool ReduceMotion = false;
+
+    /// Whether to use brighter text and borders for better contrast. Default: false.
+    /// <seealso cref="Window.Theme.HighContrast"/>
+    [SettingCategory(Main_UI_Options)]
+    [Setting(Setting.Type.Toggle)]
+    public bool HighContrast = false;
+
+    /// Whether to make controls bigger, with more space around them. Default: false.
+    /// <seealso cref="Window.Theme.ControlScale"/>
+    [SettingCategory(Main_UI_Options)]
+    [Setting(Setting.Type.Toggle)]
+    public bool LargerControls = false;
+
+    /// The window's accent colour; the gradient accents are derived from it.
+    /// Default: the plugin icon's coral.
+    /// <seealso cref="Window.Theme.Accent"/>
+    [SettingCategory(Main_UI_Options)]
+    [Setting(type: Setting.Type.Color)]
+    public Vector4 UIAccentColor = new(1f, 115 / 255f, 88 / 255f, 1f);
+
+    /// The shortcut that opens the command palette. Default: Ctrl+K.
+    /// <seealso cref="Window.CommandPalette"/>
+    [SettingCategory(Main_UI_Options)]
+    [Setting(Setting.Type.Keybind)]
+    public KeyChord PaletteShortcut = DefaultPaletteShortcut;
+
+    internal static KeyChord DefaultPaletteShortcut =>
+        new(Dalamud.Game.ClientState.Keys.VirtualKey.K, ctrl: true);
+
+    #region Remembered window state (not user-facing settings)
+
+    /// The last tab the window was on (an <see cref="Window.OpenWindow"/> value).
+    public int UILastTab = 1;
+
+    /// The PvE and PvP job pickers' role filter (a <c>FeaturesWindow.RoleFilter</c> value).
+    public int UIRoleFilterPvE;
+    public int UIRoleFilterPvP;
+
+    /// The collapsible groups in Settings that are open.
+    public List<string> UIOpenSettingsGroups = [];
+
+    /// Whether the onboarding tour has been taken (finished or skipped).
+    public bool TutorialCompleted;
+
+    /// Whether the tour has been offered (it is offered once, on the first
+    /// load). <seealso cref="Window.Tutorial"/>
+    public bool TutorialOffered;
+
+    /// Whether the user asked never to be offered the tour again.
+    public bool TutorialNeverAsk;
+
+    /// The tutorials (by ID) the user has started, for the "New" badge on the
+    /// Tutorials tab. <seealso cref="Window.Tutorial"/>
+    public HashSet<string> TutorialsStarted = [];
+
+    /// The tutorials (by ID) the user has gone through to the end.
+    public HashSet<string> TutorialsFinished = [];
+
+    #endregion
 
     /// <summary>
     /// Whether to play TTS when Tankbusters are detected. Default: false.

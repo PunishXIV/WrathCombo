@@ -171,4 +171,64 @@ If it does not then Wrath can get stuck in a loop where X player is checked and 
     <value>This is the order in which Wrath will try to select a raise target,
 if Retargeting of any Raise Feature is enabled.</value>
   </data>
+  <data name="Description_MainUIOptions" xml:space="preserve">
+    <value>Window, alerts and display</value>
+  </data>
+  <data name="Description_RotationBehaviorOptions" xml:space="preserve">
+    <value>Queueing, timing and movement</value>
+  </data>
+  <data name="Description_TargetingOptions" xml:space="preserve">
+    <value>Retargeting and heal stacks</value>
+  </data>
+  <data name="Description_TroubleshootingOptions" xml:space="preserve">
+    <value>Logging and debug files</value>
+  </data>
+  <data name="Theme_FeatureList" xml:space="preserve">
+    <value>Feature List</value>
+  </data>
+  <data name="Theme_OpeningTheWindow" xml:space="preserve">
+    <value>Opening the Window</value>
+  </data>
+  <data name="Theme_ServerInfoBar" xml:space="preserve">
+    <value>Server Info Bar</value>
+  </data>
+  <data name="Theme_ChatAndMessages" xml:space="preserve">
+    <value>Chat &amp; Messages</value>
+  </data>
+  <data name="Theme_AlertsAndHighlights" xml:space="preserve">
+    <value>Alerts &amp; Highlights</value>
+  </data>
+  <data name="Theme_CoreBehavior" xml:space="preserve">
+    <value>Core Behavior</value>
+  </data>
+  <data name="Theme_QueueingAndWeaving" xml:space="preserve">
+    <value>Queueing &amp; Weaving</value>
+  </data>
+  <data name="Theme_TimingAndDistance" xml:space="preserve">
+    <value>Timing &amp; Distance</value>
+  </data>
+  <data name="Theme_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Theme_Accessibility" xml:space="preserve">
+    <value>Accessibility</value>
+  </data>
+  <data name="Theme_Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Keybind_Waiting" xml:space="preserve">
+    <value>Press a key... (Esc)</value>
+  </data>
+  <data name="Keybind_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Keybind_Clear" xml:space="preserve">
+    <value>Clear the shortcut</value>
+  </data>
+  <data name="Keybind_Reset" xml:space="preserve">
+    <value>Reset to default</value>
+  </data>
+  <data name="Warning_AccentContrast" xml:space="preserve">
+    <value>This colour is hard to read against the dark window, so text and buttons that use it may be difficult to see. Try a brighter colour.</value>
+  </data>
 </root>

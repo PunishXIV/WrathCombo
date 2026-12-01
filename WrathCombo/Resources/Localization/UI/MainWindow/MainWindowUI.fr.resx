@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tooltip_ConflictingPlugins" xml:space="preserve">
+    <value>Les plugins suivants sont connus pour entrer en conflit avec {0} :
+
+{1}
+
+Nous vous recommandons de désactiver ces plugins, ou leurs
+composants de rotation, pour éviter des comportements inattendus et des bugs.</value>
+  </data>
+  <data name="Tooltip_ConflictingPluginSettings" xml:space="preserve">
+    <value>Les plugins suivants sont connus pour entrer en conflit avec
+les paramètres de {0} que vous avez activés :
+{1}
+
+Nous vous recommandons de désactiver ces plugins, ou de
+retirer le paramètre en conflit dans ces plugins,
+pour éviter des comportements inattendus et des bugs.</value>
+  </data>
+  <data name="Tooltip_ConflictingWrathSettings" xml:space="preserve">
+    <value>Les paramètres Wrath suivants sont connus pour entrer en conflit avec les paramètres de {0} :
+{1}
+
+Nous vous recommandons de désactiver ces paramètres pour éviter des comportements inattendus et des bugs.</value>
+  </data>
+  <data name="Tooltip_Conflicts_Reason" xml:space="preserve">
+    <value>- Paramètre : {0}
+    Problème : {1}</value>
+  </data>
+  <data name="Tooltip_DalamudConfigConflicts" xml:space="preserve">
+    <value>Votre configuration Dalamud contient des conflits :
+</value>
+  </data>
+  <data name="Tooltip_GameConflicts" xml:space="preserve">
+    <value>Les paramètres du jeu suivants sont connus pour entrer en conflit avec les paramètres de {0} :
+{1}
+
+Nous vous recommandons de modifier ces paramètres pour éviter des comportements inattendus et des bugs.</value>
+  </data>
+  <data name="Tooltip_TargettingConflicts" xml:space="preserve">
+    <value>Votre configuration dans les plugins suivants entre en conflit
+avec le reciblage d'actions activé dans {0} :
+{1}
+
+Nous vous recommandons de désactiver ces plugins, ou de
+retirer les actions en conflit de leurs paramètres, ou de
+désactiver le reciblage de l'action dans {0},
+pour éviter des comportements inattendus et des bugs.</value>
+  </data>
+  <data name="Tooltip_TargettingConflicts_Action" xml:space="preserve">
+    <value>        - {0}</value>
+  </data>
+  <data name="Tooltip_TargettingConflicts_Plugin" xml:space="preserve">
+    <value>- {0} {1}
+    Actions reciblées là-bas et dans {2} :
+{3}</value>
+  </data>
+  <data name="Warning_UnknownConflictType" xml:space="preserve">
+    <value>Type de conflit inconnu :</value>
+  </data>
+  <data name="Wrath_Combo" xml:space="preserve">
+    <value>Wrath Combo</value>
+  </data>
+  <data name="Button_CollapseSidebar" xml:space="preserve">
+    <value>Réduire la barre latérale</value>
+  </data>
+  <data name="Button_ExpandSidebar" xml:space="preserve">
+    <value>Déplier la barre latérale</value>
+  </data>
+  <data name="Button_PvEFeatures" xml:space="preserve">
+    <value>Fonctionnalités PvE</value>
+  </data>
+  <data name="Button_PvPFeatures" xml:space="preserve">
+    <value>Fonctionnalités PvP</value>
+  </data>
+  <data name="Button_AutoRotation" xml:space="preserve">
+    <value>Rotation auto</value>
+  </data>
+  <data name="Button_Settings" xml:space="preserve">
+    <value>Paramètres</value>
+  </data>
+  <data name="Button_About" xml:space="preserve">
+    <value>À propos</value>
+  </data>
+  <data name="Button_Tutorials" xml:space="preserve">
+    <value>Tutoriels</value>
+  </data>
+  <data name="Tutorials_Intro" xml:space="preserve">
+    <value>Des visites guidées de Wrath Combo. Choisissez-en une pour la lancer ; vous pouvez la quitter à tout moment.</value>
+  </data>
+  <data name="Tutorials_GettingStarted_Title" xml:space="preserve">
+    <value>Premiers pas</value>
+  </data>
+  <data name="Tutorials_GettingStarted_Description" xml:space="preserve">
+    <value>Les modes Simple et Avancé, et comment placer vos combos sur votre barre de raccourcis.</value>
+  </data>
+  <data name="Description_CustomActionsRotationButtons" xml:space="preserve">
+    <value>Remplacent les combos des modes Simple et Avancé</value>
+  </data>
+  <data name="Description_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>Des boutons qui contrôlent le plugin</value>
+  </data>
+  <data name="Button_CustomActions" xml:space="preserve">
+    <value>Actions personnalisées</value>
+  </data>
+  <data name="Label_CustomActionsRotationButtons" xml:space="preserve">
+    <value>Boutons de rotation</value>
+  </data>
+  <data name="Label_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>Boutons utilitaires</value>
+  </data>
+  <data name="Info_CustomActionsIntro" xml:space="preserve">
+    <value>Cette section contient un ensemble d'« actions personnalisées » qui peuvent remplacer les actions de base remplacées par les combos, ou certaines macros.</value>
+  </data>
+  <data name="Info_CustomActionsRotationButtons" xml:space="preserve">
+    <value>Ces boutons évitent d'avoir à remplacer des actions pour toutes les fonctionnalités en mode Simple ou Avancé. Activez le type de combo pour lequel vous voulez utiliser une action personnalisée, puis faites glisser l'icône sur votre barre de raccourcis.
+
+Les actions d'origine restent ainsi libres pour un usage manuel, par exemple pendant les temps morts où vous ne voulez utiliser que des combos 1-2-3, ou pour qu'un soigneur ait toujours accès à ses soins de base.</value>
+  </data>
+  <data name="Info_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>Ces boutons servent à contrôler le plugin d'une manière ou d'une autre. Faites simplement glisser l'icône sur votre barre de raccourcis pour les utiliser.</value>
+  </data>
+  <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
+    <value>Ne pas remplacer les icônes par les actions du job (faites de nouveau glisser l'action sur la barre pour appliquer)</value>
+  </data>
+  <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
+    <value>Masque toutes les actions renvoyées par les combos sur les actions personnalisées, pour n'afficher que ces icônes. C'est déconseillé si vous voulez voir sur votre barre de raccourcis les actions réellement utilisées par les combos ; ne l'activez que si c'est vraiment ce que vous voulez.</value>
+  </data>
+  <data name="Palette_Hint" xml:space="preserve">
+    <value>Aller à un onglet, un job, un paramètre ou une fonctionnalité...</value>
+  </data>
+  <data name="Palette_Tab" xml:space="preserve">
+    <value>Onglet</value>
+  </data>
+  <data name="Palette_Job" xml:space="preserve">
+    <value>Job</value>
+  </data>
+  <data name="Palette_Feature" xml:space="preserve">
+    <value>Fonctionnalité</value>
+  </data>
+  <data name="Ipc_Controlled" xml:space="preserve">
+    <value>Contrôlé</value>
+  </data>
+  <data name="Ipc_ControlledBy" xml:space="preserve">
+    <value>Contrôlé par {0}</value>
+  </data>
+  <data name="Ipc_IndicatorTooltip" xml:space="preserve">
+    <value>{0} contrôle cet élément via IPC, il ne peut donc pas être modifié ici.
+Cliquez sur le X pour lui retirer le contrôle et le récupérer.</value>
+  </data>
+  <data name="Ipc_IndicatorTooltipOpenJob" xml:space="preserve">
+    <value>{0} contrôle ce job via IPC.
+Ouvrez le job pour lui retirer le contrôle.</value>
+  </data>
+  <data name="Ipc_RevokeTooltip" xml:space="preserve">
+    <value>Retirer le contrôle à {0}</value>
+  </data>
+  <data name="Ipc_OptionTooltip" xml:space="preserve">
+    <value>Contrôlé par {0}, cette option ne peut donc pas être modifiée ici.
+Retirez le contrôle avec le X du badge « Contrôlé par » de ce job, de cette fonctionnalité ou de la rotation auto.</value>
+  </data>
+  <data name="Palette_Help" xml:space="preserve">
+    <value>Aide</value>
+  </data>
+  <data name="Tutorial_TakeTour" xml:space="preserve">
+    <value>Suivre le tutoriel de base</value>
+  </data>
+  <data name="Tutorial_NotNow" xml:space="preserve">
+    <value>Pas maintenant</value>
+  </data>
+  <data name="Tutorial_NeverAsk" xml:space="preserve">
+    <value>Ne plus demander</value>
+  </data>
+  <data name="Tutorial_Skip" xml:space="preserve">
+    <value>Terminer le tutoriel</value>
+  </data>
+  <data name="Tutorial_Back" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="Tutorial_Next" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
+  <data name="Tutorial_Finish" xml:space="preserve">
+    <value>Terminer</value>
+  </data>
+  <data name="Tutorial_StepOf" xml:space="preserve">
+    <value>{0} sur {1}</value>
+  </data>
+  <data name="Tutorial_Offer_Title" xml:space="preserve">
+    <value>Bienvenue dans Wrath Combo</value>
+  </data>
+  <data name="Tutorial_Offer_Body" xml:space="preserve">
+    <value>Vous débutez ? Une petite visite vous montre comment le plugin fonctionne et comment configurer votre première rotation à un bouton. Ça ne prend qu'une minute.</value>
+  </data>
+  <data name="Tutorial_Welcome_Title" xml:space="preserve">
+    <value>Comment fonctionne Wrath Combo</value>
+  </data>
+  <data name="Tutorial_Welcome_Body" xml:space="preserve">
+    <value>Wrath Combo regroupe de nombreuses actions sur un seul bouton.
+
+Quand vous activez une fonctionnalité, une action de votre barre de raccourcis se transforme en ce que votre job devrait utiliser ensuite : étapes de combo, temps de recharge, buffs et plus encore. Vous appuyez toujours sur le même bouton, et le plugin choisit la bonne action à chaque fois.</value>
+  </data>
+  <data name="Tutorial_Simple_Title" xml:space="preserve">
+    <value>Modes Simple</value>
+  </data>
+  <data name="Tutorial_Simple_Body" xml:space="preserve">
+    <value>Voici les modes Simple de {0} : des rotations à un bouton, une pour une cible unique et une pour les attaques de zone. Activez-en une et elle gère cette partie de la rotation sur un seul bouton. {0} n'est qu'un exemple : chaque job a ses propres modes Simple, donc quel que soit votre job, vous avez accès à une rotation à un bouton rapide à mettre en place.</value>
+  </data>
+  <data name="Tutorial_Advanced_Title" xml:space="preserve">
+    <value>Modes Avancé</value>
+  </data>
+  <data name="Tutorial_Advanced_Body" xml:space="preserve">
+    <value>Les modes Avancé sont aussi des rotations à un bouton, encore une fois une pour une cible unique et une pour les attaques de zone. La seule différence est la personnalisation : ils proposent des options pour choisir exactement quelles actions sont utilisées, et quand.</value>
+  </data>
+  <data name="Tutorial_Drag_Title" xml:space="preserve">
+    <value>Placez-la sur votre barre</value>
+  </data>
+  <data name="Tutorial_Drag_Body" xml:space="preserve">
+    <value>Voici l'action que la fonctionnalité remplace. Faites glisser l'icône directement depuis cette fenêtre sur votre barre de raccourcis, puis appuyez sur ce bouton en combat pour utiliser la rotation.</value>
+  </data>
+  <data name="Tutorial_Finish_Title" xml:space="preserve">
+    <value>Vous êtes prêt</value>
+  </data>
+  <data name="Tutorial_Finish_Body" xml:space="preserve">
+    <value>Voilà pour les bases. Vous pouvez refaire cette visite à tout moment avec /wrath tutorial, ou depuis l'onglet « {0} ».</value>
+  </data>
+  <data name="Tutorial_Healing_Title" xml:space="preserve">
+    <value>Soins à un bouton</value>
+  </data>
+  <data name="Tutorial_Healing_Body" xml:space="preserve">
+    <value>En tant que soigneur, vous disposez aussi de soins à un bouton : un pour les soins monocibles et un pour les soins de zone. Comme les rotations offensives, ils existent en versions Simple et Avancé.</value>
+  </data>
+  <data name="Tutorials_AutoRotation_Title" xml:space="preserve">
+    <value>Rotation auto</value>
+  </data>
+  <data name="Tutorials_AutoRotation_Description" xml:space="preserve">
+    <value>Laissez Wrath jouer votre rotation à votre place, et choisissez comment elle se comporte.</value>
+  </data>
+  <data name="Tutorial_Auto_Feature_Title" xml:space="preserve">
+    <value>Ajouter une fonctionnalité à la rotation auto</value>
+  </data>
+  <data name="Tutorial_Auto_Feature_Body" xml:space="preserve">
+    <value>La rotation auto utilise automatiquement les actions de vos fonctionnalités, pour que vous n'ayez pas à appuyer vous-même sur leurs boutons.
+
+Activez d'abord la fonctionnalité elle-même, ici le « mode Simple » de {0}, puis basculez son interrupteur « Auto-Mode » en haut de la carte.
+
+La rotation auto n'utilise que les fonctionnalités dont « Auto-Mode » est activé, et les rotations à un bouton de tous les jobs ont cet interrupteur.</value>
+  </data>
+  <data name="Tutorial_Auto_Enable_Title" xml:space="preserve">
+    <value>Activer la rotation auto</value>
+  </data>
+  <data name="Tutorial_Auto_Enable_Body" xml:space="preserve">
+    <value>Ensuite, activez la rotation auto elle-même ici avec « {0} ».
+
+Pas besoin de revenir sur cet onglet à chaque fois : vous pouvez aussi l'activer ou la désactiver avec la commande /wrath auto, avec les boutons de rotation auto de l'onglet « {1} », ou d'un clic gauche sur Wrath Combo dans la barre d'infos du serveur.</value>
+  </data>
+  <data name="Tutorial_Auto_Combat_Title" xml:space="preserve">
+    <value>Paramètres de combat</value>
+  </data>
+  <data name="Tutorial_Auto_Combat_Body" xml:space="preserve">
+    <value>Choisissez maintenant comment la rotation auto se comporte, en commençant par « {0} ».
+
+« {1} » la fait attendre que vous soyez déjà en combat avant de faire quoi que ce soit. Si vous jouez en groupe et que ce n'est pas à vous d'engager les ennemis, laissez cette option activée pour ne pas les attirer par accident.
+
+Quand elle est activée, les options en dessous lui permettent quand même d'agir hors combat : « {2} », « {3} » et « {4} ». Vous pouvez aussi définir un « {5} ».</value>
+  </data>
+  <data name="Tutorial_Auto_Damage_Title" xml:space="preserve">
+    <value>Paramètres de dégâts</value>
+  </data>
+  <data name="Tutorial_Auto_Damage_Body" xml:space="preserve">
+    <value>Les « {0} » déterminent ce que la rotation auto attaque, et le plus important est le « {1} ».
+
+« Manual » vous laisse le ciblage : elle n'attaque que ce que vous ciblez. Les autres modes choisissent les cibles pour vous, par exemple « Lowest Current » (PV), « Nearest » ou « Tank Target ». Survolez le (?) pour voir tous les modes.
+
+En « Manual », deux options supplémentaires apparaissent : « {2} » permet aux attaques de zone de choisir la cible qui touche le plus d'ennemis (les autres modes le font toujours), et « {3} » attend que vous ayez choisi une cible.</value>
+  </data>
+  <data name="Tutorial_Auto_Healing_Title" xml:space="preserve">
+    <value>Paramètres de soin</value>
+  </data>
+  <data name="Tutorial_Auto_Healing_Body" xml:space="preserve">
+    <value>Les « {0} » s'appliquent dès que vous jouez un soigneur, donc ça vaut la peine de les configurer même si ce n'est pas le cas en ce moment. Un soigneur utilise aussi les « {1} », quand personne n'a besoin de soins.
+
+Le « {2} » choisit qui est soigné : « Manual » ne soigne que le membre de l'équipe que vous ciblez, et attaque à la place s'il n'en a pas besoin. « Highest Current » et « Lowest Current » choisissent le membre ayant le plus haut ou le plus bas pourcentage de PV.</value>
+  </data>
+  <data name="Tutorial_Auto_Queue_Title" xml:space="preserve">
+    <value>Fenêtre de file d'attente</value>
+  </data>
+  <data name="Tutorial_Auto_Queue_Body" xml:space="preserve">
+    <value>La « {0} » définit combien de temps avant la fin de votre temps de recharge global la rotation auto met en file sa prochaine compétence ou son prochain sort.
+
+Elle existe pour que vous puissiez intervenir vous-même : utilisez une action avant que la rotation auto ne mette la sienne en file, et c'est la vôtre qui part.
+
+Une fenêtre plus petite vous laisse plus de temps pour intervenir, et une plus grande fait mettre son action en file plus tôt à la rotation auto.</value>
+  </data>
+  <data name="Tutorial_Auto_Pauses_Title" xml:space="preserve">
+    <value>Mise en pause</value>
+  </data>
+  <data name="Tutorial_Auto_Pauses_Body" xml:space="preserve">
+    <value>Ces options arrêtent la rotation auto quand agir ferait plus de mal que de bien.
+
+« {0} » retire votre cible et cesse d'utiliser des actions tant que vous avez un malus qui vous punit si vous agissez, comme {1} ou {2}.
+
+« {3} » l'empêche d'utiliser quoi que ce soit sans cible, ce qui évite que des actions sur soi comme {5} ({4}) soient utilisées quand il n'y a rien à combattre.</value>
+  </data>
+  <data name="Tutorial_Auto_DamageRange_Title" xml:space="preserve">
+    <value>Zone et portée</value>
+  </data>
+  <data name="Tutorial_Auto_DamageRange_Body" xml:space="preserve">
+    <value>« {0} » définit combien d'ennemis doivent être à portée avant que les attaques de zone soient utilisées, pour tous les rôles ; mettez 0 pour désactiver les attaques de zone.
+
+« {1} » limite la distance à laquelle les modes de ciblage automatiques cherchent des ennemis, et « {2} » lève cette limite contre les boss.</value>
+  </data>
+  <data name="Tutorial_Auto_DamagePriority_Title" xml:space="preserve">
+    <value>Priorités de cible</value>
+  </data>
+  <data name="Tutorial_Auto_DamagePriority_Body" xml:space="preserve">
+    <value>Ces options décident quels ennemis viser en premier : « {0} », « {1} » et « {2} », qui suit les numéros affichés sur les ennemis des cartes au trésor.
+
+« {3} » vise d'abord les ennemis pas encore engagés, tandis que « {4} » n'engage jamais de nouveau combat. Une seule de ces deux options peut être activée à la fois.</value>
+  </data>
+  <data name="Tutorial_Auto_DamageIgnored_Title" xml:space="preserve">
+    <value>Ciblage et PNJ ignorés</value>
+  </data>
+  <data name="Tutorial_Auto_DamageIgnored_Body" xml:space="preserve">
+    <value>La rotation auto n'a pas besoin de changer votre cible pour attaquer, mais « {0} » lui fait cibler ce qu'elle attaque, pour que vous voyiez ce qu'elle fait.
+
+Les « {1} » ne sont jamais choisis par les modes de ciblage automatiques, mais vous pouvez toujours les attaquer vous-même en « Manual ». Ciblez un ennemi et utilisez /wrath ignore pour l'ajouter, ou sélectionnez-en un ici et appuyez sur « {2} » pour le retirer.</value>
+  </data>
+  <data name="Tutorial_Auto_HealingThresholds_Title" xml:space="preserve">
+    <value>Quand soigner</value>
+  </data>
+  <data name="Tutorial_Auto_HealingThresholds_Body" xml:space="preserve">
+    <value>Les seuils de PV % définissent jusqu'où les PV de quelqu'un doivent descendre avant qu'un soin soit utilisé : « {0} », des seuils plus bas pour les cibles qui ont déjà {1}, {2} ou {3}, et « {4} ».
+
+« {5} » compte les boucliers comme des PV. « {6} » définit combien de membres de l'équipe doivent avoir besoin de soins avant qu'un soin de zone soit utilisé (0 désactive les soins de zone).
+
+« {7} » ajoute une courte pause avant de soigner ; 1 à 2 secondes donnent une réaction naturelle.</value>
+  </data>
+  <data name="Tutorial_Auto_HealingRaise_Title" xml:space="preserve">
+    <value>Réanimation</value>
+  </data>
+  <data name="Tutorial_Auto_HealingRaise_Body" xml:space="preserve">
+    <value>« {0} » réanime les membres de l'équipe tombés au combat.
+
+Quand elle est activée, d'autres options apparaissent : « {1} », « {2} » pour ne jamais lancer une réanimation avec incantation, « {3} » pour que ces jobs réaniment aussi, et « {4} » pour que ces deux jobs ne réaniment que les soigneurs et les autres réanimateurs.</value>
+  </data>
+  <data name="Tutorial_Auto_HealingExtras_Title" xml:space="preserve">
+    <value>Options de soigneur supplémentaires</value>
+  </data>
+  <data name="Tutorial_Auto_HealingExtras_Body" xml:space="preserve">
+    <value>« {0} » retire les malus dissipables, une fois les soins nécessaires effectués.
+
+Le {1} peut « {2} », en la déplaçant vers la personne attaquée par les ennemis, ou uniquement vers les tanks.
+
+Vous pouvez aussi « {3} » avant d'engager, même avec « {4} » activé, et « {5} », ce qui aide dans les quêtes de soigneur.</value>
+  </data>
+  <data name="Tutorial_Auto_HealingMitigation_Title" xml:space="preserve">
+    <value>Attaques de zone et tankbusters</value>
+  </data>
+  <data name="Tutorial_Auto_HealingMitigation_Body" xml:space="preserve">
+    <value>« {0} » fait cibler par les soins la personne soignée, comme l'option de dégâts le fait pour les attaques.
+
+« {1} » utilise jusqu'à trois actions avant des dégâts sur toute l'équipe pour les atténuer ou remonter les PV de tout le monde, et « {2} » en utilise une avant un tankbuster pour protéger sa cible.</value>
+  </data>
+  <data name="Tutorial_Auto_Finish_Title" xml:space="preserve">
+    <value>C'est la fin du tutoriel</value>
+  </data>
+  <data name="Tutorial_Auto_Finish_Body" xml:space="preserve">
+    <value>Vous savez maintenant ajouter des fonctionnalités à la rotation auto, l'activer et régler son comportement.
+
+Vous pouvez revenir sur l'onglet « {0} » pour modifier ces paramètres à tout moment, et refaire ce tutoriel depuis l'onglet « {1} ».</value>
+  </data>
+  <data name="Tutorial_KeysHint" xml:space="preserve">
+    <value>Flèches gauche/droite ou Espace pour changer d'étape, Échap pour terminer le tutoriel.</value>
+  </data>
+  <data name="Tutorials_CustomActions_Title" xml:space="preserve">
+    <value>Actions personnalisées</value>
+  </data>
+  <data name="Tutorials_CustomActions_Description" xml:space="preserve">
+    <value>Un seul jeu de boutons pour les combos de tous les jobs, et des boutons qui contrôlent le plugin.</value>
+  </data>
+  <data name="Tutorial_CA_Intro_Title" xml:space="preserve">
+    <value>Actions personnalisées</value>
+  </data>
+  <data name="Tutorial_CA_Intro_Body" xml:space="preserve">
+    <value>Les actions personnalisées sont des boutons spéciaux de Wrath Combo que vous pouvez placer sur votre barre de raccourcis comme n'importe quelle autre action.
+
+Il en existe deux sortes : les « {0} », qui remplacent vos combos des modes Simple et Avancé, et les « {1} », qui contrôlent le plugin lui-même.</value>
+  </data>
+  <data name="Tutorial_CA_Rotation_Title" xml:space="preserve">
+    <value>Boutons de rotation</value>
+  </data>
+  <data name="Tutorial_CA_Rotation_Body" xml:space="preserve">
+    <value>Il existe un bouton de rotation pour chaque type de combo : « Single Target DPS », « AoE DPS », « Single Target Heals » et « AoE Heals ».
+
+Une fois activé, il remplace tous les boutons que les combos de ce type remplacent, sur tous les jobs. Au lieu de chercher la bonne action pour le combo de chaque job, vous placez ce seul bouton sur votre barre de raccourcis.
+
+Les actions du job restent ainsi libres pour être utilisées à la main, par exemple un simple combo 1-2-3 pendant les temps morts, ou les soins de base pour un soigneur. Pour ajouter un bouton de rotation à votre barre, faites glisser son icône directement depuis cette fenêtre sur un emplacement, exactement comme vous le feriez depuis la fenêtre « {0} » du jeu.</value>
+  </data>
+  <data name="Tutorial_CA_DemoOn_Title" xml:space="preserve">
+    <value>Essayons</value>
+  </data>
+  <data name="Tutorial_CA_DemoOn_Body" xml:space="preserve">
+    <value>Pour vous montrer ce que ça fait, nous avons activé « Single Target DPS » pour le moment. Il sera désactivé avant la fin du tutoriel.</value>
+  </data>
+  <data name="Tutorial_CA_DemoReplaced_Title" xml:space="preserve">
+    <value>La fonctionnalité utilise maintenant l'action personnalisée</value>
+  </data>
+  <data name="Tutorial_CA_DemoReplaced_Body" xml:space="preserve">
+    <value>Voici le « mode Simple » monocible de {0}. L'icône à côté de « {1} » est passée de l'action du job à l'action personnalisée « Single Target DPS ».
+
+C'est désormais le bouton à placer sur votre barre pour cette fonctionnalité, et pour tous les autres combos de DPS monocible de tous les jobs.</value>
+  </data>
+  <data name="Tutorial_CA_DemoOff_Title" xml:space="preserve">
+    <value>Le désactiver</value>
+  </data>
+  <data name="Tutorial_CA_DemoOff_Body" xml:space="preserve">
+    <value>Nous venons de désactiver de nouveau « Single Target DPS ».</value>
+  </data>
+  <data name="Tutorial_CA_DemoRestored_Title" xml:space="preserve">
+    <value>Retour aux actions du jeu</value>
+  </data>
+  <data name="Tutorial_CA_DemoRestored_Body" xml:space="preserve">
+    <value>Une fois désactivé, la fonctionnalité remplace de nouveau les actions normales du job : ce sont donc elles que vous placeriez sur votre barre.</value>
+  </data>
+  <data name="Tutorial_CA_Icons_Title" xml:space="preserve">
+    <value>Afficher la prochaine action</value>
+  </data>
+  <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
+    <value>Sur votre barre de raccourcis, un bouton de rotation affiche normalement l'icône de l'action que son combo utilisera ensuite, comme n'importe quel autre bouton de combo.
+
+« {0} » garde à la place l'icône de l'action personnalisée. La plupart des joueurs voudront la laisser désactivée pour voir ce qui arrive. Si vous la modifiez, faites de nouveau glisser le bouton sur votre barre pour que ce soit pris en compte.</value>
+  </data>
+  <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
+    <value>Boutons utilitaires</value>
+  </data>
+  <data name="Tutorial_CA_Utility_Body" xml:space="preserve">
+    <value>Les boutons utilitaires contrôlent le plugin lui-même, par exemple pour activer, désactiver ou basculer la rotation auto.
+
+Contrairement aux boutons de rotation, il n'y a rien à activer ici : ils fonctionnent tout seuls. Faites glisser leur icône directement depuis cette fenêtre sur votre barre de raccourcis, exactement comme depuis la fenêtre « {0} » du jeu, puis utilisez-les comme n'importe quelle autre action.</value>
+  </data>
+  <data name="Tutorial_CA_Finish_Title" xml:space="preserve">
+    <value>C'est la fin du tutoriel</value>
+  </data>
+  <data name="Tutorial_CA_Finish_Body" xml:space="preserve">
+    <value>Vous savez maintenant comment les boutons de rotation vous permettent d'utiliser les mêmes boutons pour les combos de tous les jobs, et comment placer des boutons utilitaires sur votre barre.
+
+Vous pouvez refaire ce tutoriel depuis l'onglet « {0} ».</value>
+  </data>
+  <data name="Tutorial_CA_AlreadyOn_Title" xml:space="preserve">
+    <value>La fonctionnalité utilise l'action personnalisée</value>
+  </data>
+  <data name="Tutorial_CA_AlreadyOn_Body" xml:space="preserve">
+    <value>Vous avez déjà activé « Single Target DPS », voici donc ce qu'il fait. Voici le « mode Simple » monocible de {0} : l'icône à côté de « {1} » est l'action personnalisée « Single Target DPS » au lieu de l'action du job.
+
+C'est le bouton à placer sur votre barre pour cette fonctionnalité, et pour tous les autres combos de DPS monocible de tous les jobs.</value>
+  </data>
+  <data name="Tutorials_New" xml:space="preserve">
+    <value>Nouveau</value>
+  </data>
+  <data name="Conflict_ClickPlugin" xml:space="preserve">
+    <value>Cliquez pour ouvrir ce plugin dans l'installateur de plugins.</value>
+  </data>
+  <data name="Conflict_ClickSetting" xml:space="preserve">
+    <value>Cliquez pour accéder à ce paramètre.</value>
+  </data>
+  <data name="Conflict_ClickDalamud" xml:space="preserve">
+    <value>Cliquez pour ouvrir les paramètres de la barre d'infos du serveur de Dalamud.</value>
+  </data>
+  <data name="Conflict_ClickGame" xml:space="preserve">
+    <value>Cliquez pour modifier ce paramètre du jeu à votre place.</value>
+  </data>
+  <data name="Tutorial_Small_Title" xml:space="preserve">
+    <value>Fonctionnalités plus petites</value>
+  </data>
+  <data name="Tutorial_Small_Body" xml:space="preserve">
+    <value>Tout n'a pas besoin d'être une rotation complète sur un seul bouton. Plus bas sur la page se trouvent des fonctionnalités plus petites, comme « {0} », qui regroupent chacune une seule partie de vos actions ({1}) sur un bouton.
+
+Elles en font moins, donc elles sont pratiques si vous ne voulez simplifier que certaines choses et continuer à appuyer vous-même sur le reste. Activez-en autant ou aussi peu que vous voulez.</value>
+  </data>
+  <data name="Tutorial_TakeNamed" xml:space="preserve">
+    <value>Suivre le tutoriel « {0} »</value>
+  </data>
+</root>

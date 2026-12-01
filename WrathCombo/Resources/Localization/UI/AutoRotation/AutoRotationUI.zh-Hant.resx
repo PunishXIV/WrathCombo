@@ -117,4 +117,300 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Checkbox_BypassFATETargets" xml:space="preserve">
+    <value>FATE 目標時略過限制</value>
+  </data>
+  <data name="Checkbox_BypassQuestTargets" xml:space="preserve">
+    <value>任務目標時略過限制</value>
+  </data>
+  <data name="Checkbox_BypassSelfUse" xml:space="preserve">
+    <value>連擊建議自身技能時略過限制</value>
+  </data>
+  <data name="Checkbox_DisableInstanceExit" xml:space="preserve">
+    <value>離開副本後停用</value>
+  </data>
+  <data name="Checkbox_EnableAutoRotation" xml:space="preserve">
+    <value>啟用自動循環</value>
+  </data>
+  <data name="Checkbox_EnableInstancedEnter" xml:space="preserve">
+    <value>進入副本時自動啟用</value>
+  </data>
+  <data name="Checkbox_EnforceBestAoETarget" xml:space="preserve">
+    <value>強制選擇最佳範圍攻擊目標</value>
+  </data>
+  <data name="Checkbox_OnlyInCombat" xml:space="preserve">
+    <value>僅限戰鬥中</value>
+  </data>
+  <data name="Label_DamageSettings" xml:space="preserve">
+    <value>輸出設定</value>
+  </data>
+  <data name="HelpText_AoETargetCount" xml:space="preserve">
+    <value>停用此項會關閉範圍輸出功能。否則，需要有這個數量的目標位於範圍功能的攻擊範圍內才會使用。適用於全部 3 種職能，以及任何造成範圍傷害的功能。</value>
+  </data>
+  <data name="HelpText_BypassFATETargets" xml:space="preserve">
+    <value>在戰鬥外停用 Auto-Mode，除非你已同步到 FATE。</value>
+  </data>
+  <data name="HelpText_BypassQuestTargets" xml:space="preserve">
+    <value>在戰鬥外停用 Auto-Mode，除非你位於任務目標的範圍內。</value>
+  </data>
+  <data name="HelpText_BypassSelfUse" xml:space="preserve">
+    <value>許多職業都有可在戰鬥外使用的技能，例如{0}或{1}。此選項允許在非戰鬥中使用這些技能。</value>
+  </data>
+  <data name="HelpText_DPSTargettingMode" xml:space="preserve">
+    <value>Manual - 所有選目標的決定都交給你。
+Highest Max - 優先最大 HP 最高的敵人。
+Lowest Max - 優先最大 HP 最低的敵人。
+Highest Current - 優先目前 HP 最高的敵人。
+Lowest Current - 優先目前 HP 最低的敵人。
+Tank Target - 優先與隊伍中第一位坦克相同的目標。
+Nearest - 優先離你最近的目標。
+Furthest - 優先離你最遠的目標。</value>
+  </data>
+  <data name="HelpText_EnforceBestAoETarget" xml:space="preserve">
+    <value>在其他所有選目標模式下，範圍攻擊會依可命中的目標數量選擇目標。在 Manual 模式下，只有勾選此項時才會這樣做。</value>
+  </data>
+  <data name="HelpText_QueueWindow" xml:space="preserve">
+    <value>決定在 GCD 結束前多久預輸入下一個戰技或魔法。你的延遲可能會影響使用的技能，如果發現技能使用不當（例如 MP 來不及更新而連放兩次冰結之究極），請調整此值。</value>
+  </data>
+  <data name="Info_Header" xml:space="preserve">
+    <value>你可以在這裡設定自動循環運作時的各項參數。
+標示有「Auto-Mode」核取方塊的功能可以搭配自動循環使用。</value>
+  </data>
+  <data name="Input_AoETargetCount" xml:space="preserve">
+    <value>範圍輸出功能所需目標數</value>
+  </data>
+  <data name="Input_AutoRotationDelay" xml:space="preserve">
+    <value>進入戰鬥後啟動自動循環的延遲（秒）</value>
+  </data>
+  <data name="Input_QueueWindow" xml:space="preserve">
+    <value>預輸入視窗（秒）</value>
+  </data>
+  <data name="Label_DPSTargetingMode" xml:space="preserve">
+    <value>選目標模式</value>
+  </data>
+  <data name="Label_DPSMaxTargetDistance" xml:space="preserve">
+    <value>最大目標距離</value>
+  </data>
+  <data name="HelpText_DPSMaxTargetDistance" xml:space="preserve">
+    <value>所有選目標模式（Manual 除外）搜尋目標的最大距離。僅限 1 到 30。</value>
+  </data>
+  <data name="Label_IgnoreRangeInBoss" xml:space="preserve">
+    <value>頭目戰時忽略最大目標距離</value>
+  </data>
+  <data name="HelpText_IgnoreRangeInBoss" xml:space="preserve">
+    <value>僅限頭目戰：不論距離，任何目標都可以成為攻擊對象。</value>
+  </data>
+  <data name="Checkbox_FATEPriority" xml:space="preserve">
+    <value>優先 FATE 目標</value>
+  </data>
+  <data name="Checkbox_QuestPriority" xml:space="preserve">
+    <value>優先任務目標</value>
+  </data>
+  <data name="Checkbox_TreasureHuntPriority" xml:space="preserve">
+    <value>優先寶物狩獵擊殺順序</value>
+  </data>
+  <data name="HelpText_TreasureHuntPriority" xml:space="preserve">
+    <value>當敵人名牌上有編號標記（1–5）時，自動循環只會攻擊剩餘編號最小的敵人，直到其被擊敗。用於寶物地圖中的敵人；只要出現這些標記的地方都適用。</value>
+  </data>
+  <data name="Checkbox_PreferNonCombat" xml:space="preserve">
+    <value>優先未進入戰鬥的目標</value>
+  </data>
+  <data name="Checkbox_OnlyAttackInCombat" xml:space="preserve">
+    <value>僅攻擊已在戰鬥中的目標</value>
+  </data>
+  <data name="Checkbox_UnTargetAndDisableForPenalty" xml:space="preserve">
+    <value>行動懲罰機制時暫停</value>
+  </data>
+  <data name="Checkbox_DPSAlwaysHardTarget" xml:space="preserve">
+    <value>一律設定固定目標</value>
+  </data>
+  <data name="Label_IgnoredNPCs" xml:space="preserve">
+    <value>忽略的 NPC</value>
+  </data>
+  <data name="HelpText_UnTargetAndDisableForPenalty" xml:space="preserve">
+    <value>如果偵測到玩家身上有行動懲罰效果（例如熱病，或加速度炸彈等類似效果），一行動就會受到傷害，此選項會取消目前目標並停止自動循環的技能。</value>
+  </data>
+  <data name="HelpText_DPSAlwaysHardTarget" xml:space="preserve">
+    <value>自動循環不需要選中敵人也能運作，但啟用此設定後，它在攻擊時一律會設定你的固定目標。</value>
+  </data>
+  <data name="HelpText_IgnoredNPCs" xml:space="preserve">
+    <value>自動循環會忽略這些 NPC。
+此 NPC 的所有個體都不會被自動選為目標（Manual 仍可攻擊）。
+要從清單中移除 NPC，請選擇它並按下方的刪除按鈕。
+要將 NPC 加入清單，請選中該 NPC 並使用指令：/wrath ignore</value>
+  </data>
+  <data name="Button_DeleteFromIgnored" xml:space="preserve">
+    <value>從忽略清單刪除</value>
+  </data>
+  <data name="Header_HealingSettings" xml:space="preserve">
+    <value>治療設定</value>
+  </data>
+  <data name="Label_HealingTargetingMode" xml:space="preserve">
+    <value>治療選目標模式</value>
+  </data>
+  <data name="HelpText_HealerTargetingMode" xml:space="preserve">
+    <value>Manual - 只會治療你手動選中的目標。如果目標未達到下方的治療門檻條件，會略過治療改為輸出（若也已啟用）。
+Highest Current - 優先目前 HP% 最高的隊友。
+Lowest Current - 優先目前 HP% 最低的隊友。</value>
+  </data>
+  <data name="Slider_SingleTargetHPP" xml:space="preserve">
+    <value>單體治療 HP% 門檻</value>
+  </data>
+  <data name="Slider_SingleTargetRegenHPP" xml:space="preserve">
+    <value>單體治療 HP% 門檻（目標有再生／吉星相位）</value>
+  </data>
+  <data name="HelpText_SingleTargetRegenHPP" xml:space="preserve">
+    <value>通常應設得比上一項低。</value>
+  </data>
+  <data name="Slider_SingleTargetExcogHPP" xml:space="preserve">
+    <value>單體治療 HP% 門檻（目標有深謀遠慮之策）</value>
+  </data>
+  <data name="HelpText_SingleTargetExcogHPP" xml:space="preserve">
+    <value>通常應設得比上一項低。</value>
+  </data>
+  <data name="Slider_AoETargetHPP" xml:space="preserve">
+    <value>範圍治療 HP% 門檻</value>
+  </data>
+  <data name="Input_AoEHealTargetCount" xml:space="preserve">
+    <value>範圍治療功能所需目標數</value>
+  </data>
+  <data name="HelpText_AoEHealTargetCount" xml:space="preserve">
+    <value>停用此項會關閉範圍治療功能。否則，需要有這個數量的目標位於範圍功能的治療範圍內才會使用。</value>
+  </data>
+  <data name="Input_HealDelay" xml:space="preserve">
+    <value>符合上述條件後開始治療的延遲（秒）</value>
+  </data>
+  <data name="HelpText_HealDelay" xml:space="preserve">
+    <value>不要設太高！1 到 2 秒通常就足以看起來像是自然的反應。</value>
+  </data>
+  <data name="Checkbox_AutoRez" xml:space="preserve">
+    <value>自動復活</value>
+  </data>
+  <data name="HelpText_AutoRez" xml:space="preserve">
+    <value>會嘗試復活倒下的隊友。
+適用於{0}、{1}、{2}、{3}、{4}，以及{5}（{6}／{7}）</value>
+  </data>
+  <data name="Checkbox_AutoRezOutOfParty" xml:space="preserve">
+    <value>也套用於隊伍外成員</value>
+  </data>
+  <data name="Checkbox_AutoRezRequireSwift" xml:space="preserve">
+    <value>需要{0}／{1}</value>
+  </data>
+  <data name="HelpText_AutoRezRequireSwift" xml:space="preserve">
+    <value>需要可以使用{0}或{1}的{2}才會復活隊友，以避免詠唱施放。</value>
+  </data>
+  <data name="Checkbox_AutoRezDPSJobs" xml:space="preserve">
+    <value>套用於{0}與{1}</value>
+  </data>
+  <data name="HelpText_AutoRezDPSJobs" xml:space="preserve">
+    <value>以{0}或{1}遊玩時，也會嘗試復活倒下的隊友。{2}只會在{3}或{4}生效時復活。</value>
+  </data>
+  <data name="Checkbox_AutoRezDPSJobsHealersOnly" xml:space="preserve">
+    <value>只復活能復活的人</value>
+  </data>
+  <data name="HelpText_AutoRezDPSJobsHealersOnly" xml:space="preserve">
+    <value>以{0}或{1}遊玩時，只會嘗試復活補師與能復活的職業</value>
+  </data>
+  <data name="Checkbox_AutoCleanse" xml:space="preserve">
+    <value>自動{0}</value>
+  </data>
+  <data name="HelpText_AutoCleanse" xml:space="preserve">
+    <value>會對可驅散的減益使用{0}（治療優先）。</value>
+  </data>
+  <data name="Checkbox_ManageKardia" xml:space="preserve">
+    <value>[{0}] 自動管理{1}</value>
+  </data>
+  <data name="HelpText_ManageKardia" xml:space="preserve">
+    <value>將{0}切換到目前被敵人鎖定的隊友，若有多人被鎖定則優先坦克。</value>
+  </data>
+  <data name="Checkbox_KardiaTanksOnly" xml:space="preserve">
+    <value>{0}只切換給坦克</value>
+  </data>
+  <data name="Checkbox_PreEmptiveHoT" xml:space="preserve">
+    <value>[{0}/{1}/{2}/{3}] 對焦點目標預先施加持續治療／護盾</value>
+  </data>
+  <data name="HelpText_PreEmptiveHoT" xml:space="preserve">
+    <value>在戰鬥外，當焦點目標距離敵人 30 米以內時，對其施加{0}／{1}／{2}／{3}。（會略過「僅限戰鬥中」設定）</value>
+  </data>
+  <data name="Checkbox_IncludeNPCs" xml:space="preserve">
+    <value>治療友方 NPC</value>
+  </data>
+  <data name="HelpText_IncludeNPCs" xml:space="preserve">
+    <value>適用於需要治療 NPC、但 NPC 不會直接加入隊伍的補師任務。</value>
+  </data>
+  <data name="Checkbox_HealerAlwaysHardTarget" xml:space="preserve">
+    <value>一律設定固定目標###HealerHardTarget</value>
+  </data>
+  <data name="HelpText_HealerAlwaysHardTarget" xml:space="preserve">
+    <value>自動循環不需要選中隊友也能運作，但啟用此設定後，它在治療時一律會設定你的固定目標。</value>
+  </data>
+  <data name="Label_Advanced" xml:space="preserve">
+    <value>進階</value>
+  </data>
+  <data name="Input_ThrottleDelay" xml:space="preserve">
+    <value>節流延遲（毫秒）</value>
+  </data>
+  <data name="HelpText_ThrottleDelay" xml:space="preserve">
+    <value>基於效能考量，自動循環內建節流機制，每隔一定毫秒數才執行一次。如果遇到幀率問題，請嘗試提高此值。請注意，設得太高可能會造成技能空檔，請自行嘗試調整。</value>
+  </data>
+  <data name="Checkbox_Orbwalker" xml:space="preserve">
+    <value>啟用 Orbwalker 整合</value>
+  </data>
+  <data name="HelpText_Orbwalker" xml:space="preserve">
+    <value>讓自動循環在移動中也能使用需要詠唱的技能，因為 Orbwalker 會在詠唱期間鎖定移動。如果尚未啟用，你可能需要在 Orbwalker 中啟用「Buffer Initial Cast」設定。需要安裝並啟用 Orbwalker 外掛程式。</value>
+  </data>
+  <data name="Checkbox_HandleRaidwides" xml:space="preserve">
+    <value>應對偵測到的全場傷害</value>
+  </data>
+  <data name="HelpText_HandleRaidwides" xml:space="preserve">
+    <value>會在偵測到全場傷害或團隊傷害前使用技能來減傷或補滿隊友 HP。最多 3 個技能（不含用於準備的{0}）</value>
+  </data>
+  <data name="Checkbox_HandleTankbusters" xml:space="preserve">
+    <value>應對偵測到的死刑</value>
+  </data>
+  <data name="HelpText_HandleTankbusters" xml:space="preserve">
+    <value>會在偵測到死刑前使用技能來減輕被鎖定隊友受到的傷害。最多 1 個技能（不含用於準備的{0}）</value>
+  </data>
+  <data name="Include_Shields" xml:space="preserve">
+    <value>包含護盾</value>
+  </data>
+  <data name="Include_Shields_Helptext" xml:space="preserve">
+    <value>在所有 HP 判斷中計入護盾百分比。</value>
+  </data>
+  <data name="PauseNoTarget" xml:space="preserve">
+    <value>未選中目標時暫停連擊技能</value>
+  </data>
+  <data name="PauseNoTargetHelp" xml:space="preserve">
+    <value>當所選的選目標模式下沒有選中目標時，暫停所有來自連擊的技能。非常適合在沒有目標時阻止自身技能。</value>
+  </data>
+  <data name="AutomaticActivationHeader" xml:space="preserve">
+    <value>自動啟用設定</value>
+  </data>
+  <data name="CombatSettingHeader" xml:space="preserve">
+    <value>戰鬥設定</value>
+  </data>
+  <data name="OnlyAoEManualTargetSet" xml:space="preserve">
+    <value>僅在手動設定目標時使用範圍攻擊</value>
+  </data>
+  <data name="OnlyAoEManualTargetSetHelp" xml:space="preserve">
+    <value>仍會對最佳目標使用範圍攻擊，但只有在你先設定固定目標之後（之後可能會切換到最佳目標）。</value>
+  </data>
+  <data name="Description_CombatSettings" xml:space="preserve">
+    <value>戰鬥中的行為</value>
+  </data>
+  <data name="Description_AutomaticActivation" xml:space="preserve">
+    <value>進入與離開副本</value>
+  </data>
+  <data name="Description_DamageSettings" xml:space="preserve">
+    <value>輸出選目標與忽略的 NPC</value>
+  </data>
+  <data name="Description_HealingSettings" xml:space="preserve">
+    <value>治療目標、門檻與復活</value>
+  </data>
+  <data name="Description_Advanced" xml:space="preserve">
+    <value>節流與 Orbwalker</value>
+  </data>
+  <data name="Info_SearchHint" xml:space="preserve">
+    <value>選項名稱或說明</value>
+  </data>
 </root>

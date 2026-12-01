@@ -79,6 +79,7 @@ public class Setting(
         Slider_Int,
         Slider_Float,
         Stack,
+        Keybind,
     }
     
     internal string Name { get; }

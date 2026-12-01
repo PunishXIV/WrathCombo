@@ -117,4 +117,300 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Checkbox_BypassFATETargets" xml:space="preserve">
+    <value>Ignorer pour les cibles d'ALEA</value>
+  </data>
+  <data name="Checkbox_BypassQuestTargets" xml:space="preserve">
+    <value>Ignorer pour les cibles de quête</value>
+  </data>
+  <data name="Checkbox_BypassSelfUse" xml:space="preserve">
+    <value>Ignorer quand le combo suggère une action sur soi</value>
+  </data>
+  <data name="Checkbox_DisableInstanceExit" xml:space="preserve">
+    <value>Désactiver en quittant un contenu instancié</value>
+  </data>
+  <data name="Checkbox_EnableAutoRotation" xml:space="preserve">
+    <value>Activer la rotation auto</value>
+  </data>
+  <data name="Checkbox_EnableInstancedEnter" xml:space="preserve">
+    <value>Activer automatiquement en contenu instancié</value>
+  </data>
+  <data name="Checkbox_EnforceBestAoETarget" xml:space="preserve">
+    <value>Imposer la meilleure cible pour les attaques de zone</value>
+  </data>
+  <data name="Checkbox_OnlyInCombat" xml:space="preserve">
+    <value>Limiter au combat</value>
+  </data>
+  <data name="Label_DamageSettings" xml:space="preserve">
+    <value>Paramètres de dégâts</value>
+  </data>
+  <data name="HelpText_AoETargetCount" xml:space="preserve">
+    <value>Désactiver cette option coupe les fonctionnalités de dégâts de zone. Sinon, le nombre de cibles indiqué doit être à portée de l'attaque de zone d'une fonctionnalité pour qu'elle soit utilisée. S'applique aux 3 rôles, et à toute fonctionnalité qui inflige des dégâts de zone.</value>
+  </data>
+  <data name="HelpText_BypassFATETargets" xml:space="preserve">
+    <value>Désactive Auto-Mode hors combat, sauf si vous êtes synchronisé sur un ALEA.</value>
+  </data>
+  <data name="HelpText_BypassQuestTargets" xml:space="preserve">
+    <value>Désactive Auto-Mode hors combat, sauf si vous êtes à portée d'une cible de quête.</value>
+  </data>
+  <data name="HelpText_BypassSelfUse" xml:space="preserve">
+    <value>Beaucoup de jobs ont une action utilisable hors combat, par exemple {0} ou {1}. Cette option permet de les utiliser sans être en combat.</value>
+  </data>
+  <data name="HelpText_DPSTargettingMode" xml:space="preserve">
+    <value>Manual - Vous laisse toutes les décisions de ciblage.
+Highest Max - Priorise les ennemis avec le plus de PV max.
+Lowest Max - Priorise les ennemis avec le moins de PV max.
+Highest Current - Priorise l'ennemi avec le plus de PV actuels.
+Lowest Current - Priorise l'ennemi avec le moins de PV actuels.
+Tank Target - Priorise la même cible que le premier tank de votre groupe.
+Nearest - Priorise la cible la plus proche de vous.
+Furthest - Priorise la cible la plus éloignée de vous.</value>
+  </data>
+  <data name="HelpText_EnforceBestAoETarget" xml:space="preserve">
+    <value>Dans tous les autres modes de ciblage, les attaques de zone choisissent la cible qui touche le plus d'ennemis. En mode Manual, elles ne le font que si cette case est cochée.</value>
+  </data>
+  <data name="HelpText_QueueWindow" xml:space="preserve">
+    <value>Détermine combien de temps avant la fin du temps de recharge global la prochaine compétence ou le prochain sort est mis en file. Votre latence peut influencer les actions utilisées : si vous remarquez des actions mal utilisées (par ex. deux Giga Glace d'affilée parce que les PM n'ont pas été mis à jour à temps), ajustez cette valeur.</value>
+  </data>
+  <data name="Info_Header" xml:space="preserve">
+    <value>C'est ici que vous configurez les paramètres dans lesquels la rotation auto fonctionne.
+Les fonctionnalités marquées d'une case « Auto-Mode » peuvent être utilisées avec la rotation auto.</value>
+  </data>
+  <data name="Input_AoETargetCount" xml:space="preserve">
+    <value>Cibles requises pour les fonctionnalités de dégâts de zone</value>
+  </data>
+  <data name="Input_AutoRotationDelay" xml:space="preserve">
+    <value>Délai avant d'activer la rotation auto au début du combat (secondes)</value>
+  </data>
+  <data name="Input_QueueWindow" xml:space="preserve">
+    <value>Fenêtre de file d'attente (s)</value>
+  </data>
+  <data name="Label_DPSTargetingMode" xml:space="preserve">
+    <value>Mode de ciblage</value>
+  </data>
+  <data name="Label_DPSMaxTargetDistance" xml:space="preserve">
+    <value>Distance de ciblage max</value>
+  </data>
+  <data name="HelpText_DPSMaxTargetDistance" xml:space="preserve">
+    <value>Distance maximale à laquelle tous les modes de ciblage (sauf Manual) cherchent une cible. Valeurs de 1 à 30 uniquement.</value>
+  </data>
+  <data name="Label_IgnoreRangeInBoss" xml:space="preserve">
+    <value>Ignorer la distance de ciblage max contre les boss</value>
+  </data>
+  <data name="HelpText_IgnoreRangeInBoss" xml:space="preserve">
+    <value>Uniquement contre les boss : n'importe quelle cible peut être attaquée, quelle que soit sa distance.</value>
+  </data>
+  <data name="Checkbox_FATEPriority" xml:space="preserve">
+    <value>Prioriser les cibles d'ALEA</value>
+  </data>
+  <data name="Checkbox_QuestPriority" xml:space="preserve">
+    <value>Prioriser les cibles de quête</value>
+  </data>
+  <data name="Checkbox_TreasureHuntPriority" xml:space="preserve">
+    <value>Prioriser l'ordre d'élimination des chasses au trésor</value>
+  </data>
+  <data name="HelpText_TreasureHuntPriority" xml:space="preserve">
+    <value>Quand les ennemis ont des marqueurs numérotés (1–5) sur leur plaque, la rotation auto n'attaque que le plus petit numéro restant jusqu'à ce qu'il meure. Utilisé pour les ennemis des cartes au trésor ; s'applique partout où ces marqueurs apparaissent.</value>
+  </data>
+  <data name="Checkbox_PreferNonCombat" xml:space="preserve">
+    <value>Prioriser les cibles hors combat</value>
+  </data>
+  <data name="Checkbox_OnlyAttackInCombat" xml:space="preserve">
+    <value>N'attaquer que les cibles déjà en combat</value>
+  </data>
+  <data name="Checkbox_UnTargetAndDisableForPenalty" xml:space="preserve">
+    <value>Pause pendant les mécaniques qui pénalisent les actions</value>
+  </data>
+  <data name="Checkbox_DPSAlwaysHardTarget" xml:space="preserve">
+    <value>Toujours définir la cible</value>
+  </data>
+  <data name="Label_IgnoredNPCs" xml:space="preserve">
+    <value>PNJ ignorés</value>
+  </data>
+  <data name="HelpText_UnTargetAndDisableForPenalty" xml:space="preserve">
+    <value>Retire votre cible actuelle et désactive les actions de la rotation auto si une pénalité d'action est détectée, comme Pyromanie (ou similaire, comme Bombe à accélération), qui vous blesserait si vous agissiez.</value>
+  </data>
+  <data name="HelpText_DPSAlwaysHardTarget" xml:space="preserve">
+    <value>La rotation auto n'a pas besoin de cibler les ennemis pour fonctionner, mais avec ce paramètre elle définira toujours votre cible quand elle attaque.</value>
+  </data>
+  <data name="HelpText_IgnoredNPCs" xml:space="preserve">
+    <value>Ces PNJ seront ignorés par la rotation auto.
+Toutes les occurrences de ce PNJ sont exclues du ciblage automatique (Manual fonctionne toujours).
+Pour retirer un PNJ de la liste, sélectionnez-le et appuyez sur le bouton Supprimer ci-dessous.
+Pour ajouter un PNJ à la liste, ciblez-le et utilisez la commande : /wrath ignore</value>
+  </data>
+  <data name="Button_DeleteFromIgnored" xml:space="preserve">
+    <value>Retirer des ignorés</value>
+  </data>
+  <data name="Header_HealingSettings" xml:space="preserve">
+    <value>Paramètres de soin</value>
+  </data>
+  <data name="Label_HealingTargetingMode" xml:space="preserve">
+    <value>Mode de ciblage des soins</value>
+  </data>
+  <data name="HelpText_HealerTargetingMode" xml:space="preserve">
+    <value>Manual - Ne soigne une cible que si vous la sélectionnez vous-même. Si la cible ne remplit pas les seuils de soin ci-dessous, les soins sont ignorés au profit des dégâts (si activés).
+Highest Current - Priorise le membre de l'équipe avec le plus haut pourcentage de PV actuels.
+Lowest Current - Priorise le membre de l'équipe avec le plus bas pourcentage de PV actuels.</value>
+  </data>
+  <data name="Slider_SingleTargetHPP" xml:space="preserve">
+    <value>Seuil de PV % monocible</value>
+  </data>
+  <data name="Slider_SingleTargetRegenHPP" xml:space="preserve">
+    <value>Seuil de PV % monocible (cible sous Récup/Bienfaisance aspectée)</value>
+  </data>
+  <data name="HelpText_SingleTargetRegenHPP" xml:space="preserve">
+    <value>Vous voudrez généralement le régler plus bas que le paramètre précédent.</value>
+  </data>
+  <data name="Slider_SingleTargetExcogHPP" xml:space="preserve">
+    <value>Seuil de PV % monocible (cible sous Traité de l'excogitation)</value>
+  </data>
+  <data name="HelpText_SingleTargetExcogHPP" xml:space="preserve">
+    <value>Vous voudrez généralement le régler plus bas que le paramètre précédent.</value>
+  </data>
+  <data name="Slider_AoETargetHPP" xml:space="preserve">
+    <value>Seuil de PV % de zone</value>
+  </data>
+  <data name="Input_AoEHealTargetCount" xml:space="preserve">
+    <value>Cibles requises pour les fonctionnalités de soin de zone</value>
+  </data>
+  <data name="HelpText_AoEHealTargetCount" xml:space="preserve">
+    <value>Désactiver cette option coupe les fonctionnalités de soin de zone. Sinon, le nombre de cibles indiqué doit être à portée du soin de zone d'une fonctionnalité pour qu'il soit utilisé.</value>
+  </data>
+  <data name="Input_HealDelay" xml:space="preserve">
+    <value>Délai avant de soigner une fois les conditions remplies (secondes)</value>
+  </data>
+  <data name="HelpText_HealDelay" xml:space="preserve">
+    <value>Ne le réglez pas trop haut ! 1 à 2 secondes suffisent généralement pour une réaction naturelle.</value>
+  </data>
+  <data name="Checkbox_AutoRez" xml:space="preserve">
+    <value>Réanimation auto</value>
+  </data>
+  <data name="HelpText_AutoRez" xml:space="preserve">
+    <value>Essaie de réanimer les membres de l'équipe morts.
+S'applique à {0}, {1}, {2}, {3}, {4} et {5} ({6}/{7})</value>
+  </data>
+  <data name="Checkbox_AutoRezOutOfParty" xml:space="preserve">
+    <value>Appliquer aux joueurs hors équipe</value>
+  </data>
+  <data name="Checkbox_AutoRezRequireSwift" xml:space="preserve">
+    <value>Exiger {0}/{1}</value>
+  </data>
+  <data name="HelpText_AutoRezRequireSwift" xml:space="preserve">
+    <value>Exige que {0} ou {2} ({1}) soit disponible pour réanimer un membre de l'équipe, pour éviter les incantations.</value>
+  </data>
+  <data name="Checkbox_AutoRezDPSJobs" xml:space="preserve">
+    <value>Appliquer à {0} et {1}</value>
+  </data>
+  <data name="HelpText_AutoRezDPSJobs" xml:space="preserve">
+    <value>En jouant {0} ou {1}, essaie aussi de réanimer un membre de l'équipe mort. {2} ne réanime qu'avec {3} ou {4} actif.</value>
+  </data>
+  <data name="Checkbox_AutoRezDPSJobsHealersOnly" xml:space="preserve">
+    <value>Ne réanimer que les réanimateurs</value>
+  </data>
+  <data name="HelpText_AutoRezDPSJobsHealersOnly" xml:space="preserve">
+    <value>En jouant {0} ou {1}, n'essaie de réanimer que les soigneurs et les jobs capables de réanimer</value>
+  </data>
+  <data name="Checkbox_AutoCleanse" xml:space="preserve">
+    <value>{0} auto</value>
+  </data>
+  <data name="HelpText_AutoCleanse" xml:space="preserve">
+    <value>Utilise {0} sur tous les malus dissipables (les soins restent prioritaires).</value>
+  </data>
+  <data name="Checkbox_ManageKardia" xml:space="preserve">
+    <value>[{0}] Gérer automatiquement {1}</value>
+  </data>
+  <data name="HelpText_ManageKardia" xml:space="preserve">
+    <value>Déplace {0} vers les membres de l'équipe ciblés par les ennemis, en priorisant les tanks si plusieurs personnes sont ciblées.</value>
+  </data>
+  <data name="Checkbox_KardiaTanksOnly" xml:space="preserve">
+    <value>Limiter le déplacement de {0} aux tanks</value>
+  </data>
+  <data name="Checkbox_PreEmptiveHoT" xml:space="preserve">
+    <value>[{0}/{1}/{2}/{3}] Appliquer à l'avance soins sur la durée/boucliers sur la cible focus</value>
+  </data>
+  <data name="HelpText_PreEmptiveHoT" xml:space="preserve">
+    <value>Applique {0}/{1}/{2}/{3} sur votre cible focus hors combat quand elle est à 30 m ou moins d'un ennemi. (Ignore le paramètre « Limiter au combat »)</value>
+  </data>
+  <data name="Checkbox_IncludeNPCs" xml:space="preserve">
+    <value>Soigner les PNJ alliés</value>
+  </data>
+  <data name="HelpText_IncludeNPCs" xml:space="preserve">
+    <value>Utile pour les quêtes de soigneur où il faut soigner des PNJ qui ne sont pas ajoutés directement à votre équipe.</value>
+  </data>
+  <data name="Checkbox_HealerAlwaysHardTarget" xml:space="preserve">
+    <value>Toujours définir la cible###HealerHardTarget</value>
+  </data>
+  <data name="HelpText_HealerAlwaysHardTarget" xml:space="preserve">
+    <value>La rotation auto n'a pas besoin de cibler les alliés pour fonctionner, mais avec ce paramètre elle définira toujours votre cible quand elle soigne.</value>
+  </data>
+  <data name="Label_Advanced" xml:space="preserve">
+    <value>Avancé</value>
+  </data>
+  <data name="Input_ThrottleDelay" xml:space="preserve">
+    <value>Délai de limitation (ms)</value>
+  </data>
+  <data name="HelpText_ThrottleDelay" xml:space="preserve">
+    <value>La rotation auto a un limiteur intégré qui ne la fait tourner que toutes les X millisecondes, pour les performances. Si vous avez des problèmes de fréquence d'images, augmentez cette valeur. Attention, une valeur trop haute peut faire perdre du temps entre les actions : faites des essais.</value>
+  </data>
+  <data name="Checkbox_Orbwalker" xml:space="preserve">
+    <value>Activer l'intégration Orbwalker</value>
+  </data>
+  <data name="HelpText_Orbwalker" xml:space="preserve">
+    <value>Permet à la rotation auto d'utiliser des actions avec incantation même en mouvement, car Orbwalker bloque le déplacement pendant l'incantation. Vous devrez peut-être activer le paramètre « Buffer Initial Cast » dans Orbwalker. Nécessite un plugin Orbwalker installé et activé.</value>
+  </data>
+  <data name="Checkbox_HandleRaidwides" xml:space="preserve">
+    <value>Gérer les attaques de zone détectées</value>
+  </data>
+  <data name="HelpText_HandleRaidwides" xml:space="preserve">
+    <value>Essaie d'utiliser des actions avant les dégâts de zone ou de groupe détectés pour les atténuer ou remonter les PV de l'équipe. 3 actions max (sans compter {0} pour la préparation)</value>
+  </data>
+  <data name="Checkbox_HandleTankbusters" xml:space="preserve">
+    <value>Gérer les tankbusters détectés</value>
+  </data>
+  <data name="HelpText_HandleTankbusters" xml:space="preserve">
+    <value>Essaie d'utiliser des actions avant les tankbusters détectés pour atténuer les dégâts sur le membre ciblé. 1 action max (sans compter {0} pour la préparation)</value>
+  </data>
+  <data name="Include_Shields" xml:space="preserve">
+    <value>Inclure les boucliers</value>
+  </data>
+  <data name="Include_Shields_Helptext" xml:space="preserve">
+    <value>Inclut le pourcentage de bouclier dans toutes les vérifications de PV.</value>
+  </data>
+  <data name="PauseNoTarget" xml:space="preserve">
+    <value>Mettre en pause les actions des combos sans cible</value>
+  </data>
+  <data name="PauseNoTargetHelp" xml:space="preserve">
+    <value>Met en pause toutes les actions venant des combos quand aucune cible n'est sélectionnée avec le mode de ciblage choisi. Idéal pour bloquer les actions sur soi quand aucune cible n'est disponible.</value>
+  </data>
+  <data name="AutomaticActivationHeader" xml:space="preserve">
+    <value>Paramètres d'activation automatique</value>
+  </data>
+  <data name="CombatSettingHeader" xml:space="preserve">
+    <value>Paramètres de combat</value>
+  </data>
+  <data name="OnlyAoEManualTargetSet" xml:space="preserve">
+    <value>Zone uniquement si une cible manuelle est définie</value>
+  </data>
+  <data name="OnlyAoEManualTargetSetHelp" xml:space="preserve">
+    <value>Utilise toujours les attaques de zone sur la meilleure cible, mais seulement après que vous avez défini une cible (elle peut ensuite passer sur la meilleure cible).</value>
+  </data>
+  <data name="Description_CombatSettings" xml:space="preserve">
+    <value>Son comportement en combat</value>
+  </data>
+  <data name="Description_AutomaticActivation" xml:space="preserve">
+    <value>Entrée et sortie des instances</value>
+  </data>
+  <data name="Description_DamageSettings" xml:space="preserve">
+    <value>Ciblage offensif et PNJ ignorés</value>
+  </data>
+  <data name="Description_HealingSettings" xml:space="preserve">
+    <value>Cibles de soin, seuils et réanimations</value>
+  </data>
+  <data name="Description_Advanced" xml:space="preserve">
+    <value>Limiteur et Orbwalker</value>
+  </data>
+  <data name="Info_SearchHint" xml:space="preserve">
+    <value>Nom ou description d'option</value>
+  </data>
 </root>

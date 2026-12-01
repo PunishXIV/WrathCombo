@@ -88,6 +88,24 @@ namespace WrathCombo.Resources.Localization.UI.Features {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All.
+        /// </summary>
+        internal static string Filter_All {
+            get {
+                return ResourceManager.GetString("Filter_All", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Other.
+        /// </summary>
+        internal static string Filter_Other {
+            get {
+                return ResourceManager.GetString("Filter_Other", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add this feature to Auto-Rotation.
         ///Auto-Rotation will automatically use the actions selected within the feature, allowing you to focus on movement. Configure the settings in the &apos;Auto-Rotation&apos; section..
         /// </summary>
@@ -173,6 +191,15 @@ namespace WrathCombo.Resources.Localization.UI.Features {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Make sure your keyword is valid..
+        /// </summary>
+        internal static string Info_InvalidKeyword {
+            get {
+                return ResourceManager.GetString("Info_InvalidKeyword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Action Replacing is Disabled in Settings! PvP Combos will not work!.
         /// </summary>
         internal static string Info_pvpActionReplacingWarning {
@@ -232,6 +259,42 @@ namespace WrathCombo.Resources.Localization.UI.Features {
         internal static string Label_ConflictsWith {
             get {
                 return ResourceManager.GetString("Label_ConflictsWith", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current.
+        /// </summary>
+        internal static string Label_Current {
+            get {
+                return ResourceManager.GetString("Label_Current", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} enabled.
+        /// </summary>
+        internal static string Label_EnabledCount {
+            get {
+                return ResourceManager.GetString("Label_EnabledCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jobs.
+        /// </summary>
+        internal static string Label_Jobs {
+            get {
+                return ResourceManager.GetString("Label_Jobs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Limited Jobs and Misc.
+        /// </summary>
+        internal static string Label_LimitedJobsAndMisc {
+            get {
+                return ResourceManager.GetString("Label_LimitedJobsAndMisc", resourceCulture);
             }
         }
         

@@ -171,4 +171,64 @@
     <value>若启用了任一复活功能的重定向，
 这是 Wrath 尝试选择复活目标的顺序。</value>
   </data>
+  <data name="Description_MainUIOptions" xml:space="preserve">
+    <value>窗口、提醒与显示</value>
+  </data>
+  <data name="Description_RotationBehaviorOptions" xml:space="preserve">
+    <value>预输入、时机与移动</value>
+  </data>
+  <data name="Description_TargetingOptions" xml:space="preserve">
+    <value>重定向与治疗优先级</value>
+  </data>
+  <data name="Description_TroubleshootingOptions" xml:space="preserve">
+    <value>日志与调试文件</value>
+  </data>
+  <data name="Theme_FeatureList" xml:space="preserve">
+    <value>功能列表</value>
+  </data>
+  <data name="Theme_OpeningTheWindow" xml:space="preserve">
+    <value>打开窗口</value>
+  </data>
+  <data name="Theme_ServerInfoBar" xml:space="preserve">
+    <value>服务器信息栏</value>
+  </data>
+  <data name="Theme_ChatAndMessages" xml:space="preserve">
+    <value>聊天与消息</value>
+  </data>
+  <data name="Theme_AlertsAndHighlights" xml:space="preserve">
+    <value>提醒与高亮</value>
+  </data>
+  <data name="Theme_CoreBehavior" xml:space="preserve">
+    <value>核心行为</value>
+  </data>
+  <data name="Theme_QueueingAndWeaving" xml:space="preserve">
+    <value>预输入与插入</value>
+  </data>
+  <data name="Theme_TimingAndDistance" xml:space="preserve">
+    <value>时机与距离</value>
+  </data>
+  <data name="Theme_Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Theme_Accessibility" xml:space="preserve">
+    <value>无障碍</value>
+  </data>
+  <data name="Theme_Appearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="Keybind_Waiting" xml:space="preserve">
+    <value>请按下按键……（Esc）</value>
+  </data>
+  <data name="Keybind_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Keybind_Clear" xml:space="preserve">
+    <value>清除快捷键</value>
+  </data>
+  <data name="Keybind_Reset" xml:space="preserve">
+    <value>恢复默认</value>
+  </data>
+  <data name="Warning_AccentContrast" xml:space="preserve">
+    <value>这个颜色在深色窗口上不易辨认，使用它的文字和按钮可能难以看清。请试试更亮的颜色。</value>
+  </data>
 </root>

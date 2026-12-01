@@ -130,4 +130,19 @@
   <data name="Variant Dungeons" xml:space="preserve"><value>ヴァリアントダンジョン</value></data>
   <data name="Or" xml:space="preserve"><value>または</value></data>
   <data name="Raise" xml:space="preserve"><value>蘇生</value></data>
+  <data name="Tank" xml:space="preserve">
+    <value>タンク</value>
+  </data>
+  <data name="Healer" xml:space="preserve">
+    <value>ヒーラー</value>
+  </data>
+  <data name="DPS" xml:space="preserve">
+    <value>DPS</value>
+  </data>
+  <data name="Miscellaneous" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="Deep_Dungeon" xml:space="preserve">
+    <value>ディープダンジョン</value>
+  </data>
 </root>

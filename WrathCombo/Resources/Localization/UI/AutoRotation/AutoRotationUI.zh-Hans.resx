@@ -353,4 +353,64 @@
   <data name="HelpText_Orbwalker" xml:space="preserve">
     <value>启用后，自动循环可在移动中使用读条技能，因为 Orbwalker 会在读条期间锁定移动。若尚未启用，你可能还需要在 Orbwalker 中打开“Buffer Initial Cast”设置。需已安装并启用 Orbwalker 插件。</value>
   </data>
+  <data name="Checkbox_TreasureHuntPriority" xml:space="preserve">
+    <value>优先宝物狩猎击杀顺序</value>
+  </data>
+  <data name="HelpText_TreasureHuntPriority" xml:space="preserve">
+    <value>当敌人名牌上有编号标记（1–5）时，自动循环只会攻击剩余编号最小的敌人，直到其被击败。用于宝物地图中的敌人；只要出现这些标记的地方都适用。</value>
+  </data>
+  <data name="Checkbox_HandleRaidwides" xml:space="preserve">
+    <value>应对检测到的全屏伤害</value>
+  </data>
+  <data name="HelpText_HandleRaidwides" xml:space="preserve">
+    <value>会在检测到全屏伤害或团队伤害前使用技能来减伤或补满队友体力。最多 3 个技能（不含用于准备的 {0}）</value>
+  </data>
+  <data name="Checkbox_HandleTankbusters" xml:space="preserve">
+    <value>应对检测到的死刑</value>
+  </data>
+  <data name="HelpText_HandleTankbusters" xml:space="preserve">
+    <value>会在检测到死刑前使用技能来减轻被选中队员受到的伤害。最多 1 个技能（不含用于准备的 {0}）</value>
+  </data>
+  <data name="Include_Shields" xml:space="preserve">
+    <value>包含护盾</value>
+  </data>
+  <data name="Include_Shields_Helptext" xml:space="preserve">
+    <value>在所有体力判断中计入护盾百分比。</value>
+  </data>
+  <data name="PauseNoTarget" xml:space="preserve">
+    <value>未选中目标时暂停连击技能</value>
+  </data>
+  <data name="PauseNoTargetHelp" xml:space="preserve">
+    <value>当所选的选目标模式下没有选中目标时，暂停所有来自连击的技能。非常适合在没有目标时阻止自用技能。</value>
+  </data>
+  <data name="AutomaticActivationHeader" xml:space="preserve">
+    <value>自动启用设置</value>
+  </data>
+  <data name="CombatSettingHeader" xml:space="preserve">
+    <value>战斗设置</value>
+  </data>
+  <data name="OnlyAoEManualTargetSet" xml:space="preserve">
+    <value>仅在手动选中目标时使用 AoE</value>
+  </data>
+  <data name="OnlyAoEManualTargetSetHelp" xml:space="preserve">
+    <value>仍会对最佳目标使用 AoE，但只有在你先设置了固定目标之后（之后可能会切换到最佳目标）。</value>
+  </data>
+  <data name="Description_CombatSettings" xml:space="preserve">
+    <value>战斗中的行为</value>
+  </data>
+  <data name="Description_AutomaticActivation" xml:space="preserve">
+    <value>进入与离开副本</value>
+  </data>
+  <data name="Description_DamageSettings" xml:space="preserve">
+    <value>输出选目标与忽略的 NPC</value>
+  </data>
+  <data name="Description_HealingSettings" xml:space="preserve">
+    <value>治疗目标、阈值与复活</value>
+  </data>
+  <data name="Description_Advanced" xml:space="preserve">
+    <value>节流与 Orbwalker</value>
+  </data>
+  <data name="Info_SearchHint" xml:space="preserve">
+    <value>选项名称或说明</value>
+  </data>
 </root>

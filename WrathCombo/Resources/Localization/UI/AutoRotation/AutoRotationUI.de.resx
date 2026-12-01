@@ -117,4 +117,300 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Checkbox_BypassFATETargets" xml:space="preserve">
+    <value>Für FATE-Ziele umgehen</value>
+  </data>
+  <data name="Checkbox_BypassQuestTargets" xml:space="preserve">
+    <value>Für Questziele umgehen</value>
+  </data>
+  <data name="Checkbox_BypassSelfUse" xml:space="preserve">
+    <value>Umgehen, wenn die Kombo eine Aktion auf dich selbst vorschlägt</value>
+  </data>
+  <data name="Checkbox_DisableInstanceExit" xml:space="preserve">
+    <value>Nach Verlassen instanzierter Inhalte deaktivieren</value>
+  </data>
+  <data name="Checkbox_EnableAutoRotation" xml:space="preserve">
+    <value>Auto-Rotation aktivieren</value>
+  </data>
+  <data name="Checkbox_EnableInstancedEnter" xml:space="preserve">
+    <value>In instanzierten Inhalten automatisch aktivieren</value>
+  </data>
+  <data name="Checkbox_EnforceBestAoETarget" xml:space="preserve">
+    <value>Bestes Flächenziel erzwingen</value>
+  </data>
+  <data name="Checkbox_OnlyInCombat" xml:space="preserve">
+    <value>Nur im Kampf</value>
+  </data>
+  <data name="Label_DamageSettings" xml:space="preserve">
+    <value>Schadenseinstellungen</value>
+  </data>
+  <data name="HelpText_AoETargetCount" xml:space="preserve">
+    <value>Wenn du dies deaktivierst, werden Flächenschaden-Funktionen abgeschaltet. Andernfalls muss diese Anzahl an Zielen in Reichweite des Flächenangriffs einer Funktion sein, damit er eingesetzt wird. Gilt für alle 3 Rollen und für alle Funktionen, die Flächenschaden verursachen.</value>
+  </data>
+  <data name="HelpText_BypassFATETargets" xml:space="preserve">
+    <value>Deaktiviert Auto-Mode außerhalb des Kampfes, außer du bist an ein FATE angepasst.</value>
+  </data>
+  <data name="HelpText_BypassQuestTargets" xml:space="preserve">
+    <value>Deaktiviert Auto-Mode außerhalb des Kampfes, außer du bist in Reichweite eines Questziels.</value>
+  </data>
+  <data name="HelpText_BypassSelfUse" xml:space="preserve">
+    <value>Viele Jobs haben eine Aktion, die außerhalb des Kampfes eingesetzt werden kann, zum Beispiel {0} oder {1}. Damit können diese auch ohne Kampf eingesetzt werden.</value>
+  </data>
+  <data name="HelpText_DPSTargettingMode" xml:space="preserve">
+    <value>Manual - Überlässt alle Zielentscheidungen dir.
+Highest Max - Bevorzugt Gegner mit den höchsten maximalen LP.
+Lowest Max - Bevorzugt Gegner mit den niedrigsten maximalen LP.
+Highest Current - Bevorzugt den Gegner mit den höchsten aktuellen LP.
+Lowest Current - Bevorzugt den Gegner mit den niedrigsten aktuellen LP.
+Tank Target - Bevorzugt dasselbe Ziel wie der erste Tank deiner Gruppe.
+Nearest - Bevorzugt das Ziel, das dir am nächsten ist.
+Furthest - Bevorzugt das Ziel, das am weitesten von dir entfernt ist.</value>
+  </data>
+  <data name="HelpText_EnforceBestAoETarget" xml:space="preserve">
+    <value>In allen anderen Zielmodi wählen Flächenangriffe das Ziel nach der Anzahl getroffener Gegner. Im Modus Manual tun sie das nur, wenn dieses Kästchen aktiviert ist.</value>
+  </data>
+  <data name="HelpText_QueueWindow" xml:space="preserve">
+    <value>Bestimmt, wie lange vor dem Ende der globalen Abklingzeit die nächste Waffenfertigkeit oder der nächste Zauber eingereiht wird. Deine Latenz kann beeinflussen, welche Aktionen ausgeführt werden. Passe den Wert an, wenn dir falsche Aktionen auffallen, z. B. zweimal Eiska, weil die MP nicht rechtzeitig aktualisiert wurden.</value>
+  </data>
+  <data name="Info_Header" xml:space="preserve">
+    <value>Hier stellst du ein, in welchem Rahmen die Auto-Rotation arbeitet.
+Funktionen mit einem „Auto-Mode“-Kästchen können mit der Auto-Rotation genutzt werden.</value>
+  </data>
+  <data name="Input_AoETargetCount" xml:space="preserve">
+    <value>Benötigte Ziele für Flächenschaden-Funktionen</value>
+  </data>
+  <data name="Input_AutoRotationDelay" xml:space="preserve">
+    <value>Verzögerung bis zum Start der Auto-Rotation nach Kampfbeginn (Sekunden)</value>
+  </data>
+  <data name="Input_QueueWindow" xml:space="preserve">
+    <value>Warteschlangenfenster (s)</value>
+  </data>
+  <data name="Label_DPSTargetingMode" xml:space="preserve">
+    <value>Zielmodus</value>
+  </data>
+  <data name="Label_DPSMaxTargetDistance" xml:space="preserve">
+    <value>Maximale Zieldistanz</value>
+  </data>
+  <data name="HelpText_DPSMaxTargetDistance" xml:space="preserve">
+    <value>Maximale Distanz, in der alle Zielmodi (außer Manual) nach einem Ziel suchen. Nur Werte von 1 bis 30.</value>
+  </data>
+  <data name="Label_IgnoreRangeInBoss" xml:space="preserve">
+    <value>Maximale Zieldistanz in Bosskämpfen ignorieren</value>
+  </data>
+  <data name="HelpText_IgnoreRangeInBoss" xml:space="preserve">
+    <value>Nur in Bosskämpfen: Jedes Ziel kann unabhängig von seiner Entfernung angegriffen werden.</value>
+  </data>
+  <data name="Checkbox_FATEPriority" xml:space="preserve">
+    <value>FATE-Ziele bevorzugen</value>
+  </data>
+  <data name="Checkbox_QuestPriority" xml:space="preserve">
+    <value>Questziele bevorzugen</value>
+  </data>
+  <data name="Checkbox_TreasureHuntPriority" xml:space="preserve">
+    <value>Reihenfolge bei Schatzsuchen bevorzugen</value>
+  </data>
+  <data name="HelpText_TreasureHuntPriority" xml:space="preserve">
+    <value>Wenn Gegner nummerierte Markierungen (1–5) über dem Namen haben, greift die Auto-Rotation nur die niedrigste verbleibende Nummer an, bis sie besiegt ist. Wird für Gegner von Schatzkarten genutzt; gilt überall, wo diese Markierungen erscheinen.</value>
+  </data>
+  <data name="Checkbox_PreferNonCombat" xml:space="preserve">
+    <value>Ziele außerhalb des Kampfes bevorzugen</value>
+  </data>
+  <data name="Checkbox_OnlyAttackInCombat" xml:space="preserve">
+    <value>Nur Ziele angreifen, die bereits kämpfen</value>
+  </data>
+  <data name="Checkbox_UnTargetAndDisableForPenalty" xml:space="preserve">
+    <value>Bei Mechaniken mit Aktionsstrafe pausieren</value>
+  </data>
+  <data name="Checkbox_DPSAlwaysHardTarget" xml:space="preserve">
+    <value>Immer festes Ziel setzen</value>
+  </data>
+  <data name="Label_IgnoredNPCs" xml:space="preserve">
+    <value>Ignorierte NPCs</value>
+  </data>
+  <data name="HelpText_UnTargetAndDisableForPenalty" xml:space="preserve">
+    <value>Hebt dein aktuelles Ziel auf und deaktiviert die Aktionen der Auto-Rotation, wenn eine Aktionsstrafe erkannt wird, etwa Pyretisch (oder Ähnliches wie Beschleunigungsbombe), die dir schaden würde, sobald du handelst.</value>
+  </data>
+  <data name="HelpText_DPSAlwaysHardTarget" xml:space="preserve">
+    <value>Die Auto-Rotation muss Gegner nicht anvisieren, um zu funktionieren, aber mit dieser Einstellung setzt sie beim Angreifen immer dein festes Ziel.</value>
+  </data>
+  <data name="HelpText_IgnoredNPCs" xml:space="preserve">
+    <value>Diese NPCs werden von der Auto-Rotation ignoriert.
+Jedes Exemplar dieses NPCs wird von der automatischen Zielwahl ausgeschlossen (Manual funktioniert weiterhin).
+Um einen NPC aus der Liste zu entfernen, wähle ihn aus und drücke unten die Schaltfläche zum Löschen.
+Um einen NPC hinzuzufügen, visiere ihn an und nutze den Befehl: /wrath ignore</value>
+  </data>
+  <data name="Button_DeleteFromIgnored" xml:space="preserve">
+    <value>Aus Ignorierliste löschen</value>
+  </data>
+  <data name="Header_HealingSettings" xml:space="preserve">
+    <value>Heilungseinstellungen</value>
+  </data>
+  <data name="Label_HealingTargetingMode" xml:space="preserve">
+    <value>Heiler-Zielmodus</value>
+  </data>
+  <data name="HelpText_HealerTargetingMode" xml:space="preserve">
+    <value>Manual - Heilt ein Ziel nur, wenn du es selbst auswählst. Erfüllt das Ziel die Heilschwellen unten nicht, wird die Heilung zugunsten von Schaden übersprungen (falls ebenfalls aktiviert).
+Highest Current - Bevorzugt das Gruppenmitglied mit den höchsten aktuellen LP in %.
+Lowest Current - Bevorzugt das Gruppenmitglied mit den niedrigsten aktuellen LP in %.</value>
+  </data>
+  <data name="Slider_SingleTargetHPP" xml:space="preserve">
+    <value>LP%-Schwelle Einzelziel</value>
+  </data>
+  <data name="Slider_SingleTargetRegenHPP" xml:space="preserve">
+    <value>LP%-Schwelle Einzelziel (Ziel hat Regena/Harmonischer Orbis)</value>
+  </data>
+  <data name="HelpText_SingleTargetRegenHPP" xml:space="preserve">
+    <value>Normalerweise solltest du das niedriger einstellen als die vorige Einstellung.</value>
+  </data>
+  <data name="Slider_SingleTargetExcogHPP" xml:space="preserve">
+    <value>LP%-Schwelle Einzelziel (Ziel hat Weise Voraussicht)</value>
+  </data>
+  <data name="HelpText_SingleTargetExcogHPP" xml:space="preserve">
+    <value>Normalerweise solltest du das niedriger einstellen als die vorige Einstellung.</value>
+  </data>
+  <data name="Slider_AoETargetHPP" xml:space="preserve">
+    <value>LP%-Schwelle Fläche</value>
+  </data>
+  <data name="Input_AoEHealTargetCount" xml:space="preserve">
+    <value>Benötigte Ziele für Flächenheilungs-Funktionen</value>
+  </data>
+  <data name="HelpText_AoEHealTargetCount" xml:space="preserve">
+    <value>Wenn du dies deaktivierst, werden Flächenheilungs-Funktionen abgeschaltet. Andernfalls muss diese Anzahl an Zielen in Reichweite der Flächenheilung einer Funktion sein, damit sie eingesetzt wird.</value>
+  </data>
+  <data name="Input_HealDelay" xml:space="preserve">
+    <value>Verzögerung bis zum Heilen, sobald die Bedingungen oben erfüllt sind (Sekunden)</value>
+  </data>
+  <data name="HelpText_HealDelay" xml:space="preserve">
+    <value>Nicht zu hoch einstellen! 1–2 Sekunden reichen meist, um wie eine natürliche Reaktion zu wirken.</value>
+  </data>
+  <data name="Checkbox_AutoRez" xml:space="preserve">
+    <value>Automatisch wiederbeleben</value>
+  </data>
+  <data name="HelpText_AutoRez" xml:space="preserve">
+    <value>Versucht, gefallene Gruppenmitglieder wiederzubeleben.
+Gilt für {0}, {1}, {2}, {3}, {4} und {5} ({6}/{7})</value>
+  </data>
+  <data name="Checkbox_AutoRezOutOfParty" xml:space="preserve">
+    <value>Auch auf Spieler außerhalb der Gruppe anwenden</value>
+  </data>
+  <data name="Checkbox_AutoRezRequireSwift" xml:space="preserve">
+    <value>{0}/{1} voraussetzen</value>
+  </data>
+  <data name="HelpText_AutoRezRequireSwift" xml:space="preserve">
+    <value>Setzt voraus, dass {0} oder {2} von {1} verfügbar ist, um ein Gruppenmitglied wiederzubeleben, damit nicht mit Zauberzeit gewirkt wird.</value>
+  </data>
+  <data name="Checkbox_AutoRezDPSJobs" xml:space="preserve">
+    <value>Auf {0} und {1} anwenden</value>
+  </data>
+  <data name="HelpText_AutoRezDPSJobs" xml:space="preserve">
+    <value>Als {0} oder {1} wird ebenfalls versucht, ein gefallenes Gruppenmitglied wiederzubeleben. {2} belebt nur mit aktivem {3} oder {4} wieder.</value>
+  </data>
+  <data name="Checkbox_AutoRezDPSJobsHealersOnly" xml:space="preserve">
+    <value>Nur Wiederbeleber wiederbeleben</value>
+  </data>
+  <data name="HelpText_AutoRezDPSJobsHealersOnly" xml:space="preserve">
+    <value>Als {0} oder {1} wird nur versucht, Heiler und andere Wiederbeleber wiederzubeleben</value>
+  </data>
+  <data name="Checkbox_AutoCleanse" xml:space="preserve">
+    <value>Automatisch {0}</value>
+  </data>
+  <data name="HelpText_AutoCleanse" xml:space="preserve">
+    <value>Setzt {0} auf alle aufhebbaren Schwächungen ein (Heilung hat Vorrang).</value>
+  </data>
+  <data name="Checkbox_ManageKardia" xml:space="preserve">
+    <value>[{0}] {1} automatisch verwalten</value>
+  </data>
+  <data name="HelpText_ManageKardia" xml:space="preserve">
+    <value>Wechselt {0} auf Gruppenmitglieder, die gerade von Gegnern anvisiert werden, und bevorzugt Tanks, wenn mehrere anvisiert werden.</value>
+  </data>
+  <data name="Checkbox_KardiaTanksOnly" xml:space="preserve">
+    <value>{0} nur auf Tanks wechseln</value>
+  </data>
+  <data name="Checkbox_PreEmptiveHoT" xml:space="preserve">
+    <value>[{0}/{1}/{2}/{3}] Heilung über Zeit/Schilde vorab auf Fokusziel anwenden</value>
+  </data>
+  <data name="HelpText_PreEmptiveHoT" xml:space="preserve">
+    <value>Wendet außerhalb des Kampfes {0}/{1}/{2}/{3} auf dein Fokusziel an, wenn es 30 m oder näher an einem Gegner ist. (Umgeht die Einstellung „Nur im Kampf“)</value>
+  </data>
+  <data name="Checkbox_IncludeNPCs" xml:space="preserve">
+    <value>Freundliche NPCs heilen</value>
+  </data>
+  <data name="HelpText_IncludeNPCs" xml:space="preserve">
+    <value>Nützlich bei Heiler-Quests, in denen NPCs geheilt werden müssen, die nicht direkt zu deiner Gruppe gehören.</value>
+  </data>
+  <data name="Checkbox_HealerAlwaysHardTarget" xml:space="preserve">
+    <value>Immer festes Ziel setzen###HealerHardTarget</value>
+  </data>
+  <data name="HelpText_HealerAlwaysHardTarget" xml:space="preserve">
+    <value>Die Auto-Rotation muss Verbündete nicht anvisieren, um zu funktionieren, aber mit dieser Einstellung setzt sie beim Heilen immer dein festes Ziel.</value>
+  </data>
+  <data name="Label_Advanced" xml:space="preserve">
+    <value>Erweitert</value>
+  </data>
+  <data name="Input_ThrottleDelay" xml:space="preserve">
+    <value>Drosselungsverzögerung (ms)</value>
+  </data>
+  <data name="HelpText_ThrottleDelay" xml:space="preserve">
+    <value>Die Auto-Rotation hat aus Leistungsgründen eine eingebaute Drosselung und läuft nur alle paar Millisekunden. Wenn du Probleme mit der Bildrate hast, erhöhe diesen Wert. Ist er zu hoch, kann es zu Lücken zwischen Aktionen kommen, also probiere es aus.</value>
+  </data>
+  <data name="Checkbox_Orbwalker" xml:space="preserve">
+    <value>Orbwalker-Integration aktivieren</value>
+  </data>
+  <data name="HelpText_Orbwalker" xml:space="preserve">
+    <value>Lässt die Auto-Rotation Aktionen mit Zauberzeit auch in Bewegung einsetzen, da Orbwalker die Bewegung während des Wirkens sperrt. Eventuell musst du in Orbwalker die Einstellung „Buffer Initial Cast“ aktivieren. Benötigt ein installiertes und aktiviertes Orbwalker-Plugin.</value>
+  </data>
+  <data name="Checkbox_HandleRaidwides" xml:space="preserve">
+    <value>Erkannte Raidwides behandeln</value>
+  </data>
+  <data name="HelpText_HandleRaidwides" xml:space="preserve">
+    <value>Versucht, vor erkanntem Raidwide- oder Gruppenschaden Aktionen einzusetzen, um ihn abzuschwächen oder die Gruppe aufzufüllen. Max. 3 Aktionen (ohne {0} zur Vorbereitung)</value>
+  </data>
+  <data name="Checkbox_HandleTankbusters" xml:space="preserve">
+    <value>Erkannte Tankbuster behandeln</value>
+  </data>
+  <data name="HelpText_HandleTankbusters" xml:space="preserve">
+    <value>Versucht, vor erkannten Tankbustern Aktionen einzusetzen, um den Schaden am anvisierten Mitglied abzuschwächen. Max. 1 Aktion (ohne {0} zur Vorbereitung)</value>
+  </data>
+  <data name="Include_Shields" xml:space="preserve">
+    <value>Schilde einbeziehen</value>
+  </data>
+  <data name="Include_Shields_Helptext" xml:space="preserve">
+    <value>Bezieht den Schild-Anteil in % in alle LP-Prüfungen ein.</value>
+  </data>
+  <data name="PauseNoTarget" xml:space="preserve">
+    <value>Kombo-Aktionen ohne ausgewähltes Ziel pausieren</value>
+  </data>
+  <data name="PauseNoTargetHelp" xml:space="preserve">
+    <value>Pausiert alle Aktionen aus Kombos, wenn mit dem gewählten Zielmodus kein Ziel ausgewählt ist. Ideal, um Aktionen auf dich selbst zu verhindern, wenn kein Ziel verfügbar ist.</value>
+  </data>
+  <data name="AutomaticActivationHeader" xml:space="preserve">
+    <value>Einstellungen zur automatischen Aktivierung</value>
+  </data>
+  <data name="CombatSettingHeader" xml:space="preserve">
+    <value>Kampfeinstellungen</value>
+  </data>
+  <data name="OnlyAoEManualTargetSet" xml:space="preserve">
+    <value>Flächenangriffe nur mit manuell gesetztem Ziel</value>
+  </data>
+  <data name="OnlyAoEManualTargetSetHelp" xml:space="preserve">
+    <value>Setzt Flächenangriffe weiterhin auf das beste Ziel ein, aber erst, nachdem du ein festes Ziel gesetzt hast (danach kann auf das beste Ziel gewechselt werden).</value>
+  </data>
+  <data name="Description_CombatSettings" xml:space="preserve">
+    <value>Verhalten im Kampf</value>
+  </data>
+  <data name="Description_AutomaticActivation" xml:space="preserve">
+    <value>Instanzen betreten und verlassen</value>
+  </data>
+  <data name="Description_DamageSettings" xml:space="preserve">
+    <value>Zielwahl für Schaden und ignorierte NPCs</value>
+  </data>
+  <data name="Description_HealingSettings" xml:space="preserve">
+    <value>Heilziele, Schwellen und Wiederbelebung</value>
+  </data>
+  <data name="Description_Advanced" xml:space="preserve">
+    <value>Drosselung und Orbwalker</value>
+  </data>
+  <data name="Info_SearchHint" xml:space="preserve">
+    <value>Name oder Beschreibung einer Option</value>
+  </data>
 </root>

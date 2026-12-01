@@ -366,4 +366,52 @@
   <data name="HelpText_HandleTankbusters" xml:space="preserve">
     <value>감지된 탱커 버스터의 피해를 경감하기 위해 대상자에게 방어 기술을 사용합니다. (설정 {0}을(를) 제외하고 최대 1개의 기술만 사용)</value>
   </data>
+  <data name="Checkbox_TreasureHuntPriority" xml:space="preserve">
+    <value>보물 사냥 처치 순서 우선</value>
+  </data>
+  <data name="HelpText_TreasureHuntPriority" xml:space="preserve">
+    <value>적의 이름표에 번호 표식(1~5)이 있으면, 자동 순환은 남은 번호 중 가장 낮은 적이 쓰러질 때까지 그 적만 공격합니다. 보물 지도의 적에 사용되며, 이 표식이 나오는 곳이라면 어디서든 적용됩니다.</value>
+  </data>
+  <data name="Include_Shields" xml:space="preserve">
+    <value>보호막 포함</value>
+  </data>
+  <data name="Include_Shields_Helptext" xml:space="preserve">
+    <value>모든 HP 판정에 보호막 비율(%)을 포함합니다.</value>
+  </data>
+  <data name="PauseNoTarget" xml:space="preserve">
+    <value>대상이 선택되지 않았을 때 콤보 기술 일시 정지</value>
+  </data>
+  <data name="PauseNoTargetHelp" xml:space="preserve">
+    <value>선택한 타겟팅 모드로 선택된 대상이 없으면 콤보에서 나오는 모든 기술을 일시 정지합니다. 대상이 없을 때 자신 대상 기술을 쓰지 않게 하는 데 좋습니다.</value>
+  </data>
+  <data name="AutomaticActivationHeader" xml:space="preserve">
+    <value>자동 활성화 설정</value>
+  </data>
+  <data name="CombatSettingHeader" xml:space="preserve">
+    <value>전투 설정</value>
+  </data>
+  <data name="OnlyAoEManualTargetSet" xml:space="preserve">
+    <value>직접 대상을 지정했을 때만 범위 공격</value>
+  </data>
+  <data name="OnlyAoEManualTargetSetHelp" xml:space="preserve">
+    <value>여전히 최적의 대상에게 범위 공격을 하지만, 먼저 고정 대상을 지정한 뒤에만 합니다(그 후 최적의 대상으로 바뀔 수 있습니다).</value>
+  </data>
+  <data name="Description_CombatSettings" xml:space="preserve">
+    <value>전투 중 동작 방식</value>
+  </data>
+  <data name="Description_AutomaticActivation" xml:space="preserve">
+    <value>인스턴스 입장 및 퇴장</value>
+  </data>
+  <data name="Description_DamageSettings" xml:space="preserve">
+    <value>공격 대상 지정 및 무시할 NPC</value>
+  </data>
+  <data name="Description_HealingSettings" xml:space="preserve">
+    <value>치유 대상, 기준 및 부활</value>
+  </data>
+  <data name="Description_Advanced" xml:space="preserve">
+    <value>스로틀 및 Orbwalker</value>
+  </data>
+  <data name="Info_SearchHint" xml:space="preserve">
+    <value>옵션 이름 또는 설명</value>
+  </data>
 </root>

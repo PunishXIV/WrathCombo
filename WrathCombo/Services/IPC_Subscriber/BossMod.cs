@@ -42,9 +42,6 @@ internal sealed class BossModIPC(
         try
         {
             var hasEntries = _hasEntries();
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{PluginName}] `ActionQueue.HasEntries`: " +
-                hasEntries);
             return hasEntries;
         }
         catch (Exception e)
@@ -68,8 +65,6 @@ internal sealed class BossModIPC(
         try
         {
             var result = ipc();
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{PluginName}] `{name}`: {result}");
             return result;
         }
         catch (Exception e)
@@ -137,8 +132,6 @@ internal sealed class BossModIPC(
             return false;
 
         var enabled = manualQueueConfig.GetFoP<bool>(settingName);
-        PluginLog.Verbose(
-            $"[ConflictingPlugins] [{PluginName}] `{settingLogName}`: {enabled}");
         return enabled;
     }
 

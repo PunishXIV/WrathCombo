@@ -46,6 +46,17 @@ internal class MajorChangesWindow : Dalamud.Interface.Windowing.Window
         Flags = ImGuiWindowFlags.AlwaysAutoResize;
     }
 
+    private Theme.Scope? _theme;
+
+    // This window isn't part of the main window, so it applies the theme itself
+    public override void PreDraw() => _theme = Theme.Apply();
+
+    public override void PostDraw()
+    {
+        _theme?.Dispose();
+        _theme = null;
+    }
+
     /// <summary>
     ///     Draw the settings change suggestion window.
     /// </summary>
@@ -59,7 +70,7 @@ internal class MajorChangesWindow : Dalamud.Interface.Windowing.Window
             "Moved");
         if (WasUsingOldDRKConfigs || WasUsingOldGNBConfigs ||
             WasUsingOldPLDConfigs || WasUsingOldWARConfigs)
-            ImGuiEx.Text(ImGuiColors.DalamudYellow,
+            ImGuiEx.Text(Theme.Warning,
                 "You had one of these tanks configured! Please Read!");
         ImGuiEx.Text(
             "Tanks have had their In-Combo Mitigation completely overhauled.\n" +

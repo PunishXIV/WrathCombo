@@ -1,0 +1,829 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActionChanging_defaultValue" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="ActionChanging_helpMark" xml:space="preserve">
+    <value>控制快捷列上的技能是否會被外掛程式的連擊替換。
+若停用，你手動按下的技能將不再受任何 Wrath 設定影響。
+
+無論此設定為何，自動循環都會運作。</value>
+  </data>
+  <data name="ActionChanging_Name" xml:space="preserve">
+    <value>技能替換</value>
+  </data>
+  <data name="ActionChanging_recommendedValue" xml:space="preserve">
+    <value>開（關閉基本上等於關掉 Wrath 的大部分功能）</value>
+  </data>
+  <data name="ActionChanging_warningMark" xml:space="preserve">
+    <value>Wrath 大致是以技能替換為前提設計的。
+若停用此項，只有自動循環會運作。
+停用也可能導致非預期的行為，例如與重新指定目標相關的問題。</value>
+  </data>
+  <data name="AddOutOfPartyNPCsToRetargeting_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="AddOutOfPartyNPCsToRetargeting_helpMark" xml:space="preserve">
+    <value>將所有不在你隊伍中的 NPC 加入治療技能的重新指定目標邏輯。
+
+適合想要選中隊伍外 NPC（例如任務 NPC）的補師。
+這些 NPC 通常無法搭配任何以職能為依據的自訂治療順序項目
+（即使某個 NPC 看起來像坦克，也不一定會被歸類為坦克）</value>
+  </data>
+  <data name="AddOutOfPartyNPCsToRetargeting_Name" xml:space="preserve">
+    <value>將隊伍外 NPC 加入重新指定目標</value>
+  </data>
+  <data name="AddOutOfPartyNPCsToRetargeting_recommendedValue" xml:space="preserve">
+    <value>開（只要你有使用重新指定目標）</value>
+  </data>
+  <data name="BlockSpellOnMove_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="BlockSpellOnMove_helpMark" xml:space="preserve">
+    <value>移動時會完全阻止技能。
+這會優先於許多職業的連擊專屬移動選項。</value>
+  </data>
+  <data name="BlockSpellOnMove_Name" xml:space="preserve">
+    <value>移動時阻止魔法</value>
+  </data>
+  <data name="BlockSpellOnMove_recommendedValue" xml:space="preserve">
+    <value>關（大多數職業用其功能處理會更好）</value>
+  </data>
+  <data name="CustomHealStack_defaultValue" xml:space="preserve">
+    <value>焦點目標 &gt; 固定目標 &gt; 自己</value>
+  </data>
+  <data name="CustomHealStack_helpMark" xml:space="preserve">
+    <value>如果少於 4 個項目，且檢查後都沒有結果，會改為選擇自己。
+
+這些目標必須是友方且位於 25 米內才算有效。
+
+用於康復等技能時，會檢查這些目標身上是否有可驅散的減益等。
+因此不需要加入「任何有可驅散減益的隊友」之類的項目。</value>
+  </data>
+  <data name="CustomHealStack_Name" xml:space="preserve">
+    <value>自訂治療順序</value>
+  </data>
+  <data name="CustomHealStack_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="EnabledOutputLog_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="EnabledOutputLog_helpMark" xml:space="preserve">
+    <value>每次使用 Wrath 提供的技能時，都會在聊天中輸出紀錄。</value>
+  </data>
+  <data name="EnabledOutputLog_Name" xml:space="preserve">
+    <value>在聊天中輸出紀錄</value>
+  </data>
+  <data name="EnabledOutputLog_recommendedValue" xml:space="preserve">
+    <value>開（如果你想回報問題）</value>
+  </data>
+  <data name="HideChildren_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="HideChildren_helpMark" xml:space="preserve">
+    <value>隱藏已停用連擊下的功能與選項。</value>
+  </data>
+  <data name="HideChildren_Name" xml:space="preserve">
+    <value>隱藏子連擊選項</value>
+  </data>
+  <data name="HideChildren_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="HideConflictedCombos_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="HideConflictedCombos_helpMark" xml:space="preserve">
+    <value>隱藏與你已啟用的連擊衝突的連擊。</value>
+  </data>
+  <data name="HideConflictedCombos_Name" xml:space="preserve">
+    <value>隱藏衝突的連擊</value>
+  </data>
+  <data name="HideConflictedCombos_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="HideMessageOfTheDay_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="HideMessageOfTheDay_helpMark" xml:space="preserve">
+    <value>登入時不在聊天中顯示每日訊息。</value>
+  </data>
+  <data name="HideMessageOfTheDay_Name" xml:space="preserve">
+    <value>隱藏每日訊息</value>
+  </data>
+  <data name="HideMessageOfTheDay_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="InterruptDelay_defaultValue" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="InterruptDelay_helpMark" xml:space="preserve">
+    <value>控制在打斷敵人詠唱前要等待總詠唱時間的多少百分比。
+適用於所有職業連擊中的所有打斷（包括用於打斷的暈眩）。</value>
+  </data>
+  <data name="InterruptDelay_Name" xml:space="preserve">
+    <value>打斷延遲</value>
+  </data>
+  <data name="InterruptDelay_recommendedValue" xml:space="preserve">
+    <value>低於 40（超過的話，很多短詠唱會打斷失敗）</value>
+  </data>
+  <data name="InterruptDelay_unitLabel" xml:space="preserve">
+    <value>% 詠唱時間</value>
+  </data>
+  <data name="MaximumWeavesPerWindow_defaultValue" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="MaximumWeavesPerWindow_helpMark" xml:space="preserve">
+    <value>控制兩個 GCD 之間允許使用多少個 oGCD。
+遊戲的「預設」是雙插，但只要延遲（各種延遲）夠低，三插也完全可行；如果你有任何延遲問題，甚至可以試試單插。
+三插已經盡量避免延誤 GCD，所以即使延遲良好也不會太常發生，而且是合理的做法，想用的話是安全的選擇。</value>
+  </data>
+  <data name="MaximumWeavesPerWindow_Name" xml:space="preserve">
+    <value>最多穿插技能數</value>
+  </data>
+  <data name="MaximumWeavesPerWindow_recommendedValue" xml:space="preserve">
+    <value>2-3</value>
+  </data>
+  <data name="MaximumWeavesPerWindow_unitLabel" xml:space="preserve">
+    <value>oGCD 數量</value>
+  </data>
+  <data name="MeleeOffset_defaultValue" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="MeleeOffset_helpMark" xml:space="preserve">
+    <value>控制怎樣算是在近戰範圍內。
+主要適合不想在頭目稍微走出範圍時就切換成遠程攻擊的人。
+例如設為 -0.5，你需要再靠近目標 0.5 米；
+設為 2，則你可以再遠 2 米仍被視為在近戰範圍內
+（近戰技能不會生效，但你會收到提示，而不是突然改用較不理想的技能）。</value>
+  </data>
+  <data name="MeleeOffset_Name" xml:space="preserve">
+    <value>近戰距離偏移</value>
+  </data>
+  <data name="MeleeOffset_recommendedValue" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="MeleeOffset_unitLabel" xml:space="preserve">
+    <value>米</value>
+  </data>
+  <data name="MovementLeeway_defaultValue" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="MovementLeeway_helpMark" xml:space="preserve">
+    <value>控制 Wrath 要等待多久才判定你正在移動。
+這樣小幅移動就不會影響循環，主要適用於法系職業。</value>
+  </data>
+  <data name="MovementLeeway_Name" xml:space="preserve">
+    <value>移動判定延遲</value>
+  </data>
+  <data name="MovementLeeway_recommendedValue" xml:space="preserve">
+    <value>0.0-1.0（超過的話可能會讓職業的移動選項失效）</value>
+  </data>
+  <data name="MovementLeeway_unitLabel" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="OpenerTimeout_defaultValue" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="OpenerTimeout_helpMark" xml:space="preserve">
+    <value>控制起手中允許多長的無動作空檔，超過後即判定起手失敗並恢復一般循環。
+部分法系職業可能需要調高，尤其是起手第一個技能需要詠唱時。</value>
+  </data>
+  <data name="OpenerTimeout_Name" xml:space="preserve">
+    <value>起手失敗逾時</value>
+  </data>
+  <data name="OpenerTimeout_recommendedValue" xml:space="preserve">
+    <value>4.0-7.0（超過的話起手可能會大亂）</value>
+  </data>
+  <data name="OpenerTimeout_unitLabel" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="OpenToCurrentJobOnSwitch_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="OpenToCurrentJobOnSwitch_helpMark" xml:space="preserve">
+    <value>切換職業時，自動將 PvE 功能分頁切換到你目前的職業。</value>
+  </data>
+  <data name="OpenToCurrentJobOnSwitch_Name" xml:space="preserve">
+    <value>切換職業時將 PvE 功能分頁開到目前職業</value>
+  </data>
+  <data name="OpenToCurrentJobOnSwitch_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="OpenToCurrentJob_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="OpenToCurrentJob_helpMark" xml:space="preserve">
+    <value>開啟 PvE 功能分頁時，會自動開到你目前的職業。</value>
+  </data>
+  <data name="OpenToCurrentJob_Name" xml:space="preserve">
+    <value>開啟時將 PvE 功能分頁開到目前職業</value>
+  </data>
+  <data name="OpenToCurrentJob_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="OpenToPvE_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="OpenToPvE_helpMark" xml:space="preserve">
+    <value>用 `/wrath` 開啟 Wrath 時，會開到 PvE 功能分頁，而不是上次所在的分頁。
+等同於一律使用 `/wrath pve` 指令開啟 Wrath。</value>
+  </data>
+  <data name="OpenToPvE_Name" xml:space="preserve">
+    <value>開啟 Wrath 時顯示 PvE 功能分頁</value>
+  </data>
+  <data name="OpenToPvE_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="OpenToPvP_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="OpenToPvP_helpMark" xml:space="preserve">
+    <value>同上，在 PvP 區域用 `/wrath` 開啟 Wrath 時，會開到 PvP 功能分頁，而不是上次所在的分頁。
+類似使用 `/wrath pvp` 指令開啟 Wrath。</value>
+  </data>
+  <data name="OpenToPvP_Name" xml:space="preserve">
+    <value>在 PvP 區域開啟 Wrath 時顯示 PvP 功能分頁</value>
+  </data>
+  <data name="OpenToPvP_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="OutputOpenerLogs_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="OutputOpenerLogs_helpMark" xml:space="preserve">
+    <value>在聊天中輸出你職業起手的狀態。
+例如準備好、失敗或完成時。</value>
+  </data>
+  <data name="OutputOpenerLogs_Name" xml:space="preserve">
+    <value>在聊天中輸出起手狀態</value>
+  </data>
+  <data name="OutputOpenerLogs_recommendedValue" xml:space="preserve">
+    <value>開（如果你想排查起手問題）</value>
+  </data>
+  <data name="OverwriteQueue_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="OverwriteQueue_helpMark" xml:space="preserve">
+    <value>允許你用另一個技能覆蓋目前已預輸入的技能。</value>
+  </data>
+  <data name="OverwriteQueue_Name" xml:space="preserve">
+    <value>覆蓋預輸入</value>
+  </data>
+  <data name="OverwriteQueue_recommendedValue" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="QueueAdjustThreshold_defaultValue" xml:space="preserve">
+    <value>1.5</value>
+  </data>
+  <data name="QueueAdjustThreshold_helpMark" xml:space="preserve">
+    <value>GCD 剩餘時間在此值以下時允許預輸入。</value>
+  </data>
+  <data name="QueueAdjustThreshold_Name" xml:space="preserve">
+    <value>允許預輸入的時間點</value>
+  </data>
+  <data name="QueueAdjustThreshold_recommendedValue" xml:space="preserve">
+    <value>1.5-2.5</value>
+  </data>
+  <data name="QueueAdjustThreshold_unitLabel" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="QueueAdjustThreshold_warningMark" xml:space="preserve">
+    <value>設得太低或設為 0 會讓手動預輸入變得非常困難。</value>
+  </data>
+  <data name="QueueAdjust_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="QueueAdjust_helpMark" xml:space="preserve">
+    <value>讓你可以把預輸入視窗調整到 GCD 中的任何時間點，而不只是最後 0.3–0.5 秒。如果你不是一直連按按鍵，或使用自動循環但想手動介入，這會很有用。</value>
+  </data>
+  <data name="QueueAdjust_Name" xml:space="preserve">
+    <value>自訂手動預輸入視窗</value>
+  </data>
+  <data name="QueueAdjust_recommendedValue" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="RaiseStack_defaultValue" xml:space="preserve">
+    <value>任何補師 &gt; 任何坦克 &gt; 任何能復活的人 &gt; 任何倒下的隊友</value>
+  </data>
+  <data name="RaiseStack_extraText" xml:space="preserve">
+    <value>（所有目標都會檢查是否可被復活）</value>
+  </data>
+  <data name="RaiseStack_helpMark" xml:space="preserve">
+    <value>這是 Wrath 選擇復活目標時的順序，
+適用於啟用了任何復活功能的重新指定目標時。
+
+復活功能位於 PvE &gt; 一般，
+或每個有復活技能的法系職業之下。
+
+如果少於 5 個項目，且檢查後都沒有結果，會改為：
+你的固定目標（若已倒下），或 &lt;任何倒下的隊友&gt;。
+
+這些目標必須是友方、已倒下且位於 30 米內才算有效。</value>
+  </data>
+  <data name="RaiseStack_Name" xml:space="preserve">
+    <value>自訂復活順序</value>
+  </data>
+  <data name="RaiseStack_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="RetargetHealingActionsToStack_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="RetargetHealingActionsToStack_helpMark" xml:space="preserve">
+    <value>將所有單體治療技能依下方顯示的治療順序重新指定目標，
+類似 Redirect 或 Reaction 的做法。
+這能確保用來檢查治療技能 HP% 門檻的目標，就是實際接受治療的目標。</value>
+  </data>
+  <data name="RetargetHealingActionsToStack_Name" xml:space="preserve">
+    <value>重新指定（單體）治療技能目標</value>
+  </data>
+  <data name="RetargetHealingActionsToStack_recommendedValue" xml:space="preserve">
+    <value>開（只要你有任何自訂治療順序）</value>
+  </data>
+  <data name="ShortDTRText_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="ShortDTRText_helpMark" xml:space="preserve">
+    <value>隱藏啟用中的 Auto-Mode 連擊數量。
+伺服器資訊列預設會顯示：
+- 自動循環是否開啟
+- （若開啟）啟用中的 Auto-Mode 連擊數量
+- （若適用）是否有其他外掛程式正在控制自動循環的狀態。</value>
+  </data>
+  <data name="ShortDTRText_Name" xml:space="preserve">
+    <value>縮短伺服器資訊列文字</value>
+  </data>
+  <data name="ShortDTRText_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="ShowOpenerDtr_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="ShowOpenerDtr_helpMark" xml:space="preserve">
+    <value>若已啟用且適用，顯示你目前起手的狀態。</value>
+  </data>
+  <data name="ShowOpenerDtr_Name" xml:space="preserve">
+    <value>在伺服器資訊列顯示起手狀態</value>
+  </data>
+  <data name="ShowOpenerDtr_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="ShowTargetHighlight_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="ShowTargetHighlight_extraText" xml:space="preserve">
+    <value>（目前只有占星術士與舞者會使用）</value>
+  </data>
+  <data name="ShowTargetHighlight_helpMark" xml:space="preserve">
+    <value>當特定功能選中隊友時，在遊戲原本的隊伍列表中為其畫上方框。</value>
+  </data>
+  <data name="ShowTargetHighlight_Name" xml:space="preserve">
+    <value>顯示目標醒目提示</value>
+  </data>
+  <data name="ShowTargetHighlight_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="SuppressAutorotCommand_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="SuppressAutorotCommand_helpMark" xml:space="preserve">
+    <value>隱藏 /wrath auto 指令在聊天中的回饋</value>
+  </data>
+  <data name="SuppressAutorotCommand_Name" xml:space="preserve">
+    <value>隱藏自動循環指令的回饋</value>
+  </data>
+  <data name="SuppressAutorotCommand_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="SuppressSetCommands_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="SuppressSetCommands_helpMark" xml:space="preserve">
+    <value>隱藏 /wrath set 與 /wrath unset 指令在聊天中的回饋。
+（若指令被 IPC 覆蓋或執行失敗，仍會顯示回饋）</value>
+  </data>
+  <data name="SuppressSetCommands_Name" xml:space="preserve">
+    <value>隱藏 Set 與 Unset 指令的回饋</value>
+  </data>
+  <data name="SuppressSetCommands_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="TargetHighlightColor_helpMark" xml:space="preserve">
+    <value>控制在隊友周圍畫出的方框顏色。</value>
+  </data>
+  <data name="TargetHighlightColor_Name" xml:space="preserve">
+    <value>目標醒目提示顏色</value>
+  </data>
+  <data name="TargetHighlightColor_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="Throttle_defaultValue" xml:space="preserve">
+    <value>50</value>
+  </data>
+  <data name="Throttle_helpMark" xml:space="preserve">
+    <value>限制連擊更新快捷列上技能的頻率。
+50 毫秒時幾乎沒有限制，技能永遠是最新的。
+
+如果你想提升一些（不太明顯的）FPS，可以提高此值讓連擊較少執行。
+這會讓連擊反應變慢，甚至可能延誤 GCD。
+數值很高時會讓 GCD 延誤好幾秒，或讓循環完全壞掉。</value>
+  </data>
+  <data name="Throttle_Name" xml:space="preserve">
+    <value>技能更新節流</value>
+  </data>
+  <data name="Throttle_recommendedValue" xml:space="preserve">
+    <value>20-200</value>
+  </data>
+  <data name="Throttle_unitLabel" xml:space="preserve">
+    <value>毫秒</value>
+  </data>
+  <data name="UIShowPresetIDs_defaultValue" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="UIShowPresetIDs_helpMark" xml:space="preserve">
+    <value>在每個連擊與功能名稱旁顯示預設 ID 編號。
+這些是 `/wrath toggle &lt;ID&gt;` 等指令使用的 ID。
+7.3 之前這裡也會顯示編號，但短得多，而且無法在指令中使用。</value>
+  </data>
+  <data name="UIShowPresetIDs_Name" xml:space="preserve">
+    <value>在連擊名稱旁顯示預設 ID</value>
+  </data>
+  <data name="UIShowPresetIDs_recommendedValue" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="UIShowSearchBar_defaultValue" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="UIShowSearchBar_helpMark" xml:space="preserve">
+    <value>控制是否在設定，以及 PvE 與 PvP 職業中顯示搜尋列。</value>
+  </data>
+  <data name="UIShowSearchBar_Name" xml:space="preserve">
+    <value>顯示搜尋列</value>
+  </data>
+  <data name="UIShowSearchBar_recommendedValue" xml:space="preserve">
+    <value>開</value>
+  </data>
+  <data name="UseCustomHealStack_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="UseCustomHealStack_helpMark" xml:space="preserve">
+    <value>如果你想自行建立治療目標的優先順序，而不使用我們的預設順序，請選擇此項。
+
+如果你沒有使用上方的重新指定治療技能目標選項，建議用此項讓順序與你的 Redirect/Reaction 設定一致；否則依個人喜好。</value>
+  </data>
+  <data name="UseCustomHealStack_Name" xml:space="preserve">
+    <value>改用自訂治療順序</value>
+  </data>
+  <data name="UseCustomHealStack_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="UseFieldMouseoverOverridesInDefaultHealStack_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="UseFieldMouseoverOverridesInDefaultHealStack_helpMark" xml:space="preserve">
+    <value>將場景中滑鼠指向的目標加到預設治療順序的最上方，當你的滑鼠指向任何隊友時，會優先於其餘順序。
+
+如果你使用鍵盤滑鼠並啟用了重新指定治療技能目標（或在 Redirect/Reaction 設定中有滑鼠指向目標），建議啟用。</value>
+  </data>
+  <data name="UseFieldMouseoverOverridesInDefaultHealStack_Name" xml:space="preserve">
+    <value>將場景滑鼠指向加入預設治療順序</value>
+  </data>
+  <data name="UseFieldMouseoverOverridesInDefaultHealStack_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="UseFocusTargetOverrideInDefaultHealStack_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="UseFocusTargetOverrideInDefaultHealStack_helpMark" xml:space="preserve">
+    <value>將你的焦點目標加到預設治療順序中固定目標與軟目標之下，當焦點目標存活時，會優先於其餘順序。</value>
+  </data>
+  <data name="UseFocusTargetOverrideInDefaultHealStack_Name" xml:space="preserve">
+    <value>將焦點目標加入預設治療順序</value>
+  </data>
+  <data name="UseFocusTargetOverrideInDefaultHealStack_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="UseLowestHPOverrideInDefaultHealStack_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="UseLowestHPOverrideInDefaultHealStack_helpMark" xml:space="preserve">
+    <value>將附近 HP% 最低的隊友加到預設治療順序的最下方，只會優先於你自己。</value>
+  </data>
+  <data name="UseLowestHPOverrideInDefaultHealStack_Name" xml:space="preserve">
+    <value>將 HP% 最低的隊友加入預設治療順序</value>
+  </data>
+  <data name="UseLowestHPOverrideInDefaultHealStack_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="UseLowestHPOverrideInDefaultHealStack_warningMark" xml:space="preserve">
+    <value>和其他預設+選項不同，大多數其他重新指定目標外掛程式都沒有這個選項。
+此選項應搭配上方的「重新指定治療技能目標」設定使用！</value>
+  </data>
+  <data name="UseUIMouseoverOverridesInDefaultHealStack_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="UseUIMouseoverOverridesInDefaultHealStack_helpMark" xml:space="preserve">
+    <value>將介面上滑鼠指向的目標加到預設治療順序的最上方，當你的滑鼠指向任何隊友介面時，會優先於其餘順序。
+
+如果你使用鍵盤滑鼠並啟用了重新指定治療技能目標（或在 Redirect/Reaction 設定中有介面滑鼠指向目標），建議啟用。</value>
+  </data>
+  <data name="UseUIMouseoverOverridesInDefaultHealStack_Name" xml:space="preserve">
+    <value>將介面滑鼠指向加入預設治療順序</value>
+  </data>
+  <data name="UseUIMouseoverOverridesInDefaultHealStack_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="MainUIOptions_Category" xml:space="preserve">
+    <value>主介面選項</value>
+  </data>
+  <data name="RotationBehaviourOptions_Category" xml:space="preserve">
+    <value>循環行為選項</value>
+  </data>
+  <data name="TargetingOptions_Category" xml:space="preserve">
+    <value>選目標選項</value>
+  </data>
+  <data name="TroubleshootingOptions_Category" xml:space="preserve">
+    <value>疑難排解選項</value>
+  </data>
+  <data name="AprilFools2026_Name" xml:space="preserve">
+    <value>2026 愚人節功能</value>
+  </data>
+  <data name="AprilFools2026_helpMark" xml:space="preserve">
+    <value>給那些覺得外掛程式裡武僧永遠不夠多的人。</value>
+  </data>
+  <data name="AprilFools2026_recommendedValue" xml:space="preserve">
+    <value>關，除非你的名字以 Beep 開頭</value>
+  </data>
+  <data name="AprilFools2026_defaultValue" xml:space="preserve">
+    <value>開，因為今天就是那種日子啊</value>
+  </data>
+  <data name="TankbusterTTS_Name" xml:space="preserve">
+    <value>死刑時播放語音</value>
+  </data>
+  <data name="TankbusterTTS_helpMark" xml:space="preserve">
+    <value>每當偵測到死刑時播放文字轉語音提示，包括鎖定的對象。</value>
+  </data>
+  <data name="TankbusterTTS_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="TankbusterTTS_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="AoEDamageTTS_Name" xml:space="preserve">
+    <value>團隊傷害時播放語音</value>
+  </data>
+  <data name="AoEDamageTTS_helpMark" xml:space="preserve">
+    <value>每當偵測到分攤或團隊傷害詠唱時播放文字轉語音提示，若適用也包括鎖定的對象。</value>
+  </data>
+  <data name="AoEDamageTTS_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="AoEDamageTTS_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="TankbusterToast_Name" xml:space="preserve">
+    <value>死刑時顯示提示</value>
+  </data>
+  <data name="TankbusterToast_helpMark" xml:space="preserve">
+    <value>每當偵測到死刑時在畫面上顯示訊息，包括鎖定的對象。</value>
+  </data>
+  <data name="TankbusterToast_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="TankbusterToast_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="AoEDamageToast_Name" xml:space="preserve">
+    <value>團隊傷害時顯示提示</value>
+  </data>
+  <data name="AoEDamageToast_helpMark" xml:space="preserve">
+    <value>每當偵測到分攤或團隊傷害詠唱時在畫面上顯示訊息，若適用也包括鎖定的對象。</value>
+  </data>
+  <data name="AoEDamageToast_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="AoEDamageToast_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="UseExperimentalHP_Name" xml:space="preserve">
+    <value>實驗性 HP 判斷功能</value>
+  </data>
+  <data name="UseExperimentalHP_helpMark" xml:space="preserve">
+    <value>這是評估目前 HP 的新方法：使用預先取得的數值，在遊戲內正確顯示之前就在內部更新 HP。
+
+因此你可能會看到某些事情比預期更早發生，因為傷害與治療的數值遠早於遊戲內顯示就已產生。例如，一進入滑步詠唱的時間點，該魔法的數值就已經知道了。
+
+最推薦使用自動循環的補師啟用，以減少重複詠唱的治療。對輸出職業來說，自動循環會在致命一擊打出的瞬間切換目標，而不是等目標被正式判定死亡。
+
+目前用於功能與自動循環中的 HP% 判斷。</value>
+  </data>
+  <data name="UseExperimentalHP_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="UseExperimentalHP_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="UseExperimentalHP_warningMark" xml:space="preserve">
+    <value>這是高度實驗性的功能，可能出現不理想的行為。請保持留意並回報問題。</value>
+  </data>
+  <data name="PenaltyPause_Name" xml:space="preserve">
+    <value>懲罰鎖定時間</value>
+  </data>
+  <data name="PenaltyPause_defaultValue" xml:space="preserve">
+    <value>1.5</value>
+  </data>
+  <data name="PenaltyPause_unitLabel" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="PenaltyPause_helpMark" xml:space="preserve">
+    <value>當偵測到使用技能會受到懲罰的機制（例如熱病、加速度炸彈、背對攻擊等），且距離判定只剩這麼多時間時，會鎖定快捷列上的連擊。
+
+部分機制可能會覆蓋此值。
+
+設為 0 即可停用。</value>
+  </data>
+  <data name="PenaltyPause_recommendedValue" xml:space="preserve">
+    <value>與伺服器的延遲越高，設得越大</value>
+  </data>
+  <data name="HighContrast_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="HighContrast_helpMark" xml:space="preserve">
+    <value>讓文字、邊框與輸入框更亮，在深色背景上更醒目。</value>
+  </data>
+  <data name="HighContrast_Name" xml:space="preserve">
+    <value>高對比</value>
+  </data>
+  <data name="HighContrast_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="ReduceMotion_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="ReduceMotion_helpMark" xml:space="preserve">
+    <value>關閉視窗的動畫：頁面淡入淡出與滑動、滑鼠移上時的浮起、選單標記的滑動以及開關動畫。滑鼠移上或選取時顏色仍會變化，只是立即完成。</value>
+  </data>
+  <data name="ReduceMotion_Name" xml:space="preserve">
+    <value>減少動態效果</value>
+  </data>
+  <data name="ReduceMotion_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="LargerControls_defaultValue" xml:space="preserve">
+    <value>關</value>
+  </data>
+  <data name="LargerControls_helpMark" xml:space="preserve">
+    <value>讓按鈕、開關、分頁等控制項更大、間距更寬，更容易看清楚與點擊。</value>
+  </data>
+  <data name="LargerControls_Name" xml:space="preserve">
+    <value>較大的控制項</value>
+  </data>
+  <data name="LargerControls_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="UIAccentColor_defaultValue" xml:space="preserve">
+    <value>珊瑚色（外掛程式圖示的顏色）</value>
+  </data>
+  <data name="UIAccentColor_helpMark" xml:space="preserve">
+    <value>用於醒目提示、選取項目與視窗中漸層強調的顏色。漸層兩端的顏色由此顏色計算而來。</value>
+  </data>
+  <data name="UIAccentColor_Name" xml:space="preserve">
+    <value>強調色</value>
+  </data>
+  <data name="UIAccentColor_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="PaletteShortcut_Name" xml:space="preserve">
+    <value>快速跳轉搜尋快速鍵</value>
+  </data>
+  <data name="PaletteShortcut_helpMark" xml:space="preserve">
+    <value>在此視窗為焦點或滑鼠位於其上時，開啟快速跳轉搜尋（命令面板）的按鍵組合。點擊按鈕後按下新的組合；按 Esc 取消。若不含 Ctrl 或 Alt，在文字欄位中輸入時會忽略此快速鍵。清除即可關閉快速鍵；/wrath search 仍可開啟搜尋，方便用巨集綁定到按鍵。</value>
+  </data>
+  <data name="PaletteShortcut_recommendedValue" xml:space="preserve">
+    <value>依個人喜好</value>
+  </data>
+  <data name="PaletteShortcut_defaultValue" xml:space="preserve">
+    <value>Ctrl+K</value>
+  </data>
+  <data name="TargetHighlightColor_defaultValue" xml:space="preserve">
+    <value>#808080FF</value>
+  </data>
+</root>

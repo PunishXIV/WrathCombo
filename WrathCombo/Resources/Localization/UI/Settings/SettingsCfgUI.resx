@@ -474,18 +474,6 @@ By default the Server Info Bar shows:
   <data name="ShortDTRText_recommendedValue" xml:space="preserve">
     <value>Preference</value>
   </data>
-  <data name="ShowBorderAroundOptionsWithChildren_defaultValue" xml:space="preserve">
-    <value>On</value>
-  </data>
-  <data name="ShowBorderAroundOptionsWithChildren_helpMark" xml:space="preserve">
-    <value>Will draw a border around Combos and Features that have Features and Options of their own.</value>
-  </data>
-  <data name="ShowBorderAroundOptionsWithChildren_Name" xml:space="preserve">
-    <value>Show Borders around Combos and Features with Options</value>
-  </data>
-  <data name="ShowBorderAroundOptionsWithChildren_recommendedValue" xml:space="preserve">
-    <value>Preference</value>
-  </data>
   <data name="ShowOpenerDtr_defaultValue" xml:space="preserve">
     <value>Off</value>
   </data>
@@ -777,5 +765,65 @@ Set to 0 to disable.</value>
   </data>
   <data name="PenaltyPause_recommendedValue" xml:space="preserve">
     <value>Increase with higher latency to the server</value>
+  </data>
+  <data name="HighContrast_defaultValue" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="HighContrast_helpMark" xml:space="preserve">
+    <value>Makes text, borders and input boxes brighter so they stand out more against the dark background.</value>
+  </data>
+  <data name="HighContrast_Name" xml:space="preserve">
+    <value>High Contrast</value>
+  </data>
+  <data name="HighContrast_recommendedValue" xml:space="preserve">
+    <value>Preference</value>
+  </data>
+  <data name="ReduceMotion_defaultValue" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="ReduceMotion_helpMark" xml:space="preserve">
+    <value>Turns off the window's animations: page fades and slides, hover lifts, the sliding menu marker and the toggle switch animation. Colours still change when you hover or select something, just instantly.</value>
+  </data>
+  <data name="ReduceMotion_Name" xml:space="preserve">
+    <value>Reduce Motion</value>
+  </data>
+  <data name="ReduceMotion_recommendedValue" xml:space="preserve">
+    <value>Preference</value>
+  </data>
+  <data name="LargerControls_defaultValue" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="LargerControls_helpMark" xml:space="preserve">
+    <value>Makes buttons, toggles, tabs and other controls bigger and gives them more space, so they are easier to see and click.</value>
+  </data>
+  <data name="LargerControls_Name" xml:space="preserve">
+    <value>Larger Controls</value>
+  </data>
+  <data name="LargerControls_recommendedValue" xml:space="preserve">
+    <value>Preference</value>
+  </data>
+  <data name="UIAccentColor_defaultValue" xml:space="preserve">
+    <value>Coral (the plugin icon's colour)</value>
+  </data>
+  <data name="UIAccentColor_helpMark" xml:space="preserve">
+    <value>The colour used for highlights, selected items and the gradient accents across the window. The two ends of the gradient are worked out from this colour.</value>
+  </data>
+  <data name="UIAccentColor_Name" xml:space="preserve">
+    <value>Accent Colour</value>
+  </data>
+  <data name="UIAccentColor_recommendedValue" xml:space="preserve">
+    <value>Preference</value>
+  </data>
+  <data name="PaletteShortcut_Name" xml:space="preserve">
+    <value>Quick-Jump Search Shortcut</value>
+  </data>
+  <data name="PaletteShortcut_helpMark" xml:space="preserve">
+    <value>The key combination that opens the quick-jump search (the command palette) while this window is focused or under the mouse. Click the button, then press the new combination; Esc cancels. Without Ctrl or Alt, the shortcut is ignored while typing in a text field. Clear it to turn the shortcut off; /wrath search still opens the search, for binding to a key with a macro.</value>
+  </data>
+  <data name="PaletteShortcut_recommendedValue" xml:space="preserve">
+    <value>Preference</value>
+  </data>
+  <data name="PaletteShortcut_defaultValue" xml:space="preserve">
+    <value>Ctrl+K</value>
   </data>
 </root>

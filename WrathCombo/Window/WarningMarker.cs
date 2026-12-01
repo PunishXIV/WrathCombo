@@ -7,11 +7,8 @@ namespace WrathCombo.Window;
 public static class WarningMarkerComponent
 {
     public static void WarningMarker(string warningText) =>
-        ImGuiComponents.HelpMarker(
+        Widgets.HelpMarker(
             warningText,
             FontAwesomeIcon.ExclamationTriangle,
-            ImGuiColors.DalamudYellow with
-            {
-                W = ImGuiColors.DalamudYellow.W * 0.85f,
-            });
+            Theme.Warning with { W = Theme.Warning.W * 0.85f });
 }

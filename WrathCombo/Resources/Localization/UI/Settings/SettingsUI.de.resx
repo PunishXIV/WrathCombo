@@ -117,4 +117,118 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="HelpText_Retargetting1" xml:space="preserve">
+    <value>Wenn aktiviert, leitet diese Funktion Aktionen auf andere Ziele um.</value>
+  </data>
+  <data name="HelpText_Retargetting2" xml:space="preserve">
+    <value>Die Aktionen, die diese Funktion betrifft, werden automatisch
+in der von dir eingestellten Priorität auf Ziele gelenkt.</value>
+  </data>
+  <data name="HelpText_Retargetting3" xml:space="preserve">
+    <value>Plugins wie Redirect oder Reaction mit Einstellungen,
+die dieselben Aktionen betreffen, verursachen Konflikte und können Probleme auslösen.</value>
+  </data>
+  <data name="Info_searchHintText" xml:space="preserve">
+    <value>Kategoriename, Einstellungsname, interner Name usw.</value>
+  </data>
+  <data name="Label_searchLabelText" xml:space="preserve">
+    <value>Suche:</value>
+  </data>
+  <data name="Button_CreateDebug" xml:space="preserve">
+    <value>Debug-Datei erstellen</value>
+  </data>
+  <data name="HelpText_CreateDebug" xml:space="preserve">
+    <value>Erstellt eine Debug-Datei auf deinem Desktop.
+Nützlich, um sie den Entwicklern zur Fehlersuche zu geben.
+Entspricht dem folgenden Befehl: /wrath debug</value>
+  </data>
+  <data name="Header_SettingsAbout" xml:space="preserve">
+    <value>In diesem Tab kannst du die globalen Einstellungen von Wrath Combo anpassen.</value>
+  </data>
+  <data name="Text_RecommendedValue" xml:space="preserve">
+    <value>Empfohlener Wert:</value>
+  </data>
+  <data name="Text_DefaultValue" xml:space="preserve">
+    <value>Standardwert:</value>
+  </data>
+  <data name="Label_HealStack" xml:space="preserve">
+    <value>Aktuelle Heilreihenfolge:</value>
+  </data>
+  <data name="HelpText_HealStack" xml:space="preserve">
+    <value>Das ist die Reihenfolge, in der Wrath ein Heilziel auszuwählen versucht.
+Ist die Option „Heilaktionen umleiten“ deaktiviert, ist das nur das Ziel, anhand dessen die LP-Schwelle geprüft wird, die verschiedene Heilaktionen in ihren Rotationen erscheinen lässt.
+Das heißt: Wenn deine eigene Umleitungslösung (Redirect, Reaction usw.) nicht dazu passt, kann Wrath dich in einer Schleife festhalten, in der das falsche Ziel geheilt wird!!!
+Ist die Option „Heilaktionen umleiten“ aktiviert, werden Heilaktionen auch auf dieses Ziel gelenkt (selbst wenn die Aktion die LP des Ziels nicht zuerst prüft, wie etwa die von der Kombo ersetzte Aktion).</value>
+  </data>
+  <data name="Warning_HealStack" xml:space="preserve">
+    <value>DU bist dafür verantwortlich, dass deine Umleitungslösung zu dieser Heilreihenfolge passt!
+Sonst kann Wrath in einer Schleife hängen, in der Spieler X geprüft wird und Heilung braucht, aber Spieler Y geheilt wird!</value>
+  </data>
+  <data name="Label_RaiseStack" xml:space="preserve">
+    <value>Aktuelle Wiederbelebungsreihenfolge:</value>
+  </data>
+  <data name="HelpText_RaiseStack" xml:space="preserve">
+    <value>Das ist die Reihenfolge, in der Wrath ein Ziel zum Wiederbeleben auszuwählen versucht,
+wenn die Umleitung einer Wiederbelebungsfunktion aktiviert ist.</value>
+  </data>
+  <data name="Description_MainUIOptions" xml:space="preserve">
+    <value>Fenster, Hinweise und Anzeige</value>
+  </data>
+  <data name="Description_RotationBehaviorOptions" xml:space="preserve">
+    <value>Warteschlange, Timing und Bewegung</value>
+  </data>
+  <data name="Description_TargetingOptions" xml:space="preserve">
+    <value>Umleitung und Heilreihenfolgen</value>
+  </data>
+  <data name="Description_TroubleshootingOptions" xml:space="preserve">
+    <value>Protokolle und Debug-Dateien</value>
+  </data>
+  <data name="Theme_FeatureList" xml:space="preserve">
+    <value>Funktionsliste</value>
+  </data>
+  <data name="Theme_OpeningTheWindow" xml:space="preserve">
+    <value>Fenster öffnen</value>
+  </data>
+  <data name="Theme_ServerInfoBar" xml:space="preserve">
+    <value>Serverinfoleiste</value>
+  </data>
+  <data name="Theme_ChatAndMessages" xml:space="preserve">
+    <value>Chat und Meldungen</value>
+  </data>
+  <data name="Theme_AlertsAndHighlights" xml:space="preserve">
+    <value>Hinweise und Hervorhebungen</value>
+  </data>
+  <data name="Theme_CoreBehavior" xml:space="preserve">
+    <value>Grundverhalten</value>
+  </data>
+  <data name="Theme_QueueingAndWeaving" xml:space="preserve">
+    <value>Warteschlange und Weaving</value>
+  </data>
+  <data name="Theme_TimingAndDistance" xml:space="preserve">
+    <value>Timing und Distanz</value>
+  </data>
+  <data name="Theme_Other" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
+  <data name="Theme_Accessibility" xml:space="preserve">
+    <value>Barrierefreiheit</value>
+  </data>
+  <data name="Theme_Appearance" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="Keybind_Waiting" xml:space="preserve">
+    <value>Drücke eine Taste... (Esc)</value>
+  </data>
+  <data name="Keybind_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="Keybind_Clear" xml:space="preserve">
+    <value>Tastenkürzel löschen</value>
+  </data>
+  <data name="Keybind_Reset" xml:space="preserve">
+    <value>Auf Standard zurücksetzen</value>
+  </data>
+  <data name="Warning_AccentContrast" xml:space="preserve">
+    <value>Diese Farbe ist auf dem dunklen Fenster schwer zu erkennen, daher können Texte und Schaltflächen in dieser Farbe schlecht lesbar sein. Versuche eine hellere Farbe.</value>
+  </data>
 </root>

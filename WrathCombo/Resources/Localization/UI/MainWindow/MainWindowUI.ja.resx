@@ -155,4 +155,403 @@
   <data name="Button_AutoRotation" xml:space="preserve"><value>自動ローテーション</value></data>
   <data name="Button_Settings" xml:space="preserve"><value>設定</value></data>
   <data name="Button_About" xml:space="preserve"><value>概要</value></data>
+  <data name="Button_Tutorials" xml:space="preserve">
+    <value>チュートリアル</value>
+  </data>
+  <data name="Tutorials_Intro" xml:space="preserve">
+    <value>Wrath Comboのガイド付きチュートリアルです。選ぶと開始し、いつでも終了できます。</value>
+  </data>
+  <data name="Tutorials_GettingStarted_Title" xml:space="preserve">
+    <value>はじめに</value>
+  </data>
+  <data name="Tutorials_GettingStarted_Description" xml:space="preserve">
+    <value>シンプル／アドバンスモードと、コンボをホットバーに置く方法。</value>
+  </data>
+  <data name="Button_CustomActions" xml:space="preserve">
+    <value>カスタムアクション</value>
+  </data>
+  <data name="Label_CustomActionsRotationButtons" xml:space="preserve">
+    <value>ローテーションボタン</value>
+  </data>
+  <data name="Label_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>ユーティリティボタン</value>
+  </data>
+  <data name="Description_CustomActionsRotationButtons" xml:space="preserve">
+    <value>シンプル・アドバンストモードの代替ボタン</value>
+  </data>
+  <data name="Description_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>プラグインを操作するボタン</value>
+  </data>
+  <data name="Info_CustomActionsIntro" xml:space="preserve">
+    <value>このセクションには、基本アクションの置き換えや特定のマクロの代わりとして使える、専用の「カスタムアクション」が用意されています。</value>
+  </data>
+  <data name="Info_CustomActionsRotationButtons" xml:space="preserve">
+    <value>これらのボタンを使うと、「シンプルモード」または「アドバンストモード」に分類されたすべての機能のためにアクションを置き換える必要がなくなります。カスタムアクションを使いたいコンボの種類を有効にして、アイコンをホットバーにドラッグしてください。
+
+これにより、元のアクションを手動で使えるようになります。たとえば、ダウンタイム中は 1-2-3 のコンボだけを使いたい場合や、ヒーラーが基本の回復アクションをいつでも使えるようにしたい場合に便利です。</value>
+  </data>
+  <data name="Info_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>プラグインを操作するためのボタンです。アイコンをホットバーにドラッグするだけで使えます。</value>
+  </data>
+  <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
+    <value>アイコンをジョブアクションで上書きしない（反映するにはアクションをもう一度ホットバーへドラッグしてください）</value>
+  </data>
+  <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
+    <value>カスタムアクション上のコンボ出力アクションの表示をすべて隠し、これらのアイコンだけを表示します。ホットバー上でコンボが実際に出力しているアクションを確認したい場合はおすすめしません。必要だと感じる場合にのみ使用してください。</value>
+  </data>
+  <data name="Palette_Hint" xml:space="preserve">
+    <value>タブ、ジョブ、設定、機能へジャンプ...</value>
+  </data>
+  <data name="Palette_Tab" xml:space="preserve">
+    <value>タブ</value>
+  </data>
+  <data name="Palette_Job" xml:space="preserve">
+    <value>ジョブ</value>
+  </data>
+  <data name="Palette_Feature" xml:space="preserve">
+    <value>機能</value>
+  </data>
+  <data name="Ipc_Controlled" xml:space="preserve">
+    <value>制御中</value>
+  </data>
+  <data name="Ipc_ControlledBy" xml:space="preserve">
+    <value>{0} が制御中</value>
+  </data>
+  <data name="Ipc_IndicatorTooltip" xml:space="preserve">
+    <value>{0} がIPC経由で制御しているため、ここでは変更できません。
+Xで制御を解除すると、操作できるようになります。</value>
+  </data>
+  <data name="Ipc_IndicatorTooltipOpenJob" xml:space="preserve">
+    <value>{0} がIPC経由でこのジョブを制御しています。
+ジョブを開いて制御を解除してください。</value>
+  </data>
+  <data name="Ipc_RevokeTooltip" xml:space="preserve">
+    <value>{0} の制御を解除</value>
+  </data>
+  <data name="Ipc_OptionTooltip" xml:space="preserve">
+    <value>{0} が制御しているため、ここでは変更できません。
+このジョブ、機能、またはオートローテーションの「制御中」バッジのXで制御を解除できます。</value>
+  </data>
+  <data name="Palette_Help" xml:space="preserve">
+    <value>ヘルプ</value>
+  </data>
+  <data name="Tutorial_TakeTour" xml:space="preserve">
+    <value>基本チュートリアルを始める</value>
+  </data>
+  <data name="Tutorial_NotNow" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="Tutorial_NeverAsk" xml:space="preserve">
+    <value>今後表示しない</value>
+  </data>
+  <data name="Tutorial_Skip" xml:space="preserve">
+    <value>チュートリアルを終了</value>
+  </data>
+  <data name="Tutorial_Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Tutorial_Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="Tutorial_Finish" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Tutorial_StepOf" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Tutorial_Offer_Title" xml:space="preserve">
+    <value>Wrath Comboへようこそ</value>
+  </data>
+  <data name="Tutorial_Offer_Body" xml:space="preserve">
+    <value>初めてですか？短いツアーで、プラグインの仕組みと、最初のワンボタンローテーションの設定方法をご紹介します。1分ほどで終わります。</value>
+  </data>
+  <data name="Tutorial_Welcome_Title" xml:space="preserve">
+    <value>Wrath Comboの仕組み</value>
+  </data>
+  <data name="Tutorial_Welcome_Body" xml:space="preserve">
+    <value>Wrath Comboは、多くのアクションを1つのボタンにまとめます。
+
+機能をオンにすると、ホットバー上のアクションが、ジョブが次に使うべきアクション（コンボの各段階、アビリティ、バフなど）に切り替わるようになります。同じボタンを押し続けるだけで、プラグインが毎回適切なアクションを選びます。</value>
+  </data>
+  <data name="Tutorial_Simple_Title" xml:space="preserve">
+    <value>シンプルモード</value>
+  </data>
+  <data name="Tutorial_Simple_Body" xml:space="preserve">
+    <value>これらは{0}のシンプルモードです。ワンボタンでローテーションを回せるもので、単体攻撃用と範囲攻撃用があります。オンにするだけで、設定なしでそのローテーション全体を1つのボタンで実行します。ここでは{0}を例にしていますが、すべてのジョブのページに同様のシンプルモードや設定があるため、どのジョブでも同じように設定できます。</value>
+  </data>
+  <data name="Tutorial_Advanced_Title" xml:space="preserve">
+    <value>アドバンスモード</value>
+  </data>
+  <data name="Tutorial_Advanced_Body" xml:space="preserve">
+    <value>アドバンスモードもワンボタンのローテーションで、こちらも単体攻撃用と範囲攻撃用があります。違いはカスタマイズできるかどうかだけで、どのアクションをいつ使うかを細かく選べるオプションがあります。</value>
+  </data>
+  <data name="Tutorial_Drag_Title" xml:space="preserve">
+    <value>ホットバーに置く</value>
+  </data>
+  <data name="Tutorial_Drag_Body" xml:space="preserve">
+    <value>これはこの機能が置き換えるアクションです。このウィンドウからアイコンをそのままホットバーへドラッグし、戦闘中にそのボタンを押してローテーションを使いましょう。</value>
+  </data>
+  <data name="Tutorial_Finish_Title" xml:space="preserve">
+    <value>準備完了です</value>
+  </data>
+  <data name="Tutorial_Finish_Body" xml:space="preserve">
+    <value>基本は以上です。このツアーは /wrath tutorial、または「{0}」タブからいつでも見直せます。</value>
+  </data>
+  <data name="Tutorial_Healing_Title" xml:space="preserve">
+    <value>ワンボタンヒール</value>
+  </data>
+  <data name="Tutorial_Healing_Body" xml:space="preserve">
+    <value>ヒーラーなら、ワンボタンでの回復も使えます。単体回復用と範囲回復用があり、攻撃のローテーションと同じく、シンプル版とアドバンス版が用意されています。</value>
+  </data>
+  <data name="Tutorials_AutoRotation_Title" xml:space="preserve">
+    <value>自動ローテーション</value>
+  </data>
+  <data name="Tutorials_AutoRotation_Description" xml:space="preserve">
+    <value>ローテーションをWrathに任せ、その動作を設定します。</value>
+  </data>
+  <data name="Tutorial_Auto_Feature_Title" xml:space="preserve">
+    <value>機能を自動ローテーションに追加</value>
+  </data>
+  <data name="Tutorial_Auto_Feature_Body" xml:space="preserve">
+    <value>自動ローテーションは、機能のアクションを自動で使用するため、自分でボタンを押す必要がありません。
+
+まず機能自体（ここでは{0}の「シンプルモード」）をオンにし、カード上部の「Auto-Mode」スイッチもオンにしましょう。
+
+自動ローテーションは「Auto-Mode」がオンの機能だけを使用します。どのジョブのワンボタンローテーションにもこのスイッチがあります。</value>
+  </data>
+  <data name="Tutorial_Auto_Enable_Title" xml:space="preserve">
+    <value>自動ローテーションをオンにする</value>
+  </data>
+  <data name="Tutorial_Auto_Enable_Body" xml:space="preserve">
+    <value>次に、ここで「{0}」をオンにします。
+
+毎回このタブに戻る必要はありません。/wrath auto コマンド、「{1}」タブの自動ローテーション用ボタン、またはサーバー情報バーのWrath Comboを左クリックしても切り替えられます。</value>
+  </data>
+  <data name="Tutorial_Auto_Combat_Title" xml:space="preserve">
+    <value>戦闘設定</value>
+  </data>
+  <data name="Tutorial_Auto_Combat_Body" xml:space="preserve">
+    <value>ここからは自動ローテーションの動作を設定します。まずは「{0}」です。
+
+「{1}」をオンにすると、戦闘が始まるまで何もしません。パーティで遊んでいて、自分が敵を釣る役割でない場合は、うっかり敵を釣らないようオンのままにしておきましょう。
+
+オンの間は、その下の「{2}」「{3}」「{4}」で、戦闘外でも動作させられます。また、「{5}」も設定できます。</value>
+  </data>
+  <data name="Tutorial_Auto_Damage_Title" xml:space="preserve">
+    <value>攻撃設定</value>
+  </data>
+  <data name="Tutorial_Auto_Damage_Body" xml:space="preserve">
+    <value>「{0}」では自動ローテーションが何を攻撃するかを決めます。特に重要なのが「{1}」です。
+
+「Manual」では対象選択をあなたに任せ、自分でターゲットした敵だけを攻撃します。その他のモードでは、HPが最も低い敵、最も近い敵、タンクのターゲットなどを自動で選びます。(?)にカーソルを合わせると全モードの説明が見られます。
+
+「Manual」では設定が2つ増えます。「{2}」は、範囲攻撃を最も多くの敵に当たる対象に使います（他のモードでは常にこう動作します）。「{3}」は、先に自分でターゲットを選ぶまで範囲攻撃を待ちます。</value>
+  </data>
+  <data name="Tutorial_Auto_Healing_Title" xml:space="preserve">
+    <value>回復設定</value>
+  </data>
+  <data name="Tutorial_Auto_Healing_Body" xml:space="preserve">
+    <value>「{0}」はヒーラーをプレイするときに使われるため、今ヒーラーでなくても設定しておく価値があります。ヒーラーでも、回復が不要なときは「{1}」が使われます。
+
+「{2}」で誰を回復するかを選びます。「Manual」では自分でターゲットしたパーティメンバーだけを回復し、回復が不要なら代わりに攻撃します。「Highest Current」と「Lowest Current」は、HP%が最も高い（低い）メンバーを選びます。</value>
+  </data>
+  <data name="Tutorial_Auto_Queue_Title" xml:space="preserve">
+    <value>キュー受付時間</value>
+  </data>
+  <data name="Tutorial_Auto_Queue_Body" xml:space="preserve">
+    <value>「{0}」では、GCDが終わる何秒前に自動ローテーションが次のウェポンスキルや魔法を予約するかを設定します。
+
+これは、自分で割り込めるようにするための設定です。自動ローテーションが予約する前に自分でアクションを使えば、そちらが優先されます。
+
+値を小さくすると割り込める時間が長くなり、大きくすると自動ローテーションが早めに予約します。</value>
+  </data>
+  <data name="Tutorial_Auto_Pauses_Title" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="Tutorial_Auto_Pauses_Body" xml:space="preserve">
+    <value>これらは、動くと逆効果になる場面で自動ローテーションを止める設定です。
+
+「{0}」は、{1}や{2}のように行動するとダメージを受けるデバフがある間、ターゲットを外してアクションを止めます。
+
+「{3}」は、ターゲットがいない間は何も使わなくなるため、戦う相手がいないのに{4}の「{5}」のような自分対象のアクションを使ってしまうのを防げます。</value>
+  </data>
+  <data name="Tutorial_Auto_DamageRange_Title" xml:space="preserve">
+    <value>範囲攻撃と距離</value>
+  </data>
+  <data name="Tutorial_Auto_DamageRange_Body" xml:space="preserve">
+    <value>「{0}」では、範囲攻撃を使うのに必要な範囲内の敵の数を設定します（全ロール共通）。0にすると範囲攻撃を使わなくなります。
+
+「{1}」は自動ターゲットモードが敵を探す距離の上限で、「{2}」をオンにするとボス戦ではこの制限がなくなります。</value>
+  </data>
+  <data name="Tutorial_Auto_DamagePriority_Title" xml:space="preserve">
+    <value>対象の優先</value>
+  </data>
+  <data name="Tutorial_Auto_DamagePriority_Body" xml:space="preserve">
+    <value>これらは、どの敵を先に狙うかを決める設定です。「{0}」「{1}」「{2}」（トレジャーハントの敵に付く番号順に倒す）があります。
+
+「{3}」はまだ戦闘していない敵から狙い、「{4}」は新しい敵には手を出しません。この2つは同時にはオンにできません。</value>
+  </data>
+  <data name="Tutorial_Auto_DamageIgnored_Title" xml:space="preserve">
+    <value>ハードターゲットと無視する NPC</value>
+  </data>
+  <data name="Tutorial_Auto_DamageIgnored_Body" xml:space="preserve">
+    <value>自動ローテーションは攻撃するときにターゲットを切り替える必要はありませんが、「{0}」をオンにすると攻撃する相手をターゲットするため、何をしているかが分かりやすくなります。
+
+「{1}」に登録した敵は自動ターゲットモードで選ばれなくなります（「Manual」なら自分で攻撃できます）。敵をターゲットして /wrath ignore で追加し、ここで選んで「{2}」で削除できます。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingThresholds_Title" xml:space="preserve">
+    <value>回復のタイミング</value>
+  </data>
+  <data name="Tutorial_Auto_HealingThresholds_Body" xml:space="preserve">
+    <value>HP%の閾値では、回復を使うまでにHPがどこまで下がるべきかを設定します。「{0}」、{1}・{2}・{3}がすでに付いている対象用（低めに設定）、「{4}」があります。
+
+「{5}」はバリアをHPとして数えます。「{6}」は範囲回復を使うのに必要な、回復が必要なメンバーの数です（0で範囲回復を使わなくなります）。
+
+「{7}」は回復前に少し間を置く設定で、1〜2秒なら自然な反応に見えます。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingRaise_Title" xml:space="preserve">
+    <value>蘇生</value>
+  </data>
+  <data name="Tutorial_Auto_HealingRaise_Body" xml:space="preserve">
+    <value>「{0}」は倒れたパーティメンバーを蘇生します。
+
+オンにすると設定が増えます。「{1}」、詠唱での蘇生を避ける「{2}」、召喚士と赤魔道士でも蘇生する「{3}」、その2ジョブではヒーラーと蘇生持ちだけを蘇生する「{4}」です。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingExtras_Title" xml:space="preserve">
+    <value>その他のヒーラー設定</value>
+  </data>
+  <data name="Tutorial_Auto_HealingExtras_Body" xml:space="preserve">
+    <value>「{0}」は、必要な回復を済ませたうえで解除可能なデバフを治します。
+
+{1}は「{2}」で、敵に狙われているメンバーへカルディアを自動で付け替えたり、付け替えをタンクのみに制限したりできます。
+
+また、「{3}」で戦闘前に付与したり（「{4}」がオンでも動作）、ヒーラーのクエストなどで「{5}」で NPC を回復したりもできます。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingMitigation_Title" xml:space="preserve">
+    <value>全体攻撃とタンク強攻撃</value>
+  </data>
+  <data name="Tutorial_Auto_HealingMitigation_Body" xml:space="preserve">
+    <value>「{0}」は、攻撃の同名設定と同様に、回復する相手をターゲットします。
+
+「{1}」は、パーティ全体へのダメージの前に最大3つのアクションで軽減やHPの回復を行い、「{2}」は、タンク強攻撃の前に1つのアクションで対象を守ります。</value>
+  </data>
+  <data name="Tutorial_Auto_Finish_Title" xml:space="preserve">
+    <value>チュートリアルは以上です</value>
+  </data>
+  <data name="Tutorial_Auto_Finish_Body" xml:space="preserve">
+    <value>これで、機能を自動ローテーションに追加し、オンにして、その動作を設定する方法が分かりました。
+
+これらの設定は「{0}」タブでいつでも変更でき、このチュートリアルは「{1}」タブからいつでも見直せます。</value>
+  </data>
+  <data name="Tutorial_KeysHint" xml:space="preserve">
+    <value>左右の矢印キーまたはスペースキーでステップを移動、Escキーでチュートリアルを終了します。</value>
+  </data>
+  <data name="Tutorials_CustomActions_Title" xml:space="preserve">
+    <value>カスタムアクション</value>
+  </data>
+  <data name="Tutorials_CustomActions_Description" xml:space="preserve">
+    <value>全ジョブのコンボに使える共通ボタンと、プラグインを操作するボタン。</value>
+  </data>
+  <data name="Tutorial_CA_Intro_Title" xml:space="preserve">
+    <value>カスタムアクション</value>
+  </data>
+  <data name="Tutorial_CA_Intro_Body" xml:space="preserve">
+    <value>カスタムアクションは、Wrath Comboが用意した特別なボタンで、他のアクションと同じようにホットバーに置けます。
+
+種類は2つあります。シンプル・アドバンスモードのコンボの代わりになる「{0}」と、プラグイン自体を操作する「{1}」です。</value>
+  </data>
+  <data name="Tutorial_CA_Rotation_Title" xml:space="preserve">
+    <value>ローテーションボタン</value>
+  </data>
+  <data name="Tutorial_CA_Rotation_Body" xml:space="preserve">
+    <value>ローテーションボタンは、コンボの種類ごとに「Single Target DPS」「AoE DPS」「Single Target Heals」「AoE Heals」があります。
+
+オンにすると、その種類のコンボが置き換えるすべてのボタンを、全ジョブでこのボタンが置き換えます。ジョブごとにコンボ用のアクションを探さなくても、このボタンを1つホットバーに置くだけで済みます。
+
+また、ジョブ本来のアクションを手動で使えるようになります。たとえば、ダウンタイム中に普通の1-2-3コンボを使ったり、ヒーラーが基本の回復を使ったりできます。ホットバーに置くには、ゲームの「{0}」ウィンドウからアクションをドラッグするのと同じように、このウィンドウからアイコンを直接ホットバーのスロットへドラッグしてください。</value>
+  </data>
+  <data name="Tutorial_CA_DemoOn_Title" xml:space="preserve">
+    <value>試してみましょう</value>
+  </data>
+  <data name="Tutorial_CA_DemoOn_Body" xml:space="preserve">
+    <value>どう動くかを見せるため、ここでは「Single Target DPS」を一時的にオンにしました。チュートリアルが終わる前にオフに戻します。</value>
+  </data>
+  <data name="Tutorial_CA_DemoReplaced_Title" xml:space="preserve">
+    <value>機能がカスタムアクションを使うようになりました</value>
+  </data>
+  <data name="Tutorial_CA_DemoReplaced_Body" xml:space="preserve">
+    <value>これは{0}の単体攻撃用「シンプルモード」です。「{1}」の横のアイコンが、ジョブ本来のアクションから「Single Target DPS」カスタムアクションに変わりました。
+
+これからは、この機能にも、全ジョブの他の単体攻撃コンボにも、このボタンをホットバーに置けばよいということです。</value>
+  </data>
+  <data name="Tutorial_CA_DemoOff_Title" xml:space="preserve">
+    <value>オフに戻す</value>
+  </data>
+  <data name="Tutorial_CA_DemoOff_Body" xml:space="preserve">
+    <value>ここで「Single Target DPS」をオフに戻しました。</value>
+  </data>
+  <data name="Tutorial_CA_DemoRestored_Title" xml:space="preserve">
+    <value>ゲームのアクションに戻りました</value>
+  </data>
+  <data name="Tutorial_CA_DemoRestored_Body" xml:space="preserve">
+    <value>オフにすると、機能は再びジョブ本来のアクションを置き換えます。この場合は、そのアクションをホットバーに置きます。</value>
+  </data>
+  <data name="Tutorial_CA_Icons_Title" xml:space="preserve">
+    <value>次のアクションの表示</value>
+  </data>
+  <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
+    <value>ホットバー上のローテーションボタンは、通常のコンボボタンと同じように、コンボが次に使うアクションのアイコンを表示します。
+
+「{0}」をオンにすると、代わりにカスタムアクション自体のアイコンを表示し続けます。次に何が来るか見えるよう、通常はオフのままがおすすめです。変更した場合は、ボタンをもう一度ホットバーへドラッグすると反映されます。</value>
+  </data>
+  <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
+    <value>ユーティリティボタン</value>
+  </data>
+  <data name="Tutorial_CA_Utility_Body" xml:space="preserve">
+    <value>ユーティリティボタンは、自動ローテーションのオン・オフや切り替えなど、プラグイン自体を操作します。
+
+ローテーションボタンと違い、オンにする設定はなく、そのまま使えます。ゲームの「{0}」ウィンドウと同じように、このウィンドウからアイコンを直接ホットバーへドラッグし、他のアクションと同じように押すだけです。</value>
+  </data>
+  <data name="Tutorial_CA_Finish_Title" xml:space="preserve">
+    <value>チュートリアルは以上です</value>
+  </data>
+  <data name="Tutorial_CA_Finish_Body" xml:space="preserve">
+    <value>これで、ローテーションボタンで全ジョブのコンボを同じボタンで使う方法と、ユーティリティボタンをホットバーに置く方法が分かりました。
+
+このチュートリアルは「{0}」タブからいつでも見直せます。</value>
+  </data>
+  <data name="Tutorial_CA_AlreadyOn_Title" xml:space="preserve">
+    <value>機能がカスタムアクションを使っています</value>
+  </data>
+  <data name="Tutorial_CA_AlreadyOn_Body" xml:space="preserve">
+    <value>「Single Target DPS」はすでにオンになっているので、その効果を見てみましょう。これは{0}の単体攻撃用「シンプルモード」です。「{1}」の横のアイコンが、ジョブ本来のアクションではなく「Single Target DPS」カスタムアクションになっています。
+
+この機能にも、全ジョブの他の単体攻撃コンボにも、このボタンをホットバーに置けばよいということです。</value>
+  </data>
+  <data name="Tutorials_New" xml:space="preserve">
+    <value>新着</value>
+  </data>
+  <data name="Conflict_ClickPlugin" xml:space="preserve">
+    <value>クリックすると、プラグインインストーラーでこのプラグインを開きます。</value>
+  </data>
+  <data name="Conflict_ClickSetting" xml:space="preserve">
+    <value>クリックすると、この設定に移動します。</value>
+  </data>
+  <data name="Conflict_ClickDalamud" xml:space="preserve">
+    <value>クリックすると、Dalamud のサーバー情報バーの設定を開きます。</value>
+  </data>
+  <data name="Conflict_ClickGame" xml:space="preserve">
+    <value>クリックすると、このゲーム設定を自動で変更します。</value>
+  </data>
+  <data name="Tutorial_Small_Title" xml:space="preserve">
+    <value>小さな機能</value>
+  </data>
+  <data name="Tutorial_Small_Body" xml:space="preserve">
+    <value>ローテーション全体をひとつのボタンにまとめる必要はありません。ページの下の方には「{0}」のような小さな機能があり、それぞれ{1}のアクションの一部だけをひとつのボタンにまとめます。
+
+できることは少なめなので、一部だけをまとめて残りは自分で押したいときに便利です。必要なものだけオンにしましょう。</value>
+  </data>
+  <data name="Tutorial_TakeNamed" xml:space="preserve">
+    <value>「{0}」チュートリアルを始める</value>
+  </data>
 </root>

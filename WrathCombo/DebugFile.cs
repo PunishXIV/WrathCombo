@@ -214,7 +214,7 @@ public static class DebugFile
     private static void AddConflictingInfo()
     {
         var hasConflicts = ConflictingPlugins
-            .TryGetConflicts(out var conflictsObj, true);
+            .TryGetConflicts(out var conflictsObj);
         var conflicts = conflictsObj.ToArray();
         var conflictingPluginsCount = conflicts.Length;
 

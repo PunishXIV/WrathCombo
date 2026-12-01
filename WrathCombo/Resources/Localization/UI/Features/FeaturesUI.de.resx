@@ -1,0 +1,220 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Hover_AutoMode" xml:space="preserve">
+    <value>Fügt diese Funktion zur Auto-Rotation hinzu.
+Die Auto-Rotation setzt die in der Funktion ausgewählten Aktionen automatisch ein, sodass du dich auf die Bewegung konzentrieren kannst. Die Einstellungen findest du im Bereich „Auto-Rotation“.</value>
+  </data>
+  <data name="Hover_Retargetting_ControllingSetting" xml:space="preserve">
+    <value>Die Einstellung, die steuert, ob diese Aktion umgeleitet wird, ist:</value>
+  </data>
+  <data name="Hover_Retargetting_IsRetargetted" xml:space="preserve">
+    <value>Die Aktionen dieser Funktion werden umgeleitet</value>
+  </data>
+  <data name="Hover_Retargetting_Line2" xml:space="preserve">
+    <value>Die Aktionen dieser Funktion werden automatisch
+auf das Ziel gelenkt, das die Entwickler für das beste halten
+(wo zutreffend nach The Balance).</value>
+  </data>
+  <data name="Hover_Retargetting_Line3" xml:space="preserve">
+    <value>Plugins wie Redirect oder Reaction mit Einstellungen,
+die diese Aktion betreffen, verursachen Konflikte und können Probleme auslösen.</value>
+  </data>
+  <data name="Hover_Retargetting_MaybeRetargetted" xml:space="preserve">
+    <value>Die Aktionen dieser Funktion werden möglicherweise umgeleitet.</value>
+  </data>
+  <data name="Info_BLUAllGoodSpells" xml:space="preserve">
+    <value>Alle benötigten Zauber sind aktiv!</value>
+  </data>
+  <data name="Label_AutoMode" xml:space="preserve">
+    <value>Auto-Mode</value>
+  </data>
+  <data name="Label_ConflictsWith" xml:space="preserve">
+    <value>Konflikt mit:</value>
+  </data>
+  <data name="Info_pvpActionReplacingWarning" xml:space="preserve">
+    <value>Das Ersetzen von Aktionen ist in den Einstellungen deaktiviert! PvP-Kombos funktionieren nicht!</value>
+  </data>
+  <data name="Info_pvpAutoRotationWarning" xml:space="preserve">
+    <value>Die Auto-Rotation ist im PvP nicht verfügbar.</value>
+  </data>
+  <data name="Info_pvpDesc" xml:space="preserve">
+    <value>Dies sind PvP-Funktionen. Sie funktionieren nur in Gebieten, in denen PvP aktiv ist.</value>
+  </data>
+  <data name="Info_pvpNothing" xml:space="preserve">
+    <value>Keine Treffer für deine Suche.</value>
+  </data>
+  <data name="Info_SelectAJob" xml:space="preserve">
+    <value>Wähle unten einen Job aus, um seine Funktionen zu aktivieren und einzustellen.</value>
+  </data>
+  <data name="Warning_BLUMissingSpells" xml:space="preserve">
+    <value>Fehlende aktive Zauber:</value>
+  </data>
+  <data name="Warning_BLUNoSpells" xml:space="preserve">
+    <value>Keine benötigten Zauber aktiv:</value>
+  </data>
+  <data name="Warning_DisabledDueToUpdate" xml:space="preserve">
+    <value>Wegen eines Updates deaktiviert</value>
+  </data>
+  <data name="Warning_EquipJobStone" xml:space="preserve">
+    <value>Lege deinen Job-Kristall an, um die Funktionen wieder freizuschalten.</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Checkbox_searchDescriptionText" xml:space="preserve">
+    <value>Beschreibungen</value>
+  </data>
+  <data name="Search_searchHintText" xml:space="preserve">
+    <value>Optionsname, ID, interner Name, Beschreibung usw.</value>
+  </data>
+  <data name="Label_searchLabelText" xml:space="preserve">
+    <value>Suche:</value>
+  </data>
+  <data name="Hover_BurstToggle" xml:space="preserve">
+    <value>Fügt diese Option der Liste der Optionen hinzu, die mit `/wrath burst custom` umgeschaltet werden, oder entfernt sie daraus</value>
+  </data>
+  <data name="IncludedBurst" xml:space="preserve">
+    <value>Diese Option ist derzeit im Burst-Umschalter enthalten.</value>
+  </data>
+  <data name="ExcludedBurst" xml:space="preserve">
+    <value>Diese Option ist derzeit *nicht* im Burst-Umschalter enthalten.</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Filter_Other" xml:space="preserve">
+    <value>Andere</value>
+  </data>
+  <data name="Label_Jobs" xml:space="preserve">
+    <value>Jobs</value>
+  </data>
+  <data name="Label_LimitedJobsAndMisc" xml:space="preserve">
+    <value>Limitierte Jobs und Sonstiges</value>
+  </data>
+  <data name="Label_Current" xml:space="preserve">
+    <value>Aktuell</value>
+  </data>
+  <data name="Info_InvalidKeyword" xml:space="preserve">
+    <value>Prüfe, ob dein Suchbegriff gültig ist.</value>
+  </data>
+  <data name="Label_EnabledCount" xml:space="preserve">
+    <value>{0} aktiviert</value>
+  </data>
+</root>

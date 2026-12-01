@@ -1,14 +1,18 @@
 ﻿using Dalamud.Game.Config;
+using Dalamud.Interface;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Utility.Raii;
 using ECommons.DalamudServices;
 using ECommons.GameHelpers;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using System;
+using System.Linq;
 using System.Numerics;
 using WrathCombo.Combos.PvE;
 using WrathCombo.CustomComboNS.Functions;
 using WrathCombo.Native;
+using WrathCombo.Resources.Localization.UI.MainWindow;
 using WrathCombo.Services;
 
 namespace WrathCombo.Window.Tabs
@@ -19,64 +23,155 @@ namespace WrathCombo.Window.Tabs
         private static bool DragDropMode;
         private static uint HiddenSlots;
         private const UiControlOption HotbarSetting = UiControlOption.HotbarEmptyVisible;
+
+        internal enum Section { Rotation, Utility }
+
+        /// <summary>The section that is open, or null for the landing page.</summary>
+        internal static Section? OpenSection { get; set; }
+
+        /// <summary>Name of <see cref="OpenSection"/> (for the breadcrumb).</summary>
+        internal static string? OpenSectionName => OpenSection is { } s ? SectionTitle(s) : null;
+
+        private static string SectionTitle(Section section) => section switch
+        {
+            Section.Rotation => MainWindowUI.Label_CustomActionsRotationButtons,
+            Section.Utility => MainWindowUI.Label_CustomActionsUtilityButtons,
+            _ => string.Empty,
+        };
+
+        private static (FontAwesomeIcon Icon, string Blurb) SectionInfo(Section section) => section switch
+        {
+            Section.Rotation => (FontAwesomeIcon.Gamepad, MainWindowUI.Description_CustomActionsRotationButtons),
+            Section.Utility => (FontAwesomeIcon.Toolbox, MainWindowUI.Description_CustomActionsUtilityButtons),
+            _ => (FontAwesomeIcon.Cog, string.Empty),
+        };
+
+        private static void Gap() =>
+            ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Sm)));
+
         internal unsafe static new void Draw()
         {
-            Vector2 gap = new Vector2(16f.Scale());
-            ImGuiEx.TextWrapped($@"This section contains a range of bespoke ""Custom Actions"" which can be used as replacements for either base action replacements or specific macros.");
-
-            ImGui.Separator();
-
-            ImGuiEx.TextUnderlined($"Rotation Buttons");
-            ImGuiEx.TextWrapped($"These buttons replace the need to replace actions for all features marked as either Simple or Advanced. Enable the type of combo you're wanting to use custom actions for, and drag the icon to your hotbar.\n\n" +
-                $"This frees up the actions for manual use, for example, for downtime where you only want to use 1-2-3 combos, or for healers to always have access to basic healing actions.");
-
-            ImGui.Dummy(gap);
-
-            using (var table = ImRaii.Table($"CustomActionsTable", 3))
+            switch (OpenSection)
             {
-                if (!table)
-                    return;
-
-                ImGui.TableSetupColumn("Setting", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Action", ImGuiTableColumnFlags.WidthFixed);
-                ImGui.TableSetupColumn("Description", ImGuiTableColumnFlags.WidthFixed, ImGui.GetContentRegionAvail().X);
-
-                foreach (var act in P.CustomActions.Manager.Actions)
-                {
-                    if (act.Id > All.AoeHeals)
-                        continue;
-
-                    DrawSettingAction(act);
-                }
+                case Section.Rotation:
+                    DrawRotation();
+                    break;
+                case Section.Utility:
+                    DrawUtility();
+                    break;
+                default:
+                    DrawLanding();
+                    break;
             }
 
+            // Runs whatever is open: a button being dragged follows the cursor
+            DrawDragDrop();
+        }
 
-            if (ImGuiEx.CheckboxWrapped($"Don't Override Icons with Job Actions (drag action to hotbar again to take effect)", ref Service.Configuration.CustomActionSettings.AlwaysShowIcon))
-                Service.Configuration.Save();
+        /// <summary>The landing page: an intro and a card per section.</summary>
+        private static void DrawLanding()
+        {
+            Widgets.MutedText(MainWindowUI.Info_CustomActionsIntro);
+            Gap();
 
-            ImGuiComponents.HelpMarker("This will hide all combo outputs on custom actions, leaving only these icons showing. This is not advised if you wish to see the real actions being output by the combos on your hotbar, and should only be used if you feel it's something you want.");
-
-            ImGui.Dummy(gap);
-
-            ImGuiEx.TextUnderlined("Utility Buttons");
-            ImGuiEx.TextWrapped($"These are buttons which serve to control the plugin in some way. Just drag the icon to your hotbar to use them.");
-
-            ImGui.Dummy(gap);
-
-            ImGui.Columns(3, border: false);
-            foreach (var act in P.CustomActions.Manager.Actions)
+            var sections = Enum.GetValues<Section>();
+            var cardSize = Widgets.IconCardGrid(
+                sections.Select(s => (SectionTitle(s), SectionInfo(s).Blurb)), out var columns, out var gap);
+            for (var i = 0; i < sections.Length; i++)
             {
-                if (act.Id is > All.Cease and < All.Items)
-                {
-                    DrawUtilityAction(act);
-                    ImGui.NextColumn();
+                var section = sections[i];
+                var (icon, blurb) = SectionInfo(section);
 
-                    if (ImGui.GetColumnIndex() == 0)
-                        ImGui.Separator();
+                if (i % columns != 0)
+                    ImGui.SameLine(0, gap);
+
+                if (Widgets.IconCard($"caSection{section}", icon,
+                        SectionTitle(section), blurb, cardSize))
+                    OpenSection = section;
+            }
+        }
+
+        private static void DrawRotation()
+        {
+            using (Widgets.Card("caRotationInfo"))
+                ImGui.TextWrapped(MainWindowUI.Info_CustomActionsRotationButtons);
+            Gap();
+
+            using (Widgets.Card("caRotation"))
+            {
+                // (the card is reported below, once it is done)
+                // Description is stretched; the others size to their content
+                using (var table = ImRaii.Table("CustomActionsTable", 3))
+                {
+                    if (table)
+                    {
+                        ImGui.TableSetupColumn("Setting", ImGuiTableColumnFlags.WidthFixed);
+                        ImGui.TableSetupColumn("Action", ImGuiTableColumnFlags.WidthFixed);
+                        ImGui.TableSetupColumn("Description", ImGuiTableColumnFlags.WidthStretch);
+
+                        foreach (var act in P.CustomActions.Manager.Actions)
+                        {
+                            if (act.Id > All.AoeHeals)
+                                continue;
+
+                            DrawSettingAction(act);
+                        }
+                    }
                 }
             }
-            ImGui.Columns(1);
+            ReportCard(CustomActionsTutorial.AnchorRotation);
+            Gap();
 
+            using (Widgets.Card("caRotationOptions"))
+            {
+                if (Widgets.ToggleSwitchLabeled(
+                        MainWindowUI.Checkbox_CustomActionsAlwaysShowIcon,
+                        ref Service.Configuration.CustomActionSettings.AlwaysShowIcon))
+                    Service.Configuration.Save();
+
+                Widgets.HelpMarker(MainWindowUI.HelpText_CustomActionsAlwaysShowIcon);
+            }
+            ReportCard(CustomActionsTutorial.AnchorOptions);
+        }
+
+        /// <summary>
+        ///     Reports the card just drawn as a tutorial anchor.
+        /// </summary>
+        private static void ReportCard(string name) =>
+            Tutorial.ReportAnchor(name, Widgets.LastCardRect.Min, Widgets.LastCardRect.Max);
+
+        private static void DrawUtility()
+        {
+            using (Widgets.Card("caUtilityInfo"))
+                ImGui.TextWrapped(MainWindowUI.Info_CustomActionsUtilityButtons);
+            Gap();
+
+            using (Widgets.Card("caUtility"))
+            {
+                var columns = Math.Max(1,
+                    (int)(ImGui.GetContentRegionAvail().X / Theme.Px(220f)));
+
+                using (var table = ImRaii.Table("UtilityActionsTable", columns))
+                {
+                    if (table)
+                        foreach (var act in P.CustomActions.Manager.Actions
+                                     .Where(a => a.Id is > All.Cease and < All.Items))
+                        {
+                            ImGui.TableNextColumn();
+                            DrawUtilityAction(act);
+                            ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Sm)));
+                        }
+                }
+            }
+            ReportCard(CustomActionsTutorial.AnchorUtility);
+        }
+
+        /// <summary>
+        ///     Draws the dragged action under the cursor and, on release over a
+        ///     hotbar slot, writes it to that slot.
+        /// </summary>
+        private static unsafe void DrawDragDrop()
+        {
             if (ImGui.GetIO().MouseDownDuration[0] > 0.5f)
                 DragDropMode = true;
 
@@ -122,21 +217,22 @@ namespace WrathCombo.Window.Tabs
                 {
                     ImGui.TableNextRow();
                     ImGui.TableNextColumn();
+                    var rowStart = ImGui.GetCursorScreenPos();
                     var type = CustomActionHelper.GetCustomActionType(act.Id);
                     bool changed = false;
                     switch (type)
                     {
                         case CustomActionType.SingleTargetDPS:
-                            changed |= ImGui.Checkbox($"{act.Name}##Custom{act.Id}", ref Service.Configuration.CustomActionSettings.SingleTargetDPS);
+                            changed |= Widgets.ToggleSwitchLabeled($"{act.Name}##Custom{act.Id}", ref Service.Configuration.CustomActionSettings.SingleTargetDPS, wrap: false);
                             break;
                         case CustomActionType.AoEDPS:
-                            changed |= ImGui.Checkbox($"{act.Name}##Custom{act.Id}", ref Service.Configuration.CustomActionSettings.AoEDPS);
+                            changed |= Widgets.ToggleSwitchLabeled($"{act.Name}##Custom{act.Id}", ref Service.Configuration.CustomActionSettings.AoEDPS, wrap: false);
                             break;
                         case CustomActionType.SingleTargetHeals:
-                            changed |= ImGui.Checkbox($"{act.Name}##Custom{act.Id}", ref Service.Configuration.CustomActionSettings.SingleTargetHeals);
+                            changed |= Widgets.ToggleSwitchLabeled($"{act.Name}##Custom{act.Id}", ref Service.Configuration.CustomActionSettings.SingleTargetHeals, wrap: false);
                             break;
                         case CustomActionType.AoEHeals:
-                            changed |= ImGui.Checkbox($"{act.Name}##Custom{act.Id}", ref Service.Configuration.CustomActionSettings.AoEHeals);
+                            changed |= Widgets.ToggleSwitchLabeled($"{act.Name}##Custom{act.Id}", ref Service.Configuration.CustomActionSettings.AoEHeals, wrap: false);
                             break;
 
                     }
@@ -147,6 +243,7 @@ namespace WrathCombo.Window.Tabs
                     var btnSize = ImGui.GetFrameHeight() * 2.5f.Scale();
                     ImGui.TableNextColumn();
                     ImGui.ImageButton(texture.Handle, new(btnSize));
+                    var iconBottom = ImGui.GetItemRectMax().Y;
 
                     if (ImGui.IsItemHovered())
                     {
@@ -175,6 +272,12 @@ namespace WrathCombo.Window.Tabs
 
                     ImGui.TableNextColumn();
                     ImGuiEx.TextWrapped($"{act.Description}");
+
+                    // The whole row, for the tutorial's demonstration
+                    if (type is CustomActionType.SingleTargetDPS)
+                        Tutorial.ReportAnchor(CustomActionsTutorial.AnchorSingleTargetDPS, rowStart,
+                            new Vector2(ImGui.GetWindowPos().X + ImGui.GetWindowContentRegionMax().X,
+                                Math.Max(iconBottom, ImGui.GetItemRectMax().Y)));
                 }
             }
         }

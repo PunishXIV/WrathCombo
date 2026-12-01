@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Tooltip_ConflictingPlugins" xml:space="preserve">
+    <value>已知以下外掛程式會與 {0} 衝突：
+
+{1}
+
+建議停用這些外掛程式，或停用其循環相關
+元件，以避免發生非預期的行為與錯誤。</value>
+  </data>
+  <data name="Tooltip_ConflictingPluginSettings" xml:space="preserve">
+    <value>已知以下外掛程式會與你已啟用的
+{0} 設定衝突：
+{1}
+
+建議停用這些外掛程式，或
+在外掛程式中移除衝突的設定，
+以避免發生非預期的行為與錯誤。</value>
+  </data>
+  <data name="Tooltip_ConflictingWrathSettings" xml:space="preserve">
+    <value>已知以下 Wrath 設定會與 {0} 的設定衝突：
+{1}
+
+建議停用這些設定，以避免發生非預期的行為與錯誤。</value>
+  </data>
+  <data name="Tooltip_Conflicts_Reason" xml:space="preserve">
+    <value>- 設定：{0}
+    問題：{1}</value>
+  </data>
+  <data name="Tooltip_DalamudConfigConflicts" xml:space="preserve">
+    <value>你的 Dalamud 設定中有衝突：
+</value>
+  </data>
+  <data name="Tooltip_GameConflicts" xml:space="preserve">
+    <value>已知以下遊戲設定會與 {0} 的設定衝突：
+{1}
+
+建議變更這些設定，以避免發生非預期的行為與錯誤。</value>
+  </data>
+  <data name="Tooltip_TargettingConflicts" xml:space="preserve">
+    <value>你在以下外掛程式中的設定會與
+{0} 已啟用的技能重新指定目標衝突：
+{1}
+
+建議停用這些外掛程式，或
+從其設定中移除衝突的技能，或
+在 {0} 中停用該技能的重新指定目標，
+以避免發生非預期的行為與錯誤。</value>
+  </data>
+  <data name="Tooltip_TargettingConflicts_Action" xml:space="preserve">
+    <value>        - {0}</value>
+  </data>
+  <data name="Tooltip_TargettingConflicts_Plugin" xml:space="preserve">
+    <value>- {0} {1}
+    在該處與 {2} 中重新指定目標的技能：
+{3}</value>
+  </data>
+  <data name="Warning_UnknownConflictType" xml:space="preserve">
+    <value>未知的衝突類型：</value>
+  </data>
+  <data name="Wrath_Combo" xml:space="preserve">
+    <value>Wrath Combo</value>
+  </data>
+  <data name="Button_CollapseSidebar" xml:space="preserve">
+    <value>收合側邊欄</value>
+  </data>
+  <data name="Button_ExpandSidebar" xml:space="preserve">
+    <value>展開側邊欄</value>
+  </data>
+  <data name="Button_PvEFeatures" xml:space="preserve">
+    <value>PvE 功能</value>
+  </data>
+  <data name="Button_PvPFeatures" xml:space="preserve">
+    <value>PvP 功能</value>
+  </data>
+  <data name="Button_AutoRotation" xml:space="preserve">
+    <value>自動循環</value>
+  </data>
+  <data name="Button_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Button_About" xml:space="preserve">
+    <value>關於</value>
+  </data>
+  <data name="Button_Tutorials" xml:space="preserve">
+    <value>教學</value>
+  </data>
+  <data name="Tutorials_Intro" xml:space="preserve">
+    <value>Wrath Combo 的引導教學。選擇一個即可開始，隨時都可以離開。</value>
+  </data>
+  <data name="Tutorials_GettingStarted_Title" xml:space="preserve">
+    <value>新手入門</value>
+  </data>
+  <data name="Tutorials_GettingStarted_Description" xml:space="preserve">
+    <value>簡易模式與進階模式，以及如何把連擊放到快捷列上。</value>
+  </data>
+  <data name="Description_CustomActionsRotationButtons" xml:space="preserve">
+    <value>取代簡易與進階模式連擊的按鈕</value>
+  </data>
+  <data name="Description_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>控制外掛程式的按鈕</value>
+  </data>
+  <data name="Button_CustomActions" xml:space="preserve">
+    <value>自訂技能</value>
+  </data>
+  <data name="Label_CustomActionsRotationButtons" xml:space="preserve">
+    <value>循環按鈕</value>
+  </data>
+  <data name="Label_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>實用按鈕</value>
+  </data>
+  <data name="Info_CustomActionsIntro" xml:space="preserve">
+    <value>此區提供一系列專屬的「自訂技能」，可用來取代被連擊替換的基本技能，或取代特定的巨集。</value>
+  </data>
+  <data name="Info_CustomActionsRotationButtons" xml:space="preserve">
+    <value>有了這些按鈕，所有標示為簡易或進階的功能都不再需要替換技能。啟用你想使用自訂技能的連擊類型，然後把圖示拖曳到快捷列上。
+
+這樣原本的技能就能手動使用，例如在空檔時只想打 1-2-3 連擊，或讓補師隨時都能使用基本治療技能。</value>
+  </data>
+  <data name="Info_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>這些按鈕用於以某種方式控制外掛程式。只要把圖示拖曳到快捷列上即可使用。</value>
+  </data>
+  <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
+    <value>不要以職業技能覆蓋圖示（需再次把技能拖曳到快捷列上才會生效）</value>
+  </data>
+  <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
+    <value>這會隱藏自訂技能上所有連擊輸出的技能，只顯示這些圖示。如果你想在快捷列上看到連擊實際輸出的技能，不建議啟用，請只在確實需要時使用。</value>
+  </data>
+  <data name="Palette_Hint" xml:space="preserve">
+    <value>跳到分頁、職業、設定或功能……</value>
+  </data>
+  <data name="Palette_Tab" xml:space="preserve">
+    <value>分頁</value>
+  </data>
+  <data name="Palette_Job" xml:space="preserve">
+    <value>職業</value>
+  </data>
+  <data name="Palette_Feature" xml:space="preserve">
+    <value>功能</value>
+  </data>
+  <data name="Ipc_Controlled" xml:space="preserve">
+    <value>受控制</value>
+  </data>
+  <data name="Ipc_ControlledBy" xml:space="preserve">
+    <value>由 {0} 控制</value>
+  </data>
+  <data name="Ipc_IndicatorTooltip" xml:space="preserve">
+    <value>{0} 正透過 IPC 控制此項目，因此無法在這裡修改。
+點擊 X 即可收回控制權。</value>
+  </data>
+  <data name="Ipc_IndicatorTooltipOpenJob" xml:space="preserve">
+    <value>{0} 正透過 IPC 控制此職業。
+開啟該職業即可收回控制權。</value>
+  </data>
+  <data name="Ipc_RevokeTooltip" xml:space="preserve">
+    <value>收回 {0} 的控制權</value>
+  </data>
+  <data name="Ipc_OptionTooltip" xml:space="preserve">
+    <value>由 {0} 控制，因此無法在這裡修改。
+請使用此職業、功能或自動循環上「由…控制」標記中的 X 收回控制權。</value>
+  </data>
+  <data name="Palette_Help" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="Tutorial_TakeTour" xml:space="preserve">
+    <value>開始基礎教學</value>
+  </data>
+  <data name="Tutorial_NotNow" xml:space="preserve">
+    <value>稍後再說</value>
+  </data>
+  <data name="Tutorial_NeverAsk" xml:space="preserve">
+    <value>不再詢問</value>
+  </data>
+  <data name="Tutorial_Skip" xml:space="preserve">
+    <value>結束教學</value>
+  </data>
+  <data name="Tutorial_Back" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="Tutorial_Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="Tutorial_Finish" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Tutorial_StepOf" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Tutorial_Offer_Title" xml:space="preserve">
+    <value>歡迎使用 Wrath Combo</value>
+  </data>
+  <data name="Tutorial_Offer_Body" xml:space="preserve">
+    <value>第一次使用嗎？簡短的導覽會告訴你外掛程式如何運作，以及如何設定你的第一個一鍵循環。只需要一分鐘。</value>
+  </data>
+  <data name="Tutorial_Welcome_Title" xml:space="preserve">
+    <value>Wrath Combo 如何運作</value>
+  </data>
+  <data name="Tutorial_Welcome_Body" xml:space="preserve">
+    <value>Wrath Combo 把許多技能濃縮到一個按鈕上。
+
+啟用某個功能後，快捷列上的一個技能會變成你的職業接下來應該使用的技能：連擊步驟、冷卻技能、增益效果等等。你一直按同一個按鈕，外掛程式每次都會選出正確的技能。</value>
+  </data>
+  <data name="Tutorial_Simple_Title" xml:space="preserve">
+    <value>簡易模式</value>
+  </data>
+  <data name="Tutorial_Simple_Body" xml:space="preserve">
+    <value>這是{0}的簡易模式：一鍵循環，單體一個、範圍一個。啟用其中一個，它就會用一個按鈕處理這部分循環。{0}只是範例：每個職業都有自己的簡易模式，所以不論你玩哪個職業，都能使用快速設定好的一鍵循環。</value>
+  </data>
+  <data name="Tutorial_Advanced_Title" xml:space="preserve">
+    <value>進階模式</value>
+  </data>
+  <data name="Tutorial_Advanced_Body" xml:space="preserve">
+    <value>進階模式同樣是一鍵循環，同樣是單體一個、範圍一個。唯一的差別在於自訂：它們提供選項，讓你精確選擇使用哪些技能以及何時使用。</value>
+  </data>
+  <data name="Tutorial_Drag_Title" xml:space="preserve">
+    <value>放到快捷列上</value>
+  </data>
+  <data name="Tutorial_Drag_Body" xml:space="preserve">
+    <value>這是該功能替換的技能。把圖示直接從這個視窗拖曳到快捷列上，然後在戰鬥中按下這個按鈕即可使用循環。</value>
+  </data>
+  <data name="Tutorial_Finish_Title" xml:space="preserve">
+    <value>一切就緒</value>
+  </data>
+  <data name="Tutorial_Finish_Body" xml:space="preserve">
+    <value>基礎內容就是這些。你可以隨時透過 /wrath tutorial 或「{0}」分頁再次進行這個導覽。</value>
+  </data>
+  <data name="Tutorial_Healing_Title" xml:space="preserve">
+    <value>一鍵治療</value>
+  </data>
+  <data name="Tutorial_Healing_Body" xml:space="preserve">
+    <value>身為補師，你還有一鍵治療：單體治療一個、範圍治療一個。和輸出循環一樣，它們也有簡易和進階兩種版本。</value>
+  </data>
+  <data name="Tutorials_AutoRotation_Title" xml:space="preserve">
+    <value>自動循環</value>
+  </data>
+  <data name="Tutorials_AutoRotation_Description" xml:space="preserve">
+    <value>讓 Wrath 替你打循環，並設定它的行為方式。</value>
+  </data>
+  <data name="Tutorial_Auto_Feature_Title" xml:space="preserve">
+    <value>把功能加入自動循環</value>
+  </data>
+  <data name="Tutorial_Auto_Feature_Body" xml:space="preserve">
+    <value>自動循環會自動使用你功能中的技能，你不必親自按下它們的按鈕。
+
+先啟用功能本身（這裡是{0}的「簡易模式」），然後打開卡片上方的「Auto-Mode」開關。
+
+自動循環只會使用開啟「Auto-Mode」的功能，而每個職業的一鍵循環都有這個開關。</value>
+  </data>
+  <data name="Tutorial_Auto_Enable_Title" xml:space="preserve">
+    <value>開啟自動循環</value>
+  </data>
+  <data name="Tutorial_Auto_Enable_Body" xml:space="preserve">
+    <value>接下來，在這裡用「{0}」開啟自動循環本身。
+
+不必每次都回到這個分頁：你也可以用 /wrath auto 指令、「{1}」分頁中的自動循環按鈕，或左鍵點擊伺服器資訊列中的 Wrath Combo 來切換。</value>
+  </data>
+  <data name="Tutorial_Auto_Combat_Title" xml:space="preserve">
+    <value>戰鬥設定</value>
+  </data>
+  <data name="Tutorial_Auto_Combat_Body" xml:space="preserve">
+    <value>現在來設定自動循環的行為方式，先從「{0}」開始。
+
+「{1}」會讓它等到你已經進入戰鬥後才行動。如果你在組隊，而且不該由你開怪，請保持開啟，以免不小心引到敵人。
+
+開啟時，下方的選項能讓它在戰鬥外照樣行動：「{2}」、「{3}」和「{4}」。你也可以設定「{5}」。</value>
+  </data>
+  <data name="Tutorial_Auto_Damage_Title" xml:space="preserve">
+    <value>輸出設定</value>
+  </data>
+  <data name="Tutorial_Auto_Damage_Body" xml:space="preserve">
+    <value>「{0}」決定自動循環攻擊什麼，其中最重要的是「{1}」。
+
+「Manual」把選目標交給你：只攻擊你選中的目標。其他模式會替你選擇目標，例如目前 HP 最低的敵人（「Lowest Current」）、最近的敵人（「Nearest」）或坦克的目標（「Tank Target」）。把滑鼠移到 (?) 上可查看所有模式。
+
+在「Manual」下還會出現兩個選項：「{2}」讓範圍攻擊選擇能命中最多敵人的目標（其他模式一律如此），「{3}」會等你先選好目標。</value>
+  </data>
+  <data name="Tutorial_Auto_Healing_Title" xml:space="preserve">
+    <value>治療設定</value>
+  </data>
+  <data name="Tutorial_Auto_Healing_Body" xml:space="preserve">
+    <value>只要你玩補師，「{0}」就會生效，所以即使現在不是補師也值得設定好。補師在沒人需要治療時也會使用「{1}」。
+
+「{2}」決定治療誰：「Manual」只治療你選中的隊友，如果對方不需要治療就改為攻擊。「Highest Current」和「Lowest Current」會選擇 HP% 最高或最低的隊友。</value>
+  </data>
+  <data name="Tutorial_Auto_Queue_Title" xml:space="preserve">
+    <value>預輸入視窗</value>
+  </data>
+  <data name="Tutorial_Auto_Queue_Body" xml:space="preserve">
+    <value>「{0}」決定自動循環在共通冷卻結束前多久預輸入下一個戰技或魔法。
+
+它的用意是讓你可以自己插手：在自動循環預輸入它的技能之前使用一個技能，打出的就會是你的技能。
+
+視窗越小，你插手的時間越多；視窗越大，自動循環越早預輸入它的技能。</value>
+  </data>
+  <data name="Tutorial_Auto_Pauses_Title" xml:space="preserve">
+    <value>暫停</value>
+  </data>
+  <data name="Tutorial_Auto_Pauses_Body" xml:space="preserve">
+    <value>這些選項會在行動弊大於利時讓自動循環停下。
+
+「{0}」會在你身上有{1}或{2}這類一行動就受罰的減益時，取消目標並停止使用技能。
+
+「{3}」會在沒有目標時不使用任何技能，避免在沒有敵人可打時使用{4}的「{5}」之類的自身技能。</value>
+  </data>
+  <data name="Tutorial_Auto_DamageRange_Title" xml:space="preserve">
+    <value>範圍攻擊與距離</value>
+  </data>
+  <data name="Tutorial_Auto_DamageRange_Body" xml:space="preserve">
+    <value>「{0}」決定範圍內需要有多少敵人才會使用範圍攻擊，適用於所有職能；設為 0 則不使用範圍攻擊。
+
+「{1}」限制自動選目標模式搜尋敵人的距離，「{2}」會在頭目戰中取消這個限制。</value>
+  </data>
+  <data name="Tutorial_Auto_DamagePriority_Title" xml:space="preserve">
+    <value>目標優先順序</value>
+  </data>
+  <data name="Tutorial_Auto_DamagePriority_Body" xml:space="preserve">
+    <value>這些選項決定先打哪些敵人：「{0}」、「{1}」，以及依照寶物地圖敵人頭上的編號順序擊殺的「{2}」。
+
+「{3}」先打還沒進入戰鬥的敵人，而「{4}」從不主動與新的敵人開戰。這兩項同時只能開啟一個。</value>
+  </data>
+  <data name="Tutorial_Auto_DamageIgnored_Title" xml:space="preserve">
+    <value>固定目標與忽略的 NPC</value>
+  </data>
+  <data name="Tutorial_Auto_DamageIgnored_Body" xml:space="preserve">
+    <value>自動循環攻擊時不需要切換你的目標，但開啟「{0}」後，它會選中正在攻擊的目標，方便你看到它在做什麼。
+
+「{1}」永遠不會被自動選目標模式選中，不過在「Manual」下你仍可自己攻擊它們。選中敵人後使用 /wrath ignore 即可加入，或在這裡選擇一個並點擊「{2}」來移除。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingThresholds_Title" xml:space="preserve">
+    <value>何時治療</value>
+  </data>
+  <data name="Tutorial_Auto_HealingThresholds_Body" xml:space="preserve">
+    <value>HP% 門檻決定某人的 HP 要降到多低才會使用治療：「{0}」、給已經有{1}、{2}或{3}的目標使用的較低門檻，以及「{4}」。
+
+「{5}」會把護盾算作 HP。「{6}」決定需要有多少隊友需要治療才會使用範圍治療（設為 0 則不使用範圍治療）。
+
+「{7}」會在治療前稍作停頓；1 到 2 秒看起來就像自然的反應。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingRaise_Title" xml:space="preserve">
+    <value>復活</value>
+  </data>
+  <data name="Tutorial_Auto_HealingRaise_Body" xml:space="preserve">
+    <value>「{0}」會復活倒下的隊友。
+
+開啟後會出現更多選項：「{1}」；避免詠唱復活的「{2}」；讓召喚師和赤魔法師也能復活的「{3}」；以及限制這兩個職業只復活補師與其他能復活職業的「{4}」。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingExtras_Title" xml:space="preserve">
+    <value>其他補師選項</value>
+  </data>
+  <data name="Tutorial_Auto_HealingExtras_Body" xml:space="preserve">
+    <value>「{0}」會在完成必要的治療後，驅散可以驅散的減益效果。
+
+{1}可以用「{2}」把心關自動轉移給正被敵人攻擊的人，或只轉移給坦克。
+
+你也可以用「{3}」在開怪前預先施放（即使開啟「{4}」也有效），並用「{5}」在補師任務等場合治療 NPC。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingMitigation_Title" xml:space="preserve">
+    <value>全場傷害與死刑</value>
+  </data>
+  <data name="Tutorial_Auto_HealingMitigation_Body" xml:space="preserve">
+    <value>「{0}」會讓治療時選中被治療的人，就像輸出選項對攻擊的作用一樣。
+
+「{1}」會在全隊傷害到來前使用最多三個技能來減傷或把大家的 HP 補滿，「{2}」會在死刑前使用一個技能來保護其目標。</value>
+  </data>
+  <data name="Tutorial_Auto_Finish_Title" xml:space="preserve">
+    <value>教學到此結束</value>
+  </data>
+  <data name="Tutorial_Auto_Finish_Body" xml:space="preserve">
+    <value>現在你已經知道如何把功能加入自動循環、開啟它，並設定它的行為方式。
+
+你可以隨時回到「{0}」分頁修改這些設定，也可以在「{1}」分頁再次進行這個教學。</value>
+  </data>
+  <data name="Tutorial_KeysHint" xml:space="preserve">
+    <value>用左右方向鍵或空白鍵切換步驟，按 Esc 結束教學。</value>
+  </data>
+  <data name="Tutorials_CustomActions_Title" xml:space="preserve">
+    <value>自訂技能</value>
+  </data>
+  <data name="Tutorials_CustomActions_Description" xml:space="preserve">
+    <value>一組適用於所有職業連擊的按鈕，以及控制外掛程式的按鈕。</value>
+  </data>
+  <data name="Tutorial_CA_Intro_Title" xml:space="preserve">
+    <value>自訂技能</value>
+  </data>
+  <data name="Tutorial_CA_Intro_Body" xml:space="preserve">
+    <value>自訂技能是 Wrath Combo 提供的特殊按鈕，可以像其他技能一樣放到快捷列上。
+
+共有兩種：取代簡易與進階模式連擊的「{0}」，以及控制外掛程式本身的「{1}」。</value>
+  </data>
+  <data name="Tutorial_CA_Rotation_Title" xml:space="preserve">
+    <value>循環按鈕</value>
+  </data>
+  <data name="Tutorial_CA_Rotation_Body" xml:space="preserve">
+    <value>每種連擊類型都有一個循環按鈕：「Single Target DPS」、「AoE DPS」、「Single Target Heals」和「AoE Heals」。
+
+開啟後，它會在所有職業上取代該類型連擊所替換的全部按鈕。你不必為每個職業的連擊尋找對應的技能，只要把這一個按鈕放到快捷列上。
+
+這樣職業本身的技能也能手動使用，例如在空檔時打普通的 1-2-3 連擊，或讓補師使用基本治療。要把循環按鈕放到快捷列上，就像從遊戲的「{0}」視窗拖曳技能一樣，把它的圖示直接從這個視窗拖曳到快捷列的格子裡。</value>
+  </data>
+  <data name="Tutorial_CA_DemoOn_Title" xml:space="preserve">
+    <value>試試看</value>
+  </data>
+  <data name="Tutorial_CA_DemoOn_Body" xml:space="preserve">
+    <value>為了示範它的作用，我們暫時開啟了「Single Target DPS」。教學結束前會把它關掉。</value>
+  </data>
+  <data name="Tutorial_CA_DemoReplaced_Title" xml:space="preserve">
+    <value>功能現在使用自訂技能</value>
+  </data>
+  <data name="Tutorial_CA_DemoReplaced_Body" xml:space="preserve">
+    <value>這是{0}的單體「簡易模式」。「{1}」旁邊的圖示已經從職業本身的技能變成「Single Target DPS」自訂技能。
+
+現在，這個功能以及所有職業的其他單體輸出連擊，都只要把這個按鈕放到快捷列上。</value>
+  </data>
+  <data name="Tutorial_CA_DemoOff_Title" xml:space="preserve">
+    <value>關閉它</value>
+  </data>
+  <data name="Tutorial_CA_DemoOff_Body" xml:space="preserve">
+    <value>我們剛剛把「Single Target DPS」關掉了。</value>
+  </data>
+  <data name="Tutorial_CA_DemoRestored_Title" xml:space="preserve">
+    <value>回到遊戲技能</value>
+  </data>
+  <data name="Tutorial_CA_DemoRestored_Body" xml:space="preserve">
+    <value>關閉後，該功能會重新替換職業本身的一般技能，所以這時你應該把那些技能放到快捷列上。</value>
+  </data>
+  <data name="Tutorial_CA_Icons_Title" xml:space="preserve">
+    <value>顯示下一個技能</value>
+  </data>
+  <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
+    <value>快捷列上的循環按鈕通常會像其他連擊按鈕一樣，顯示連擊接下來要使用的技能圖示。
+
+「{0}」會改為一直顯示自訂技能本身的圖示。大多數人會想保持關閉，以便看到接下來是什麼。變更後需要把按鈕再次拖曳到快捷列上才會生效。</value>
+  </data>
+  <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
+    <value>實用按鈕</value>
+  </data>
+  <data name="Tutorial_CA_Utility_Body" xml:space="preserve">
+    <value>實用按鈕用來控制外掛程式本身，例如開啟、關閉或切換自動循環。
+
+和循環按鈕不同，這裡沒有需要開啟的東西：直接就能用。就像從遊戲的「{0}」視窗拖曳技能一樣，把它的圖示直接從這個視窗拖曳到快捷列上，然後像其他技能一樣按下即可。</value>
+  </data>
+  <data name="Tutorial_CA_Finish_Title" xml:space="preserve">
+    <value>教學到此結束</value>
+  </data>
+  <data name="Tutorial_CA_Finish_Body" xml:space="preserve">
+    <value>現在你已經知道循環按鈕如何讓所有職業的連擊都使用同樣的按鈕，以及如何把實用按鈕放到快捷列上。
+
+你可以在「{0}」分頁再次進行這個教學。</value>
+  </data>
+  <data name="Tutorial_CA_AlreadyOn_Title" xml:space="preserve">
+    <value>功能正在使用自訂技能</value>
+  </data>
+  <data name="Tutorial_CA_AlreadyOn_Body" xml:space="preserve">
+    <value>你已經開啟了「Single Target DPS」，來看看它的作用。這是{0}的單體「簡易模式」：「{1}」旁邊的圖示是「Single Target DPS」自訂技能，而不是職業本身的技能。
+
+這個功能以及所有職業的其他單體輸出連擊，都只要把這個按鈕放到快捷列上。</value>
+  </data>
+  <data name="Tutorials_New" xml:space="preserve">
+    <value>新</value>
+  </data>
+  <data name="Conflict_ClickPlugin" xml:space="preserve">
+    <value>點擊即可在外掛程式安裝程式中開啟此外掛程式。</value>
+  </data>
+  <data name="Conflict_ClickSetting" xml:space="preserve">
+    <value>點擊即可前往此設定。</value>
+  </data>
+  <data name="Conflict_ClickDalamud" xml:space="preserve">
+    <value>點擊即可開啟 Dalamud 的伺服器資訊列設定。</value>
+  </data>
+  <data name="Conflict_ClickGame" xml:space="preserve">
+    <value>點擊即可自動變更此遊戲設定。</value>
+  </data>
+  <data name="Tutorial_Small_Title" xml:space="preserve">
+    <value>小功能</value>
+  </data>
+  <data name="Tutorial_Small_Body" xml:space="preserve">
+    <value>不是所有東西都要把整個循環放到一個按鈕上。頁面下方還有像「{0}」這樣的小功能，每個只把{1}的一部分技能合併到一個按鈕上。
+
+它們做的事情較少，適合只想整理部分技能、其餘仍自己按的情況。想開多少就開多少。</value>
+  </data>
+  <data name="Tutorial_TakeNamed" xml:space="preserve">
+    <value>開始「{0}」教學</value>
+  </data>
+</root>

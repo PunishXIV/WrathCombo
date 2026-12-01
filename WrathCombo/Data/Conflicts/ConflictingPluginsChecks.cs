@@ -1,5 +1,6 @@
 ﻿#region
 
+using Dalamud.Plugin.Services;
 using ECommons.DalamudServices;
 using ECommons.Logging;
 using System;
@@ -25,32 +26,19 @@ public static class ConflictingPluginsChecks
 {
     private static bool _cancelConflictChecks;
     
-    internal static readonly Action ForceRunChecks = () =>
+    /// <summary>
+    ///     Runs every check now. The checks already run every frame, so this
+    ///     is only for callers that want the results this instant.
+    /// </summary>
+    internal static readonly Action ForceRunChecks = () => RunChecks();
+
+    /// <summary>Every frame: conflicts are picked up the moment they happen.</summary>
+    private static void OnFrameworkUpdate(IFramework framework) => RunChecks();
+
+    private static void RunChecks()
     {
         if (_cancelConflictChecks)
             return;
-
-        PluginLog.Verbose(
-            "[ConflictingPlugins] Forcing immediate check for conflicting plugins");
-
-        BossMod.CheckForConflict(true);
-        BossModReborn.CheckForConflict(true);
-        Redirect.CheckForConflict(true);
-        ReAction.CheckForConflict(true);
-        ReActionEx.CheckForConflict(true);
-        MOAction.CheckForConflict(true);
-        Wrath.CheckForConflict(true);
-        XIV.CheckForConflict(true);
-        Dalamud.CheckForConflict(true);
-    };
-
-    private static readonly Action RunChecks = () =>
-    {
-        if (_cancelConflictChecks)
-            return;
-
-        PluginLog.Verbose(
-            "[ConflictingPlugins] Periodic check for conflicting plugins");
 
         try
         {
@@ -67,11 +55,9 @@ public static class ConflictingPluginsChecks
         catch
         {
             PluginLog.Warning(
-                "[ConflictingPlugins] Periodic check failed (async plugin?)");
+                "[ConflictingPlugins] Check failed (async plugin?)");
         }
-
-        Svc.Framework.RunOnTick(RunChecks!, TS.FromSeconds(2));
-    };
+    }
 
     internal static BossModCheck BossMod { get; } = new();
     internal static BossModCheck BossModReborn { get; } = new(true);
@@ -85,18 +71,13 @@ public static class ConflictingPluginsChecks
 
     public static void Begin()
     {
-        // ReSharper disable once RedundantAssignment
-        var ts = TS.FromSeconds(5); // 5s initial delay after plugin launch
-#if DEBUG
-        ts = TS.FromSeconds(5); // 5s for debug mode
-#endif
-
-        Svc.Framework.RunOnTick(RunChecks, ts);
+        Svc.Framework.Update += OnFrameworkUpdate;
     }
 
     public static void Dispose()
     {
         _cancelConflictChecks = true;
+        Svc.Framework.Update -= OnFrameworkUpdate;
         BossMod.Dispose();
         BossModReborn.Dispose();
         Redirect.Dispose();
@@ -112,10 +93,7 @@ public static class ConflictingPluginsChecks
             ? new BossModIPC("BossMod", new Version(7, 5, 7, 16))
             : new BossModIPC("BossModReborn", new Version(7, 2, 5, 90)))
     {
-        private DateTime? _conflictFirstSeen;
         private DateTime? _conflictRegistered;
-        private int _conflictsInARow;
-        private int _maxConflictsInARow = 4;
 
         public bool TargetingSettingConflicted;
         public bool QueueSettingConflicted;
@@ -127,33 +105,17 @@ public static class ConflictingPluginsChecks
 
         public override void CheckForConflict(bool forceRefresh = false)
         {
-            if (!ThrottlePassed(8, false, forceRefresh))
+            if (!ShouldCheck(enabledCheck: false))
                 return;
-#if DEBUG
-            _maxConflictsInARow = 1;
-#endif
 
             var isReborn = IPC.PluginName.Contains("Reborn");
-            // Reset the conflict timer, must exceed the threshold within 2 minutes
-            if (_conflictFirstSeen is not null &&
-                DateTime.Now - _conflictFirstSeen > TS.FromMinutes(2))
-            {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] Resetting Conflict Check");
-                _conflictFirstSeen = null;
-                _conflictsInARow = 0;
-            }
 
             // Clear the conflict
             if (!IPC.IsEnabled || // disabled
                 (_conflictRegistered is not null && // there is a conflict marked
                  IPC.LastModified() > _conflictRegistered)) // bm config changed
             {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] IPC not enabled, " +
-                    $"or config updated");
                 Conflicted = false;
-                _conflictsInARow = 0;
                 _conflictRegistered = null;
                 return;
             }
@@ -171,18 +133,9 @@ public static class ConflictingPluginsChecks
 
             AiTargetingConflicted = IPC.IsAITargetingEnabled(isReborn);
 
-            // Check for a combo conflict
-            if (isReborn ? IPC.HasAutomaticActionsQueuedReborn() : IPC.HasAutomaticActionsQueued())
-            {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] Actions are Queued");
-                _conflictFirstSeen ??= DateTime.Now; // Set the time seen if empty
-                _conflictsInARow++;
-            }
-
-            // Save a complete conflict
+            // Check for a combo conflict: marked the first time it is seen
             // ReSharper disable once InvertIf
-            if (_conflictsInARow > _maxConflictsInARow)
+            if (isReborn ? IPC.HasAutomaticActionsQueuedReborn() : IPC.HasAutomaticActionsQueued())
             {
                 _conflictRegistered = DateTime.Now;
                 MarkConflict();
@@ -197,13 +150,10 @@ public static class ConflictingPluginsChecks
 
         public override void CheckForConflict(bool forceRefresh = false)
         {
-            if (!ThrottlePassed(forceRefresh: forceRefresh))
+            if (!ShouldCheck())
                 return;
 
             var moActionRetargeted = IPC.GetRetargetedActions().ToHashSet();
-            if (moActionRetargeted.Count != 0)
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] {moActionRetargeted.Count} Retargeted Actions Found");
 
             var wrathRetargeted = PresetStorage.AllRetargetedActions.ToHashSet();
             if (moActionRetargeted.Overlaps(wrathRetargeted))
@@ -248,7 +198,7 @@ public static class ConflictingPluginsChecks
                 BunnyConflict = false;
                 _lastBunnyReload = DateTime.Now;
             }
-            if (!ThrottlePassed(forceRefresh: forceRefresh))
+            if (!ShouldCheck())
                 return;
 
             ConflictingActions = [0, 0, 0];
@@ -257,8 +207,6 @@ public static class ConflictingPluginsChecks
             if (CustomComboFunctions.JustUsed(NIN.Rabbit, 45) &&
                 DateTime.Now - _lastBunnyReload > TS.FromSeconds(30))
             {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] Recent Bunny Detected");
                 BunnyConflict = true;
             }
             else
@@ -271,8 +219,6 @@ public static class ConflictingPluginsChecks
             if (IPC.AreGroundTargetedActionsRedirected() &&
                 wrathRetargeted.Any(x => x.IsGroundTargeted()))
             {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] Ground Targeted Actions are Redirected");
                 ConflictingActions[0] = 1;
                 MarkConflict();
                 conflictedThisCheck = true;
@@ -282,8 +228,6 @@ public static class ConflictingPluginsChecks
             if (IPC.AreBeneficialActionsRedirected() &&
                 wrathRetargeted.Any(x => x.IsFriendlyTargetable()))
             {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] Beneficial Actions are Redirected");
                 ConflictingActions[1] = 1;
                 MarkConflict();
                 conflictedThisCheck = true;
@@ -293,8 +237,6 @@ public static class ConflictingPluginsChecks
             if (IPC.AreHostileActionsRedirected() &&
                 wrathRetargeted.Any(x => x.IsEnemyTargetable()))
             {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] Hostile Actions are Redirected");
                 ConflictingActions[2] = 1;
                 MarkConflict();
                 conflictedThisCheck = true;
@@ -302,17 +244,10 @@ public static class ConflictingPluginsChecks
 
             // Check for individual Actions Retargeted
             var redirectRetargeted = IPC.GetRetargetedActions().ToHashSet();
-            if (redirectRetargeted.Count != 0)
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] {redirectRetargeted.Count} " +
-                    "Retargeted Actions Found");
             if (redirectRetargeted.Overlaps(wrathRetargeted))
             {
                 var intersection = redirectRetargeted.Intersect(wrathRetargeted)
                     .ToArray();
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] " +
-                    $"{intersection.Length} Overlapping Retargeted Actions Found");
                 ConflictingActions =
                     ConflictingActions.Concat(intersection).ToArray();
                 MarkConflict();
@@ -347,7 +282,7 @@ public static class ConflictingPluginsChecks
 
         public override void CheckForConflict(bool forceRefresh = false)
         {
-            if (!ThrottlePassed(forceRefresh: forceRefresh))
+            if (!ShouldCheck())
                 return;
 
             ConflictingActions = [(0, "")];
@@ -361,8 +296,6 @@ public static class ConflictingPluginsChecks
             if (IPC.AreAllActionsRetargeted(out stackName) &&
                 wrathRetargeted.Count > 0)
             {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] All Actions are Retargeted");
                 ConflictingActions = ConflictingActions
                     .Concat([(1u, stackName)]).ToArray();
                 MarkConflict();
@@ -378,8 +311,6 @@ public static class ConflictingPluginsChecks
             if (IPC.AreHarmfulActionsRetargeted(out stackName) &&
                 wrathRetargeted.Any(x => x.IsEnemyTargetable()))
             {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] Harmful Actions are Retargeted");
                 ConflictingActions = ConflictingActions
                     .Concat([(1u, stackName)]).ToArray();
                 MarkConflict();
@@ -395,9 +326,6 @@ public static class ConflictingPluginsChecks
             if (IPC.AreBeneficialActionsRetargeted(out stackName) &&
                 wrathRetargeted.Any(x => x.IsFriendlyTargetable()))
             {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] " +
-                    $"Beneficial Actions are Retargeted");
                 ConflictingActions = ConflictingActions
                     .Concat([(1u, stackName)]).ToArray();
                 MarkConflict();
@@ -411,10 +339,6 @@ public static class ConflictingPluginsChecks
             #region Individual Retargeted Actions Overlap
 
             var reactionRetargeted = IPC.GetRetargetedActions();
-            if (reactionRetargeted.Length > 0)
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] {reactionRetargeted.Length} " +
-                    "Retargeted Actions Found");
 
             var intersection = reactionRetargeted
                 .Where(x => wrathRetargeted.Contains(x.Action))
@@ -422,9 +346,6 @@ public static class ConflictingPluginsChecks
 
             if (intersection.Length > 0)
             {
-                PluginLog.Verbose(
-                    $"[ConflictingPlugins] [{Name}] " +
-                    $"{intersection.Length} Overlapping Retargeted Actions Found");
                 ConflictingActions =
                     ConflictingActions.Concat(intersection).ToArray();
                 MarkConflict();
@@ -449,7 +370,7 @@ public static class ConflictingPluginsChecks
 
         public override void CheckForConflict(bool forceRefresh = false)
         {
-            if (!ThrottlePassed(forceRefresh: forceRefresh))
+            if (!ShouldCheck())
                 return;
 
             #region Ground Targeting Placement Conflict
@@ -469,8 +390,6 @@ public static class ConflictingPluginsChecks
                     $"Could not access UIConfig.DoublePressGroundActions");
                 doublePressGroundActions = false;
             }
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{Name}] `UIConfig.DoublePressGroundActions`: {doublePressGroundActions}");
             
             var wrathRetargeted = PresetStorage.AllRetargetedActions.ToHashSet();
             
@@ -497,8 +416,6 @@ public static class ConflictingPluginsChecks
                     $"Could not access UIControl.AutoFace");
                 autoFaceEnabled = false;
             }
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{Name}] `UIControl.AutoFace`: {autoFaceEnabled}");
             
             AutoFaceTargetConflicted = !autoFaceEnabled;
 
@@ -520,7 +437,7 @@ public static class ConflictingPluginsChecks
 
         public override void CheckForConflict(bool forceRefresh = false)
         {
-            if (!ThrottlePassed(forceRefresh: forceRefresh))
+            if (!ShouldCheck())
                 return;
 
             #region Action Replacing Off with no Auto-Mode Combos
@@ -528,11 +445,6 @@ public static class ConflictingPluginsChecks
             var wrathNumberAutoModePresetsOnJob = Presets.GetJobAutorots
                 .Count(x => x.Value);
             
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{Name}] `ActionReplacing`: " + 
-                $"{Service.Configuration.ActionChanging}, " +
-                $"`NumberAuto-ModeCombosOnJob`: " +
-                $"{wrathNumberAutoModePresetsOnJob}");
             
             ActionReplacingOffNoAutos =
                 !Service.Configuration.ActionChanging &&
@@ -548,12 +460,6 @@ public static class ConflictingPluginsChecks
                 .Count(x => x.Preset.Attributes() is not null &&
                             x.Preset.Attributes().IsPvP);
             
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{Name}] `ActionReplacing`: " + 
-                $"{Service.Configuration.ActionChanging}, " +
-                $"`NumberPvPCombosOnJob`: " +
-                $"{wrathNumberAutoModePresetsOnJob}," +
-                $"`InPvP`: {ContentCheck.IsInPVPContent}");
             
             ActionReplacingOffInPvP =
                 !Service.Configuration.ActionChanging &&
@@ -576,7 +482,7 @@ public static class ConflictingPluginsChecks
 
         public override void CheckForConflict(bool forceRefresh = false)
         {
-            if (!ThrottlePassed(forceRefresh: forceRefresh))
+            if (!ShouldCheck())
                 return;
 
             OpenerDTRDisabled = P.OpenerDtr.UserHidden && Service.Configuration.ShowOpenerDtr;
@@ -616,6 +522,12 @@ public static class ConflictingPluginsChecks
 
         protected string Name => _ipc.PluginName;
 
+        /// <summary>The checked plugin's name (for the Debug tab).</summary>
+        internal string CheckName => _ipc.PluginName;
+
+        /// <summary>Whether the checked plugin is loaded (for the Debug tab).</summary>
+        internal bool PluginLoaded => _ipc.IsEnabled;
+
         // ReSharper disable once MemberHidesStaticFromOuterClass
         public virtual void Dispose() => _ipc.Dispose();
 
@@ -623,35 +535,20 @@ public static class ConflictingPluginsChecks
         public abstract void CheckForConflict(bool forceRefresh = false);
 
         /// <summary>
-        ///     Checks if an EZ Throttle passes, and if the plugin is enabled.
+        ///     Whether <see cref="CheckForConflict" /> should run: always,
+        ///     unless asked to check the plugin is enabled and it isn't (which
+        ///     also clears its conflict). Checks run every frame, unthrottled.
         /// </summary>
-        /// <param name="frequency">
-        ///     The frequency - in seconds - that must have passed since the last
-        ///     check.
-        /// </param>
         /// <param name="enabledCheck">
         ///     Whether to check if the plugin is enabled as well.
         /// </param>
-        /// <param name="forceRefresh">
-        ///     Whether to skip the throttle check.
-        /// </param>
-        /// <returns>
-        ///     If the <see cref="CheckForConflict" /> should be run or not.
-        /// </returns>
-        protected bool ThrottlePassed
-            (int frequency = 5, bool enabledCheck = true, bool forceRefresh = false)
+        protected bool ShouldCheck(bool enabledCheck = true)
         {
-            if (!EZ.Throttle($"conflictCheck{Name}",
-                    TS.FromSeconds(frequency)) &&
-                !forceRefresh)
-                return false;
             if (enabledCheck && !_ipc.IsEnabled)
             {
                 Conflicted = false;
                 return false;
             }
-
-            PluginLog.Verbose($"[ConflictingPlugins] [{Name}] Performing Check ...");
 
             return true;
         }

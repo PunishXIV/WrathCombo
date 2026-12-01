@@ -118,7 +118,6 @@ public partial class Provider : IDisposable
         // Respect the token
         if (ActionToken.IsCancellationRequested)
         {
-            Logging.Verbose("IPC caches cancelled, IPC disabled");
             return;
         }
 
@@ -127,7 +126,6 @@ public partial class Provider : IDisposable
         {
             Svc.Framework.RunOnTick(BuildCachesAction(output),
                 TimeSpan.FromSeconds(3));
-            Logging.Verbose("IPC caches delayed, waiting for player-ready");
             return;
         }
 

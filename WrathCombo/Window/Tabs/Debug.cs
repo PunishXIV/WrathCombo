@@ -110,16 +110,18 @@ internal class Debug : ConfigWindow, IDisposable
 
         ImGuiEx.Spacing(new Vector2(0f, SpacingMedium));
 
+        DebugDiagnostics.Draw();
+
         #region Debug Walking
 
         if (DebugConfig)
         {
-            ImGuiEx.Text(ImGuiColors.HealerGreen, "You are now in config debug mode.");
+            ImGuiEx.Text(Theme.Success, "You are now in config debug mode.");
             _debugError = "";
         }
 
         if (_debugError != "")
-            ImGuiEx.Text(ImGuiColors.DalamudRed, _debugError);
+            ImGuiEx.Text(Theme.Danger, _debugError);
 
         ImGui.Text("Debug Config: ");
         ImGui.SameLine();
@@ -212,7 +214,7 @@ internal class Debug : ConfigWindow, IDisposable
             }
         }
 
-        ImGuiComponents.HelpMarker(
+        Widgets.HelpMarker(
             "Paste a base64 encoded configuration here to load it into the plugin." +
             "\nThis comes from a debug file." +
             "\nThis will overwrite your current configuration temporarily, restoring your own configuration when you disable debug mode." +
@@ -868,7 +870,7 @@ internal class Debug : ConfigWindow, IDisposable
                 $"{retargets.Select(x => x.Value.ID)
                     .Distinct().Count()}");
             CustomStyleText("Current Total Retargeting entries:", $"{retargets.Count}");
-            ImGuiComponents.HelpMarker("This includes all entries for combos' Replaced Actions as well.");
+            Widgets.HelpMarker("This includes all entries for combos' Replaced Actions as well.");
 
             if (retargets.Count > 0)
             {
@@ -893,7 +895,7 @@ internal class Debug : ConfigWindow, IDisposable
                     ImGui.SameLine();
                     ImGui.SetCursorPosX(ImGui.GetCursorPosX() + 110f.Scale() - width);
                     ImGui.Text("");
-                    ImGuiComponents.HelpMarker("If you see the ID constantly changing, that's a sign that the Retarget is constantly being Partially Overwritten.\n\nThis occurs when two different Retargets keep being registered, which do not fully overwrite each other (they do not share the same Replaced Actions).\nUsually this is when you have a retargeting of an action in Feature and also in a Main Combo, and is a sign that both/all the Retargets will likely work.");
+                    Widgets.HelpMarker("If you see the ID constantly changing, that's a sign that the Retarget is constantly being Partially Overwritten.\n\nThis occurs when two different Retargets keep being registered, which do not fully overwrite each other (they do not share the same Replaced Actions).\nUsually this is when you have a retargeting of an action in Feature and also in a Main Combo, and is a sign that both/all the Retargets will likely work.");
 
                     ImGui.Indent();
 
@@ -902,12 +904,12 @@ internal class Debug : ConfigWindow, IDisposable
                         val.ReplacedActions.Select(x => x.ActionName()));
                     ImGuiEx.Text("Replaced Actions:");
                     ImGui.SameLine();
-                    ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey, replacedActionsString);
+                    ImGuiEx.TextWrapped(Theme.TextMuted, replacedActionsString);
                     ImGui.Unindent(10f.Scale());
 
                     CustomStyleText($"Resolver: {val.ResolverName}",
                         $"Resolved Target: '{val.Resolver()?.Name ?? "Null"}'");
-                    ImGuiComponents.HelpMarker("Resolvers may only resolve to a fallback target,\nexcept under conditions where the Retargeting would actually be applied.");
+                    Widgets.HelpMarker("Resolvers may only resolve to a fallback target,\nexcept under conditions where the Retargeting would actually be applied.");
 
                     var createdTimeString = val.Created.ToString(@"HH\:mm\:ss");
                     CustomStyleText($"Created: {createdTimeString}",
@@ -1713,14 +1715,14 @@ internal class Debug : ConfigWindow, IDisposable
                 ref Service.Configuration.ShowHiddenFeatures))
             Service.Configuration.Save();
 
-        ImGuiComponents.HelpMarker("Some features can be marked as hidden, and will only be shown if this setting is enabled.\nThis is here instead of on the Settings tab while this behavior is still early in its life, and to keep such features more secretive.");
+        Widgets.HelpMarker("Some features can be marked as hidden, and will only be shown if this setting is enabled.\nThis is here instead of on the Settings tab while this behavior is still early in its life, and to keep such features more secretive.");
 
         ImGui.SameLine();
-        ImGui.TextColored(ImGuiColors.DalamudGrey, "(Do NOT publicly direct users to this setting!)");
+        ImGui.TextColored(Theme.TextMuted, "(Do NOT publicly direct users to this setting!)");
         if (Service.Configuration.ShowHiddenFeatures)
         {
             ImGui.Indent();
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudGrey,
+            ImGuiEx.TextWrapped(Theme.TextMuted,
                 "Hidden Features are minor one-offs that are not priorities for dev time.\n" +
                 "Do not request new ones or maintenance for existing ones publicly.\n" +
                 "Do not expect Hidden Features to be maintained or even stick around after they cease to be applicable.");
@@ -1912,7 +1914,7 @@ internal class Debug : ConfigWindow, IDisposable
         ImGui.NextColumn();
 
         // Optional Color
-        Vector4 textColor = optionalColor ?? ImGuiColors.DalamudGrey;
+        Vector4 textColor = optionalColor ?? Theme.TextMuted;
         ImGui.PushStyleColor(ImGuiCol.Text, textColor);
 
         // Optional Monofont

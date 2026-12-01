@@ -70,6 +70,42 @@ namespace WrathCombo.Resources.Localization.UI.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Window, alerts and display.
+        /// </summary>
+        internal static string Description_MainUIOptions {
+            get {
+                return ResourceManager.GetString("Description_MainUIOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Queueing, timing and movement.
+        /// </summary>
+        internal static string Description_RotationBehaviorOptions {
+            get {
+                return ResourceManager.GetString("Description_RotationBehaviorOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retargeting and heal stacks.
+        /// </summary>
+        internal static string Description_TargetingOptions {
+            get {
+                return ResourceManager.GetString("Description_TargetingOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Logging and debug files.
+        /// </summary>
+        internal static string Description_TroubleshootingOptions {
+            get {
+                return ResourceManager.GetString("Description_TroubleshootingOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to This tab allows you to customise global settings for Wrath Combo..
         /// </summary>
         internal static string Header_SettingsAbout {
@@ -150,6 +186,42 @@ namespace WrathCombo.Resources.Localization.UI.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Clear the shortcut.
+        /// </summary>
+        internal static string Keybind_Clear {
+            get {
+                return ResourceManager.GetString("Keybind_Clear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None.
+        /// </summary>
+        internal static string Keybind_None {
+            get {
+                return ResourceManager.GetString("Keybind_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset to default.
+        /// </summary>
+        internal static string Keybind_Reset {
+            get {
+                return ResourceManager.GetString("Keybind_Reset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Press a key... (Esc).
+        /// </summary>
+        internal static string Keybind_Waiting {
+            get {
+                return ResourceManager.GetString("Keybind_Waiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Current Heal Stack:.
         /// </summary>
         internal static string Label_HealStack {
@@ -191,6 +263,114 @@ namespace WrathCombo.Resources.Localization.UI.Settings {
         internal static string Text_RecommendedValue {
             get {
                 return ResourceManager.GetString("Text_RecommendedValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Accessibility.
+        /// </summary>
+        internal static string Theme_Accessibility {
+            get {
+                return ResourceManager.GetString("Theme_Accessibility", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alerts &amp; Highlights.
+        /// </summary>
+        internal static string Theme_AlertsAndHighlights {
+            get {
+                return ResourceManager.GetString("Theme_AlertsAndHighlights", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Appearance.
+        /// </summary>
+        internal static string Theme_Appearance {
+            get {
+                return ResourceManager.GetString("Theme_Appearance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Chat &amp; Messages.
+        /// </summary>
+        internal static string Theme_ChatAndMessages {
+            get {
+                return ResourceManager.GetString("Theme_ChatAndMessages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Core Behavior.
+        /// </summary>
+        internal static string Theme_CoreBehavior {
+            get {
+                return ResourceManager.GetString("Theme_CoreBehavior", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Feature List.
+        /// </summary>
+        internal static string Theme_FeatureList {
+            get {
+                return ResourceManager.GetString("Theme_FeatureList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opening the Window.
+        /// </summary>
+        internal static string Theme_OpeningTheWindow {
+            get {
+                return ResourceManager.GetString("Theme_OpeningTheWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Other.
+        /// </summary>
+        internal static string Theme_Other {
+            get {
+                return ResourceManager.GetString("Theme_Other", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Queueing &amp; Weaving.
+        /// </summary>
+        internal static string Theme_QueueingAndWeaving {
+            get {
+                return ResourceManager.GetString("Theme_QueueingAndWeaving", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Server Info Bar.
+        /// </summary>
+        internal static string Theme_ServerInfoBar {
+            get {
+                return ResourceManager.GetString("Theme_ServerInfoBar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Timing &amp; Distance.
+        /// </summary>
+        internal static string Theme_TimingAndDistance {
+            get {
+                return ResourceManager.GetString("Theme_TimingAndDistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This colour is hard to read against the dark window, so text and buttons that use it may be difficult to see. Try a brighter colour..
+        /// </summary>
+        internal static string Warning_AccentContrast {
+            get {
+                return ResourceManager.GetString("Warning_AccentContrast", resourceCulture);
             }
         }
         

@@ -156,4 +156,19 @@
   <data name="Raise" xml:space="preserve">
     <value>레이즈</value>
   </data>
+  <data name="DPS" xml:space="preserve">
+    <value>딜러</value>
+  </data>
+  <data name="Healer" xml:space="preserve">
+    <value>힐러</value>
+  </data>
+  <data name="Miscellaneous" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="Tank" xml:space="preserve">
+    <value>탱커</value>
+  </data>
+  <data name="Deep_Dungeon" xml:space="preserve">
+    <value>딥 던전</value>
+  </data>
 </root>

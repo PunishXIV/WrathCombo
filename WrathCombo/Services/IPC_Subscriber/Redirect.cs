@@ -45,9 +45,6 @@ internal sealed class RedirectIPC(
         try
         {
             var actions = Redirections;
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{PluginName}] Has `Redirections`: " +
-                (actions.Length > 0));
             return actions;
         }
         catch (Exception e)
@@ -62,10 +59,6 @@ internal sealed class RedirectIPC(
     {
         try
         {
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{PluginName}] " +
-                $"Has `AutoMouseoverGround`: {AutoMouseoverGround}");
-
             return AutoMouseoverGround;
         }
         catch (Exception e)
@@ -81,10 +74,6 @@ internal sealed class RedirectIPC(
     {
         try
         {
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{PluginName}] " +
-                $"Has `AutoMouseoverBeneficial`: {AutoMouseoverBeneficial}");
-
             return AutoMouseoverBeneficial;
         }
         catch (Exception e)
@@ -100,10 +89,6 @@ internal sealed class RedirectIPC(
     {
         try
         {
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{PluginName}] " +
-                $"Has `AutoMouseoverHostile`: {AutoMouseoverHostile}");
-
             return AutoMouseoverHostile;
         }
         catch (Exception e)

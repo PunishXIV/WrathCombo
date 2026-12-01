@@ -142,4 +142,64 @@
   <data name="Label_RaiseStack" xml:space="preserve"><value>現在の蘇生優先順:</value></data>
   <data name="HelpText_RaiseStack" xml:space="preserve"><value>これは Wrath が蘇生対象を選ぶ優先順です。
 いずれかの蘇生機能でリターゲットが有効な場合に使われます。</value></data>
+  <data name="Description_MainUIOptions" xml:space="preserve">
+    <value>ウィンドウ、通知、表示</value>
+  </data>
+  <data name="Description_RotationBehaviorOptions" xml:space="preserve">
+    <value>キュー、タイミング、移動</value>
+  </data>
+  <data name="Description_TargetingOptions" xml:space="preserve">
+    <value>リターゲットと回復優先順</value>
+  </data>
+  <data name="Description_TroubleshootingOptions" xml:space="preserve">
+    <value>ログとデバッグファイル</value>
+  </data>
+  <data name="Theme_FeatureList" xml:space="preserve">
+    <value>機能一覧</value>
+  </data>
+  <data name="Theme_OpeningTheWindow" xml:space="preserve">
+    <value>ウィンドウの開き方</value>
+  </data>
+  <data name="Theme_ServerInfoBar" xml:space="preserve">
+    <value>サーバー情報バー</value>
+  </data>
+  <data name="Theme_ChatAndMessages" xml:space="preserve">
+    <value>チャットとメッセージ</value>
+  </data>
+  <data name="Theme_AlertsAndHighlights" xml:space="preserve">
+    <value>通知とハイライト</value>
+  </data>
+  <data name="Theme_CoreBehavior" xml:space="preserve">
+    <value>基本動作</value>
+  </data>
+  <data name="Theme_QueueingAndWeaving" xml:space="preserve">
+    <value>キューとウェーブ</value>
+  </data>
+  <data name="Theme_TimingAndDistance" xml:space="preserve">
+    <value>タイミングと距離</value>
+  </data>
+  <data name="Theme_Other" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="Theme_Accessibility" xml:space="preserve">
+    <value>アクセシビリティ</value>
+  </data>
+  <data name="Theme_Appearance" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="Keybind_Waiting" xml:space="preserve">
+    <value>キーを押してください… (Esc)</value>
+  </data>
+  <data name="Keybind_None" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Keybind_Clear" xml:space="preserve">
+    <value>ショートカットをクリア</value>
+  </data>
+  <data name="Keybind_Reset" xml:space="preserve">
+    <value>デフォルトに戻す</value>
+  </data>
+  <data name="Warning_AccentContrast" xml:space="preserve">
+    <value>この色は暗いウィンドウの上では読みにくいため、この色を使う文字やボタンが見えにくくなることがあります。もっと明るい色をお試しください。</value>
+  </data>
 </root>

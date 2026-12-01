@@ -271,6 +271,18 @@ internal static class PresetStorage
     public static bool IsEnabled(Preset preset) => Service.Configuration.EnabledActions.Contains(preset) && !ShouldBeHidden(preset);
 
     /// <summary>
+    ///     Whether a preset is enabled and so is every preset above it in its
+    ///     parent tree, i.e. whether it actually takes effect.
+    /// </summary>
+    public static bool IsEnabledWithParents(Preset preset)
+    {
+        for (Preset? current = preset; current is { } p; current = GetParent(p))
+            if (!IsEnabled(p))
+                return false;
+        return true;
+    }
+
+    /// <summary>
     /// Gets a value indicating whether a preset is marked as hidden.
     /// </summary>
     /// <param name="preset"></param>

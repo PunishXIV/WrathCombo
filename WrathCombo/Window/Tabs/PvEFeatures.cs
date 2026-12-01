@@ -32,49 +32,26 @@ internal class PvEFeatures : FeaturesWindow
         }
         //#endif
 
-        using (ImRaii.Child("scrolling", new Vector2(AvailableWidth, ImGui.GetContentRegionAvail().Y), true))
+        using (ImRaii.Child("scrolling", new Vector2(AvailableWidth, ImGui.GetContentRegionAvail().Y), false))
         {
             var openJob = OpenJob; // Cache because back button will set it to null while this is running
             if (openJob is null)
             {
-                // The "Main Menu" of PvE features, showing each job to click on
-                ImGui.SameLine(IndentWidth);
-                ImGuiEx.LineCentered(() =>
+                var roleFilter = (RoleFilter)Service.Configuration.UIRoleFilterPvE;
+                DrawJobPicker("PvE", groupedPresets.ToList(), ref roleFilter,
+                    id => DisabledJobsPVE.Any(x => x == id),
+                    job => OpenJob = job, showIpcIndicator: true);
+                if ((int)roleFilter != Service.Configuration.UIRoleFilterPvE)
                 {
-                    ImGuiEx.TextUnderlined(FeaturesUI.Info_SelectAJob);
-                });
-
-                ColCount = Math.Max(1, (int)(AvailableWidth / 200f.Scale()));
-
-                // Separate jobs into regular and special (All + Limited + DoL + DoH)
-                var regularJobs = groupedPresets.Where(kvp =>
-                    kvp.Value[0].JobInfo.Role != Jobs.JobRole.Limited &&
-                    kvp.Value[0].JobInfo.Role != Jobs.JobRole.All &&
-                    kvp.Value[0].JobInfo.Role != Jobs.JobRole.DoL &&
-                    kvp.Value[0].JobInfo.Role != Jobs.JobRole.DoH).ToList();
-                var specialJobs = groupedPresets.Where(kvp =>
-                    kvp.Value[0].JobInfo.Role == Jobs.JobRole.Limited ||
-                    kvp.Value[0].JobInfo.Role == Jobs.JobRole.All ||
-                    kvp.Value[0].JobInfo.Role == Jobs.JobRole.DoL ||
-                    kvp.Value[0].JobInfo.Role == Jobs.JobRole.DoH).ToList();
-
-                ImGuiExtensions.TextUnderlinedAndCentered("Regular Jobs");
-                DrawJobsTable("PvETableRegular", regularJobs);
-
-                if (regularJobs.Count > 0 && specialJobs.Count > 0)
-                {
-                    ImGui.Spacing();
-                    ImGui.Spacing();
+                    // Remember the filter between sessions
+                    Service.Configuration.UIRoleFilterPvE = (int)roleFilter;
+                    Service.Configuration.Save();
                 }
-
-                ImGuiExtensions.TextUnderlinedAndCentered("Limited Jobs and Misc");
-                DrawJobsTable("PvETableSpecial", specialJobs);
             }
             else
             {
                 // Draw Presets for a selected Job
                 DrawHeader(openJob.Value);
-                DrawSearchBar();
                 if (OpenJob != openJob)
                 {
                     ImGuiEx.LineCentered(() =>
@@ -151,7 +128,10 @@ internal class PvEFeatures : FeaturesWindow
                             Job.ADV => MiscUI.Job_Roles,
                             _ => MiscUI.Normal,
                         };
-                        if (ImGui.BeginTabItem(mainTabName))
+                        // (the onboarding tour points at features on this tab)
+                        if (ImGui.BeginTabItem(mainTabName, Tutorial.WantsMainFeatureTab
+                                ? ImGuiTabItemFlags.SetSelected
+                                : ImGuiTabItemFlags.None))
                         {
                             SetCurrentTab(FeatureTab.Normal);
                             DrawHeadingContents(openJob.Value); // This draws all the normal PvE Combos for a job
@@ -215,66 +195,6 @@ internal class PvEFeatures : FeaturesWindow
         }
     }
 
-    private static void DrawJobsTable(string tableName, List<KeyValuePair<Job, List<PresetStorage.PresetData>>> jobs)
-    {
-        if (jobs.Count == 0)
-            return;
-
-        using (var tab = ImRaii.Table(tableName, ColCount))
-        {
-            ImGui.TableNextColumn();
-
-            if (!tab)
-                return;
-
-            foreach (var (job, presetData) in jobs)
-            {
-                var info = presetData[0].JobInfo;
-                string jobName = info.JobName;
-                string abbreviation = info.JobShorthand;
-                string header = string.IsNullOrEmpty(abbreviation) ? jobName : $"{jobName} - {abbreviation}";
-                var id = info.Job;
-
-                IDalamudTextureWrap? icon = Icons.GetJobIcon(id);
-                ImGuiEx.Spacing(new Vector2(0, 2f.Scale()));
-                using (var disabled = ImRaii.Disabled(DisabledJobsPVE.Any(x => x == id)))
-                {
-                    if (ImGui.Selectable($"###{header}{info.Job}", OpenJob == job, ImGuiSelectableFlags.None, new Vector2(0, IconMaxSize)))
-                    {
-                        OpenJob = job;
-                    }
-                    ImGui.SameLine(IndentWidth);
-                    if (icon != null)
-                    {
-                        var scale = Math.Min(IconMaxSize / icon.Size.X, IconMaxSize / icon.Size.Y);
-                        var imgSize = new Vector2(icon.Size.X * scale, icon.Size.Y * scale);
-                        var padSize = (IconMaxSize - imgSize.X) / 2f;
-                        if (padSize > 0)
-                            ImGui.SetCursorPosX(ImGui.GetCursorPosX() + padSize);
-                        ImGui.Image(icon.Handle, imgSize);
-                    }
-                    else
-                    {
-                        ImGui.Dummy(new Vector2(IconMaxSize, IconMaxSize));
-                    }
-                    ImGui.SameLine(LargerIndentWidth);
-                    ImGuiEx.Spacing(new Vector2(0, VerticalCenteringPadding));
-                    ImGui.TextWrapped($"{header} {(disabled.Count > 0 ? FeaturesUI.Warning_DisabledDueToUpdate : "")}");
-
-                    if (!string.IsNullOrEmpty(abbreviation) &&
-                        P.UIHelper.JobControlled(id) is not null)
-                    {
-                        ImGui.SameLine();
-                        P.UIHelper
-                            .ShowIPCControlledIndicatorIfNeeded(id, false, ColCount > 1);
-                    }
-                }
-
-                ImGui.TableNextColumn();
-            }
-        }
-    }
-
     private static void DrawVariantContents(Job job)
     {
         List<Preset> alreadyShown = [];
@@ -286,7 +206,7 @@ internal class PvEFeatures : FeaturesWindow
                 continue;
             alreadyShown.Add(presetData.Preset);
 
-            InfoBox presetBox = new() { CurveRadius = 8f, ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); } };
+            Widgets.PresetCard presetBox = new() { ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); }, Preset = presetData.Preset };
             presetBox.Draw();
             ImGuiEx.Spacing(new Vector2(0, 12));
         }
@@ -314,7 +234,7 @@ internal class PvEFeatures : FeaturesWindow
                 continue;
             alreadyShown.Add(presetData.Preset);
 
-            InfoBox presetBox = new() { CurveRadius = 8f, ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); } };
+            Widgets.PresetCard presetBox = new() { ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); }, Preset = presetData.Preset };
             presetBox.Draw();
             ImGuiEx.Spacing(new Vector2(0, 12));
         }
@@ -342,7 +262,7 @@ internal class PvEFeatures : FeaturesWindow
                 continue;
             alreadyShown.Add(presetData.Preset);
 
-            InfoBox presetBox = new() { CurveRadius = 8f, ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); } };
+            Widgets.PresetCard presetBox = new() { ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); }, Preset = presetData.Preset };
             presetBox.Draw();
             ImGuiEx.Spacing(new Vector2(0, 12));
         }
@@ -372,7 +292,7 @@ internal class PvEFeatures : FeaturesWindow
                 continue;
             alreadyShown.Add(presetData.Preset);
 
-            InfoBox presetBox = new() { CurveRadius = 8f, ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); } };
+            Widgets.PresetCard presetBox = new() { ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); }, Preset = presetData.Preset };
             presetBox.Draw();
             ImGuiEx.Spacing(new Vector2(0, 12));
         }
@@ -399,7 +319,7 @@ internal class PvEFeatures : FeaturesWindow
                 continue;
             alreadyShown.Add(presetData.Preset);
 
-            InfoBox presetBox = new() { CurveRadius = 8f, ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); } };
+            Widgets.PresetCard presetBox = new() { ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); }, Preset = presetData.Preset };
             presetBox.Draw();
             ImGuiEx.Spacing(new Vector2(0, 12));
         }
@@ -446,9 +366,14 @@ internal class PvEFeatures : FeaturesWindow
                 continue;
             alreadyShown.Add(presetData.Preset);
 
-            InfoBox presetBox = new() { ContentsOffset = 5f.Scale(), ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); } };
+            Widgets.PresetCard presetBox = new()
+            {
+                ContentsAction = () => { Presets.DrawPreset(presetData.Preset, presetData); },
+                Preset = presetData.Preset,
+            };
 
-            if (Service.Configuration.HideConflictedCombos && !IsSearching)
+            // (ignored during a tutorial, so whatever it points at is shown)
+            if (Service.Configuration.HideConflictedCombos && !IsSearching && !Tutorial.Active)
             {
                 var conflictOriginals = presetData.Conflicts; // Presets that are contained within a ConflictedAttribute
 

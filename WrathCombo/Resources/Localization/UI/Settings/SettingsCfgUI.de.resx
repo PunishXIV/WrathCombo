@@ -1,0 +1,829 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActionChanging_defaultValue" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="ActionChanging_helpMark" xml:space="preserve">
+    <value>Legt fest, ob Aktionen auf deiner Hotbar durch Kombos aus dem Plugin ersetzt werden.
+Ist es deaktiviert, werden deine manuellen Tastendrücke von keiner Wrath-Einstellung mehr beeinflusst.
+
+Die Auto-Rotation funktioniert unabhängig von dieser Einstellung.</value>
+  </data>
+  <data name="ActionChanging_Name" xml:space="preserve">
+    <value>Aktionen ersetzen</value>
+  </data>
+  <data name="ActionChanging_recommendedValue" xml:space="preserve">
+    <value>An (Ausschalten schaltet praktisch den Großteil von Wrath AB)</value>
+  </data>
+  <data name="ActionChanging_warningMark" xml:space="preserve">
+    <value>Wrath ist weitgehend auf das Ersetzen von Aktionen ausgelegt.
+Ist es deaktiviert, funktioniert nur noch die Auto-Rotation.
+Das Deaktivieren kann außerdem zu unerwartetem Verhalten führen, etwa bei der Umleitung.</value>
+  </data>
+  <data name="AddOutOfPartyNPCsToRetargeting_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="AddOutOfPartyNPCsToRetargeting_helpMark" xml:space="preserve">
+    <value>Fügt alle NPCs, die nicht in deiner Gruppe sind, der Umleitungslogik für Heilaktionen hinzu.
+
+Nützlich für Heiler, die NPCs außerhalb der Gruppe anvisieren möchten, etwa Quest-NPCs.
+Diese NPCs funktionieren in der Regel nicht mit rollenbasierten Einträgen der eigenen Heilreihenfolge
+(auch wenn ein NPC wie ein Tank aussieht, wird er nicht immer als solcher eingestuft)</value>
+  </data>
+  <data name="AddOutOfPartyNPCsToRetargeting_Name" xml:space="preserve">
+    <value>NPCs außerhalb der Gruppe zur Umleitung hinzufügen</value>
+  </data>
+  <data name="AddOutOfPartyNPCsToRetargeting_recommendedValue" xml:space="preserve">
+    <value>An (wenn du Umleitung überhaupt nutzt)</value>
+  </data>
+  <data name="BlockSpellOnMove_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="BlockSpellOnMove_helpMark" xml:space="preserve">
+    <value>Blockiert Aktionen in Bewegung vollständig.
+Das hat Vorrang vor den kombo-eigenen Bewegungsoptionen, die viele Jobs haben.</value>
+  </data>
+  <data name="BlockSpellOnMove_Name" xml:space="preserve">
+    <value>Zauber in Bewegung blockieren</value>
+  </data>
+  <data name="BlockSpellOnMove_recommendedValue" xml:space="preserve">
+    <value>Aus (die meisten Jobs regeln das mit ihren Funktionen besser)</value>
+  </data>
+  <data name="CustomHealStack_defaultValue" xml:space="preserve">
+    <value>Fokusziel &gt; Festes Ziel &gt; Selbst</value>
+  </data>
+  <data name="CustomHealStack_helpMark" xml:space="preserve">
+    <value>Gibt es weniger als 4 Einträge und liefert keiner ein Ziel, wird auf Selbst zurückgegriffen.
+
+Diese Ziele gelten nur als gültig, wenn sie freundlich und höchstens 25 m entfernt sind.
+
+Bei Aktionen wie Medica wird bei diesen Zielen auch geprüft, ob sie eine aufhebbare Schwächung haben usw.
+Ein Eintrag wie „Beliebiger Verbündeter mit aufhebbarer Schwächung“ ist also nicht nötig.</value>
+  </data>
+  <data name="CustomHealStack_Name" xml:space="preserve">
+    <value>Eigene Heilreihenfolge</value>
+  </data>
+  <data name="CustomHealStack_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="EnabledOutputLog_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="EnabledOutputLog_helpMark" xml:space="preserve">
+    <value>Gibt jedes Mal im Chat aus, wenn du eine von Wrath bereitgestellte Aktion einsetzt.</value>
+  </data>
+  <data name="EnabledOutputLog_Name" xml:space="preserve">
+    <value>Protokoll im Chat ausgeben</value>
+  </data>
+  <data name="EnabledOutputLog_recommendedValue" xml:space="preserve">
+    <value>An (WENN du ein Problem melden willst)</value>
+  </data>
+  <data name="HideChildren_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="HideChildren_helpMark" xml:space="preserve">
+    <value>Blendet die Funktionen und Optionen unter deaktivierten Kombos aus.</value>
+  </data>
+  <data name="HideChildren_Name" xml:space="preserve">
+    <value>Optionen von Unterkombos ausblenden</value>
+  </data>
+  <data name="HideChildren_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="HideConflictedCombos_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="HideConflictedCombos_helpMark" xml:space="preserve">
+    <value>Blendet Kombos aus, die mit von dir aktivierten Kombos in Konflikt stehen.</value>
+  </data>
+  <data name="HideConflictedCombos_Name" xml:space="preserve">
+    <value>Kombos mit Konflikten ausblenden</value>
+  </data>
+  <data name="HideConflictedCombos_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="HideMessageOfTheDay_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="HideMessageOfTheDay_helpMark" xml:space="preserve">
+    <value>Verhindert, dass die Nachricht des Tages beim Einloggen in deinem Chat angezeigt wird.</value>
+  </data>
+  <data name="HideMessageOfTheDay_Name" xml:space="preserve">
+    <value>Nachricht des Tages ausblenden</value>
+  </data>
+  <data name="HideMessageOfTheDay_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="InterruptDelay_defaultValue" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="InterruptDelay_helpMark" xml:space="preserve">
+    <value>Legt fest, welcher Prozentsatz der gesamten Zauberzeit abgewartet wird, bevor gegnerische Zauber unterbrochen werden.
+Gilt für alle Unterbrechungen (auch Betäubungen zum Unterbrechen) in den Kombos aller Jobs.</value>
+  </data>
+  <data name="InterruptDelay_Name" xml:space="preserve">
+    <value>Unterbrechungsverzögerung</value>
+  </data>
+  <data name="InterruptDelay_recommendedValue" xml:space="preserve">
+    <value>unter 40 (darüber scheitern viele Unterbrechungen kurzer Zauber)</value>
+  </data>
+  <data name="InterruptDelay_unitLabel" xml:space="preserve">
+    <value>% der Zauberzeit</value>
+  </data>
+  <data name="MaximumWeavesPerWindow_defaultValue" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="MaximumWeavesPerWindow_helpMark" xml:space="preserve">
+    <value>Legt fest, wie viele oGCDs zwischen GCDs erlaubt sind.
+Standard im Spiel ist Double Weaving, aber Triple Weaving ist mit ausreichend niedriger Latenz (jeder Art) durchaus möglich; wenn du mit Latenz zu kämpfen hast, kann sogar Single Weaving einen Versuch wert sein.
+Triple Weaving erfolgt bereits so, dass GCDs möglichst nicht verzögert werden, kommt daher selbst mit guter Latenz nicht besonders oft vor und ist legitim – also eine sichere Option, wenn du möchtest.</value>
+  </data>
+  <data name="MaximumWeavesPerWindow_Name" xml:space="preserve">
+    <value>Maximale Anzahl an Weaves</value>
+  </data>
+  <data name="MaximumWeavesPerWindow_recommendedValue" xml:space="preserve">
+    <value>2-3</value>
+  </data>
+  <data name="MaximumWeavesPerWindow_unitLabel" xml:space="preserve">
+    <value>Anzahl oGCDs</value>
+  </data>
+  <data name="MeleeOffset_defaultValue" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="MeleeOffset_helpMark" xml:space="preserve">
+    <value>Legt fest, was als Nahkampfreichweite gilt.
+Vor allem für alle, die nicht auf Fernangriffe wechseln möchten, wenn der Boss knapp aus der Reichweite läuft.
+Ein Wert von -0,5 bedeutet zum Beispiel, dass du 0,5 Yalm näher am Ziel sein musst,
+ein Wert von 2, dass du 2 Yalm weiter weg sein darfst und trotzdem als in Nahkampfreichweite giltst
+(Nahkampfaktionen funktionieren dann nicht, aber du bekommst eine Warnung, statt plötzlich weniger optimale Aktionen auszuführen).</value>
+  </data>
+  <data name="MeleeOffset_Name" xml:space="preserve">
+    <value>Versatz der Nahkampfdistanz</value>
+  </data>
+  <data name="MeleeOffset_recommendedValue" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="MeleeOffset_unitLabel" xml:space="preserve">
+    <value>Yalm</value>
+  </data>
+  <data name="MovementLeeway_defaultValue" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="MovementLeeway_helpMark" xml:space="preserve">
+    <value>Legt fest, wie lange es dauert, bis Wrath dich als in Bewegung erkennt.
+So musst du dir keine Sorgen machen, dass kleine Bewegungen deine Rotation beeinflussen, vor allem als Zauberwirker.</value>
+  </data>
+  <data name="MovementLeeway_Name" xml:space="preserve">
+    <value>Verzögerung der Bewegungserkennung</value>
+  </data>
+  <data name="MovementLeeway_recommendedValue" xml:space="preserve">
+    <value>0.0-1.0 (darüber funktionieren die Bewegungsoptionen deines Jobs womöglich nicht mehr)</value>
+  </data>
+  <data name="MovementLeeway_unitLabel" xml:space="preserve">
+    <value>Sekunden</value>
+  </data>
+  <data name="OpenerTimeout_defaultValue" xml:space="preserve">
+    <value>4</value>
+  </data>
+  <data name="OpenerTimeout_helpMark" xml:space="preserve">
+    <value>Legt fest, wie lange eine Lücke ohne Aktion in einem Opener sein darf, bevor er als gescheitert gilt und die normale Rotation fortgesetzt wird.
+Manche Zauberwirker müssen das erhöhen, besonders wenn die erste Aktion eines Openers eine Zauberzeit hat.</value>
+  </data>
+  <data name="OpenerTimeout_Name" xml:space="preserve">
+    <value>Zeitlimit für Opener-Fehlschlag</value>
+  </data>
+  <data name="OpenerTimeout_recommendedValue" xml:space="preserve">
+    <value>4.0-7.0 (darüber können Opener richtig schiefgehen)</value>
+  </data>
+  <data name="OpenerTimeout_unitLabel" xml:space="preserve">
+    <value>Sekunden</value>
+  </data>
+  <data name="OpenToCurrentJobOnSwitch_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="OpenToCurrentJobOnSwitch_helpMark" xml:space="preserve">
+    <value>Wechselt den Tab PvE-Funktionen automatisch zu dem Job, den du gerade spielst, wenn du den Job wechselst.</value>
+  </data>
+  <data name="OpenToCurrentJobOnSwitch_Name" xml:space="preserve">
+    <value>PvE-Funktionen beim Jobwechsel mit dem aktuellen Job öffnen</value>
+  </data>
+  <data name="OpenToCurrentJobOnSwitch_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="OpenToCurrentJob_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="OpenToCurrentJob_helpMark" xml:space="preserve">
+    <value>Wenn der Tab PvE-Funktionen geöffnet wird, zeigt er automatisch deinen aktuellen Job.</value>
+  </data>
+  <data name="OpenToCurrentJob_Name" xml:space="preserve">
+    <value>PvE-Funktionen beim Öffnen mit dem aktuellen Job öffnen</value>
+  </data>
+  <data name="OpenToCurrentJob_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="OpenToPvE_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="OpenToPvE_helpMark" xml:space="preserve">
+    <value>Wenn du Wrath mit `/wrath` öffnest, öffnet es den Tab PvE-Funktionen statt des zuletzt geöffneten Tabs.
+Wie wenn du Wrath immer mit dem Befehl `/wrath pve` öffnest.</value>
+  </data>
+  <data name="OpenToPvE_Name" xml:space="preserve">
+    <value>Wrath mit dem Tab PvE-Funktionen öffnen</value>
+  </data>
+  <data name="OpenToPvE_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="OpenToPvP_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="OpenToPvP_helpMark" xml:space="preserve">
+    <value>Wie oben: Wenn du Wrath in einem PvP-Gebiet mit `/wrath` öffnest, öffnet es den Tab PvP-Funktionen statt des zuletzt geöffneten Tabs.
+Ähnlich wie das Öffnen von Wrath mit dem Befehl `/wrath pvp`.</value>
+  </data>
+  <data name="OpenToPvP_Name" xml:space="preserve">
+    <value>Wrath in PvP-Gebieten mit dem Tab PvP-Funktionen öffnen</value>
+  </data>
+  <data name="OpenToPvP_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="OutputOpenerLogs_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="OutputOpenerLogs_helpMark" xml:space="preserve">
+    <value>Gibt den Status des Openers deines Jobs im Chat aus.
+Z. B. wenn er bereit ist, scheitert oder abgeschlossen ist.</value>
+  </data>
+  <data name="OutputOpenerLogs_Name" xml:space="preserve">
+    <value>Opener-Status im Chat ausgeben</value>
+  </data>
+  <data name="OutputOpenerLogs_recommendedValue" xml:space="preserve">
+    <value>An (WENN du einen Opener untersuchen willst)</value>
+  </data>
+  <data name="OverwriteQueue_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="OverwriteQueue_helpMark" xml:space="preserve">
+    <value>Erlaubt dir, die gerade eingereihte Aktion durch eine andere zu ersetzen.</value>
+  </data>
+  <data name="OverwriteQueue_Name" xml:space="preserve">
+    <value>Warteschlange überschreiben</value>
+  </data>
+  <data name="OverwriteQueue_recommendedValue" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="QueueAdjustThreshold_defaultValue" xml:space="preserve">
+    <value>1.5</value>
+  </data>
+  <data name="QueueAdjustThreshold_helpMark" xml:space="preserve">
+    <value>Erlaubt das Einreihen, wenn der GCD bei diesem Wert oder darunter ist.</value>
+  </data>
+  <data name="QueueAdjustThreshold_Name" xml:space="preserve">
+    <value>Einreihen erlauben ab</value>
+  </data>
+  <data name="QueueAdjustThreshold_recommendedValue" xml:space="preserve">
+    <value>1.5-2.5</value>
+  </data>
+  <data name="QueueAdjustThreshold_unitLabel" xml:space="preserve">
+    <value>Sekunden</value>
+  </data>
+  <data name="QueueAdjustThreshold_warningMark" xml:space="preserve">
+    <value>Ein zu niedriger Wert oder 0 macht manuelles Einreihen sehr schwer.</value>
+  </data>
+  <data name="QueueAdjust_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="QueueAdjust_helpMark" xml:space="preserve">
+    <value>Erlaubt dir, dein Warteschlangenfenster auf einen beliebigen Zeitpunkt im GCD zu legen, statt nur auf die letzten 0,3–0,5 s. Nützlich, wenn du die Taste nicht spammst oder die Auto-Rotation nutzt und manuell eingreifen willst.</value>
+  </data>
+  <data name="QueueAdjust_Name" xml:space="preserve">
+    <value>Eigenes manuelles Warteschlangenfenster</value>
+  </data>
+  <data name="QueueAdjust_recommendedValue" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="RaiseStack_defaultValue" xml:space="preserve">
+    <value>Beliebiger Heiler &gt; Beliebiger Tank &gt; Beliebiger Wiederbeleber &gt; Beliebiges totes Gruppenmitglied</value>
+  </data>
+  <data name="RaiseStack_extraText" xml:space="preserve">
+    <value>(alle Ziele werden geprüft, ob sie wiederbelebt werden können)</value>
+  </data>
+  <data name="RaiseStack_helpMark" xml:space="preserve">
+    <value>Das ist die Reihenfolge, in der Wrath ein Ziel zum Wiederbeleben auszuwählen versucht,
+wenn die Umleitung einer Wiederbelebungsfunktion aktiviert ist.
+
+Wiederbelebungsfunktionen findest du unter PvE &gt; Allgemein
+oder bei jedem Zauberwirker, der wiederbeleben kann.
+
+Gibt es weniger als 5 Einträge und liefert keiner ein Ziel, wird zurückgegriffen auf:
+dein festes Ziel, wenn es tot ist, oder &lt;Beliebiges totes Gruppenmitglied&gt;.
+
+Diese Ziele gelten nur als gültig, wenn sie freundlich, tot und höchstens 30 m entfernt sind.</value>
+  </data>
+  <data name="RaiseStack_Name" xml:space="preserve">
+    <value>Eigene Wiederbelebungsreihenfolge</value>
+  </data>
+  <data name="RaiseStack_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="RetargetHealingActionsToStack_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="RetargetHealingActionsToStack_helpMark" xml:space="preserve">
+    <value>Leitet alle Einzelziel-Heilaktionen auf die unten gezeigte Heilreihenfolge um,
+ähnlich wie Redirect oder Reaction.
+So ist das Ziel, an dem die LP%-Schwellen der Heilaktionen geprüft werden, auch das Ziel, das die Heilung erhält.</value>
+  </data>
+  <data name="RetargetHealingActionsToStack_Name" xml:space="preserve">
+    <value>Heilaktionen (Einzelziel) umleiten</value>
+  </data>
+  <data name="RetargetHealingActionsToStack_recommendedValue" xml:space="preserve">
+    <value>An (wenn du die Heilreihenfolge ÜBERHAUPT anpasst)</value>
+  </data>
+  <data name="ShortDTRText_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="ShortDTRText_helpMark" xml:space="preserve">
+    <value>Blendet die Anzahl aktiver Auto-Mode-Kombos aus.
+Standardmäßig zeigt die Serverinfoleiste:
+- ob die Auto-Rotation an oder aus ist
+- (wenn an) die Anzahl aktiver Auto-Mode-Kombos
+- (falls zutreffend) ob ein anderes Plugin den Zustand der Auto-Rotation steuert.</value>
+  </data>
+  <data name="ShortDTRText_Name" xml:space="preserve">
+    <value>Text der Serverinfoleiste kürzen</value>
+  </data>
+  <data name="ShortDTRText_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="ShowOpenerDtr_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="ShowOpenerDtr_helpMark" xml:space="preserve">
+    <value>Zeigt den Status deines aktuellen Openers, falls aktiviert und zutreffend.</value>
+  </data>
+  <data name="ShowOpenerDtr_Name" xml:space="preserve">
+    <value>Opener-Status in der Serverinfoleiste</value>
+  </data>
+  <data name="ShowOpenerDtr_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="ShowTargetHighlight_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="ShowTargetHighlight_extraText" xml:space="preserve">
+    <value>(derzeit nur von AST und TÄN genutzt)</value>
+  </data>
+  <data name="ShowTargetHighlight_helpMark" xml:space="preserve">
+    <value>Zeichnet einen Rahmen um Gruppenmitglieder in der normalen Gruppenliste, wenn bestimmte Funktionen sie anvisieren.</value>
+  </data>
+  <data name="ShowTargetHighlight_Name" xml:space="preserve">
+    <value>Zielhervorhebung anzeigen</value>
+  </data>
+  <data name="ShowTargetHighlight_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="SuppressAutorotCommand_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="SuppressAutorotCommand_helpMark" xml:space="preserve">
+    <value>Blendet Chat-Rückmeldungen für /wrath auto-Befehle aus</value>
+  </data>
+  <data name="SuppressAutorotCommand_Name" xml:space="preserve">
+    <value>Rückmeldungen von Auto-Rotations-Befehlen unterdrücken</value>
+  </data>
+  <data name="SuppressAutorotCommand_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="SuppressSetCommands_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="SuppressSetCommands_helpMark" xml:space="preserve">
+    <value>Blendet Chat-Rückmeldungen für die Befehle /wrath set und /wrath unset aus.
+(Rückmeldungen werden trotzdem gezeigt, wenn der Befehl per IPC übersteuert wird oder fehlschlägt)</value>
+  </data>
+  <data name="SuppressSetCommands_Name" xml:space="preserve">
+    <value>Rückmeldungen von Set- und Unset-Befehlen unterdrücken</value>
+  </data>
+  <data name="SuppressSetCommands_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="TargetHighlightColor_helpMark" xml:space="preserve">
+    <value>Legt die Farbe des Rahmens um Gruppenmitglieder fest.</value>
+  </data>
+  <data name="TargetHighlightColor_Name" xml:space="preserve">
+    <value>Farbe der Zielhervorhebung</value>
+  </data>
+  <data name="TargetHighlightColor_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="Throttle_defaultValue" xml:space="preserve">
+    <value>50</value>
+  </data>
+  <data name="Throttle_helpMark" xml:space="preserve">
+    <value>Begrenzt, wie oft Kombos die Aktion auf deiner Hotbar aktualisieren.
+Bei 50 ms ist das kaum eine Einschränkung, du hast immer eine aktuelle Aktion.
+
+Wenn du (eher geringe) FPS-Gewinne suchst, kannst du den Wert erhöhen, damit Kombos seltener laufen.
+Dadurch reagieren deine Kombos träger und verzögern womöglich sogar GCDs.
+Bei hohen Werten verzögern sich deine GCDs um mehrere Sekunden oder deine Rotation funktioniert gar nicht mehr.</value>
+  </data>
+  <data name="Throttle_Name" xml:space="preserve">
+    <value>Drosselung der Aktionsaktualisierung</value>
+  </data>
+  <data name="Throttle_recommendedValue" xml:space="preserve">
+    <value>20-200</value>
+  </data>
+  <data name="Throttle_unitLabel" xml:space="preserve">
+    <value>Millisekunden</value>
+  </data>
+  <data name="UIShowPresetIDs_defaultValue" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="UIShowPresetIDs_helpMark" xml:space="preserve">
+    <value>Zeigt die Preset-ID neben dem Namen jeder Kombo und Funktion.
+Das sind die IDs für Befehle wie `/wrath toggle &lt;ID&gt;`.
+Vor 7.3 wurde hier eine Nummer angezeigt, die aber viel kürzer war und in Befehlen nicht funktionierte.</value>
+  </data>
+  <data name="UIShowPresetIDs_Name" xml:space="preserve">
+    <value>Preset-IDs neben Kombonamen anzeigen</value>
+  </data>
+  <data name="UIShowPresetIDs_recommendedValue" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="UIShowSearchBar_defaultValue" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="UIShowSearchBar_helpMark" xml:space="preserve">
+    <value>Legt fest, ob Suchleisten in den Einstellungen sowie bei PvE- und PvP-Jobs angezeigt werden.</value>
+  </data>
+  <data name="UIShowSearchBar_Name" xml:space="preserve">
+    <value>Suchleisten anzeigen</value>
+  </data>
+  <data name="UIShowSearchBar_recommendedValue" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="UseCustomHealStack_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="UseCustomHealStack_helpMark" xml:space="preserve">
+    <value>Wähle dies, wenn du lieber eine eigene Reihenfolge von Zielprioritäten für Heilziele erstellen möchtest, statt unsere Standardreihenfolge zu nutzen.
+
+Es wird empfohlen, sie an deine Redirect/Reaction-Konfiguration anzupassen, WENN du die Option zum Umleiten von Heilaktionen oben nicht nutzt; ansonsten nach Belieben.</value>
+  </data>
+  <data name="UseCustomHealStack_Name" xml:space="preserve">
+    <value>Stattdessen eigene Heilreihenfolge nutzen</value>
+  </data>
+  <data name="UseCustomHealStack_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="UseFieldMouseoverOverridesInDefaultHealStack_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="UseFieldMouseoverOverridesInDefaultHealStack_helpMark" xml:space="preserve">
+    <value>Fügt alle Mouseover-Ziele in der Spielwelt oben in die Standard-Heilreihenfolge ein und übersteuert den Rest, wenn du mit der Maus über einem Gruppenmitglied bist.
+
+Empfohlen, wenn du mit Tastatur und Maus spielst und Heilaktionen umleiten aktiviert hast (oder Mouseover-Ziele in deiner Redirect/Reaction-Konfiguration nutzt).</value>
+  </data>
+  <data name="UseFieldMouseoverOverridesInDefaultHealStack_Name" xml:space="preserve">
+    <value>Mouseover in der Spielwelt zur Standard-Heilreihenfolge hinzufügen</value>
+  </data>
+  <data name="UseFieldMouseoverOverridesInDefaultHealStack_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="UseFocusTargetOverrideInDefaultHealStack_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="UseFocusTargetOverrideInDefaultHealStack_helpMark" xml:space="preserve">
+    <value>Fügt dein Fokusziel unter deinem festen und weichen Ziel in die Standard-Heilreihenfolge ein und übersteuert den Rest, wenn dein Fokusziel lebt.</value>
+  </data>
+  <data name="UseFocusTargetOverrideInDefaultHealStack_Name" xml:space="preserve">
+    <value>Fokusziel zur Standard-Heilreihenfolge hinzufügen</value>
+  </data>
+  <data name="UseFocusTargetOverrideInDefaultHealStack_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="UseLowestHPOverrideInDefaultHealStack_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="UseLowestHPOverrideInDefaultHealStack_helpMark" xml:space="preserve">
+    <value>Fügt das Gruppenmitglied in der Nähe mit den niedrigsten LP in % unten in die Standard-Heilreihenfolge ein und übersteuert nur dich selbst.</value>
+  </data>
+  <data name="UseLowestHPOverrideInDefaultHealStack_Name" xml:space="preserve">
+    <value>Verbündeten mit den niedrigsten LP% zur Standard-Heilreihenfolge hinzufügen</value>
+  </data>
+  <data name="UseLowestHPOverrideInDefaultHealStack_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="UseLowestHPOverrideInDefaultHealStack_warningMark" xml:space="preserve">
+    <value>Anders als die übrigen Standard+-Optionen gibt es diese in den meisten anderen Umleitungs-Plugins nicht.
+NUR ZUSAMMEN MIT DER EINSTELLUNG „HEILAKTIONEN UMLEITEN“ OBEN VERWENDEN!</value>
+  </data>
+  <data name="UseUIMouseoverOverridesInDefaultHealStack_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="UseUIMouseoverOverridesInDefaultHealStack_helpMark" xml:space="preserve">
+    <value>Fügt alle Mouseover-Ziele der Benutzeroberfläche oben in die Standard-Heilreihenfolge ein und übersteuert den Rest, wenn du mit der Maus über der Anzeige eines Gruppenmitglieds bist.
+
+Empfohlen, wenn du mit Tastatur und Maus spielst und Heilaktionen umleiten aktiviert hast (oder Mouseover-Ziele in deiner Redirect/Reaction-Konfiguration nutzt).</value>
+  </data>
+  <data name="UseUIMouseoverOverridesInDefaultHealStack_Name" xml:space="preserve">
+    <value>Mouseover der Benutzeroberfläche zur Standard-Heilreihenfolge hinzufügen</value>
+  </data>
+  <data name="UseUIMouseoverOverridesInDefaultHealStack_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="MainUIOptions_Category" xml:space="preserve">
+    <value>Optionen der Hauptoberfläche</value>
+  </data>
+  <data name="RotationBehaviourOptions_Category" xml:space="preserve">
+    <value>Optionen zum Rotationsverhalten</value>
+  </data>
+  <data name="TargetingOptions_Category" xml:space="preserve">
+    <value>Zieloptionen</value>
+  </data>
+  <data name="TroubleshootingOptions_Category" xml:space="preserve">
+    <value>Optionen zur Fehlerbehebung</value>
+  </data>
+  <data name="AprilFools2026_Name" xml:space="preserve">
+    <value>Aprilscherz-Funktion 2026</value>
+  </data>
+  <data name="AprilFools2026_helpMark" xml:space="preserve">
+    <value>Für alle, die nicht genug MÖN in ihrem Plugin bekommen können.</value>
+  </data>
+  <data name="AprilFools2026_recommendedValue" xml:space="preserve">
+    <value>Aus, außer dein Name beginnt mit Beep</value>
+  </data>
+  <data name="AprilFools2026_defaultValue" xml:space="preserve">
+    <value>An, weil heute so ein Tag ist, weißt du</value>
+  </data>
+  <data name="TankbusterTTS_Name" xml:space="preserve">
+    <value>Sprachausgabe bei Tankbustern</value>
+  </data>
+  <data name="TankbusterTTS_helpMark" xml:space="preserve">
+    <value>Spielt bei jedem erkannten Tankbuster eine Sprachausgabe ab, inklusive des Ziels.</value>
+  </data>
+  <data name="TankbusterTTS_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="TankbusterTTS_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="AoEDamageTTS_Name" xml:space="preserve">
+    <value>Sprachausgabe bei Gruppenschaden</value>
+  </data>
+  <data name="AoEDamageTTS_helpMark" xml:space="preserve">
+    <value>Spielt bei jedem erkannten Sammel- oder Gruppenschaden-Zauber eine Sprachausgabe ab, gegebenenfalls inklusive des Ziels.</value>
+  </data>
+  <data name="AoEDamageTTS_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="AoEDamageTTS_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="TankbusterToast_Name" xml:space="preserve">
+    <value>Einblendung bei Tankbustern</value>
+  </data>
+  <data name="TankbusterToast_helpMark" xml:space="preserve">
+    <value>Zeigt bei jedem erkannten Tankbuster eine Meldung auf dem Bildschirm, inklusive des Ziels.</value>
+  </data>
+  <data name="TankbusterToast_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="TankbusterToast_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="AoEDamageToast_Name" xml:space="preserve">
+    <value>Einblendung bei Gruppenschaden</value>
+  </data>
+  <data name="AoEDamageToast_helpMark" xml:space="preserve">
+    <value>Zeigt bei jedem erkannten Sammel- oder Gruppenschaden-Zauber eine Meldung auf dem Bildschirm, gegebenenfalls inklusive des Ziels.</value>
+  </data>
+  <data name="AoEDamageToast_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="AoEDamageToast_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="UseExperimentalHP_Name" xml:space="preserve">
+    <value>Experimentelle LP-Prüfung</value>
+  </data>
+  <data name="UseExperimentalHP_helpMark" xml:space="preserve">
+    <value>Eine neue Art, die aktuellen LP zu bewerten: Vorab ermittelte Werte werden genutzt, um LP intern zu aktualisieren, bevor sie im Spiel korrekt angezeigt werden.
+
+Daher kann manches früher passieren als erwartet, weil Schadens- und Heilwerte lange vor der Anzeige im Spiel feststehen. Sobald du zum Beispiel das Slidecast-Fenster erreichst, ist der Wert des Zaubers schon bekannt.
+
+Am meisten empfohlen für Heiler, die die Auto-Rotation nutzen, um doppelt gewirkte Heilungen zu verringern. Bei Schadensjobs wechselt die Auto-Rotation das Ziel, sobald der tödliche Treffer rausgeht, statt zu warten, bis das Ziel offiziell als tot gilt.
+
+Wird derzeit für LP%-Prüfungen in Funktionen und der Auto-Rotation genutzt.</value>
+  </data>
+  <data name="UseExperimentalHP_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="UseExperimentalHP_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="UseExperimentalHP_warningMark" xml:space="preserve">
+    <value>Das ist sehr experimentell und kann unerwünschtes Verhalten zeigen. Bitte sei aufmerksam und melde Probleme.</value>
+  </data>
+  <data name="PenaltyPause_Name" xml:space="preserve">
+    <value>Sperrfenster bei Strafmechaniken</value>
+  </data>
+  <data name="PenaltyPause_defaultValue" xml:space="preserve">
+    <value>1.5</value>
+  </data>
+  <data name="PenaltyPause_unitLabel" xml:space="preserve">
+    <value>Sekunden</value>
+  </data>
+  <data name="PenaltyPause_helpMark" xml:space="preserve">
+    <value>Sperrt die Kombos auf deiner Hotbar, wenn eine Mechanik erkannt wird, die das Einsetzen einer Aktion bestraft (z. B. Pyretisch, Beschleunigungsbomben, Blickangriffe usw.), und nur noch so viel Zeit bis zu ihrer Auflösung bleibt.
+
+Manche Mechaniken können diesen Wert übersteuern.
+
+Auf 0 setzen, um es zu deaktivieren.</value>
+  </data>
+  <data name="PenaltyPause_recommendedValue" xml:space="preserve">
+    <value>Bei höherer Latenz zum Server erhöhen</value>
+  </data>
+  <data name="HighContrast_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="HighContrast_helpMark" xml:space="preserve">
+    <value>Macht Text, Rahmen und Eingabefelder heller, damit sie sich stärker vom dunklen Hintergrund abheben.</value>
+  </data>
+  <data name="HighContrast_Name" xml:space="preserve">
+    <value>Hoher Kontrast</value>
+  </data>
+  <data name="HighContrast_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="ReduceMotion_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="ReduceMotion_helpMark" xml:space="preserve">
+    <value>Schaltet die Animationen des Fensters ab: Seitenüberblendungen und -übergänge, Anheben beim Überfahren, die gleitende Menümarkierung und die Schalteranimation. Farben ändern sich beim Überfahren oder Auswählen weiterhin, nur sofort.</value>
+  </data>
+  <data name="ReduceMotion_Name" xml:space="preserve">
+    <value>Bewegung reduzieren</value>
+  </data>
+  <data name="ReduceMotion_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="LargerControls_defaultValue" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="LargerControls_helpMark" xml:space="preserve">
+    <value>Macht Schaltflächen, Schalter, Tabs und andere Bedienelemente größer und gibt ihnen mehr Platz, damit sie leichter zu sehen und anzuklicken sind.</value>
+  </data>
+  <data name="LargerControls_Name" xml:space="preserve">
+    <value>Größere Bedienelemente</value>
+  </data>
+  <data name="LargerControls_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="UIAccentColor_defaultValue" xml:space="preserve">
+    <value>Koralle (die Farbe des Plugin-Symbols)</value>
+  </data>
+  <data name="UIAccentColor_helpMark" xml:space="preserve">
+    <value>Die Farbe für Hervorhebungen, ausgewählte Elemente und die Farbverläufe im Fenster. Die beiden Enden des Verlaufs werden aus dieser Farbe berechnet.</value>
+  </data>
+  <data name="UIAccentColor_Name" xml:space="preserve">
+    <value>Akzentfarbe</value>
+  </data>
+  <data name="UIAccentColor_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="PaletteShortcut_Name" xml:space="preserve">
+    <value>Tastenkürzel für die Schnellsuche</value>
+  </data>
+  <data name="PaletteShortcut_helpMark" xml:space="preserve">
+    <value>Die Tastenkombination, die die Schnellsuche (die Befehlspalette) öffnet, wenn dieses Fenster fokussiert ist oder sich unter der Maus befindet. Klicke auf die Schaltfläche und drücke dann die neue Kombination; Esc bricht ab. Ohne Strg oder Alt wird das Kürzel beim Tippen in einem Textfeld ignoriert. Lösche es, um das Kürzel abzuschalten; /wrath search öffnet die Suche weiterhin, um sie per Makro auf eine Taste zu legen.</value>
+  </data>
+  <data name="PaletteShortcut_recommendedValue" xml:space="preserve">
+    <value>Nach Belieben</value>
+  </data>
+  <data name="PaletteShortcut_defaultValue" xml:space="preserve">
+    <value>Ctrl+K</value>
+  </data>
+  <data name="TargetHighlightColor_defaultValue" xml:space="preserve">
+    <value>#808080FF</value>
+  </data>
+</root>

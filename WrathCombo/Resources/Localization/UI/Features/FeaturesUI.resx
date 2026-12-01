@@ -196,4 +196,25 @@ affecting this action will Conflict and may cause issues.</value>
   <data name="ExcludedBurst" xml:space="preserve">
     <value>This option is currently *not* included in the burst toggle.</value>
   </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Filter_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Label_Jobs" xml:space="preserve">
+    <value>Jobs</value>
+  </data>
+  <data name="Label_LimitedJobsAndMisc" xml:space="preserve">
+    <value>Limited Jobs and Misc</value>
+  </data>
+  <data name="Label_Current" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Info_InvalidKeyword" xml:space="preserve">
+    <value>Make sure your keyword is valid.</value>
+  </data>
+  <data name="Label_EnabledCount" xml:space="preserve">
+    <value>{0} enabled</value>
+  </data>
 </root>

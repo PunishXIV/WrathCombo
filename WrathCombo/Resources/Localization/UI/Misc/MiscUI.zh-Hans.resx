@@ -156,4 +156,19 @@
   <data name="Raise" xml:space="preserve">
     <value>复活</value>
   </data>
+  <data name="DPS" xml:space="preserve">
+    <value>输出</value>
+  </data>
+  <data name="Healer" xml:space="preserve">
+    <value>治疗</value>
+  </data>
+  <data name="Miscellaneous" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Tank" xml:space="preserve">
+    <value>坦克</value>
+  </data>
+  <data name="Deep_Dungeon" xml:space="preserve">
+    <value>深层迷宫</value>
+  </data>
 </root>

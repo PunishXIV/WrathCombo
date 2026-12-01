@@ -1,178 +1,75 @@
-﻿using Dalamud.Interface.Utility;
-using Dalamud.Interface.Utility.Raii;
+﻿using Dalamud.Interface.Utility.Raii;
 using System;
 using System.Numerics;
-using Dalamud.Interface.Style;
 
 namespace WrathCombo.Window;
 
+/// <summary>
+///     An inset panel drawn around a job-option control (a slider, a priority
+///     input): a darker, rounded well with a theme border. The panel is sized
+///     to its content, and its background is drawn behind that content using a
+///     draw-list channel split, so it can be painted once the size is known.
+/// </summary>
+/// <remarks>
+///     Panels cannot be nested: a channel split can't be started inside
+///     another one on the same draw list.
+/// </remarks>
 internal class InfoBox
 {
-    private static StyleModelV1 DalamudStyle => StyleModelV1.Get();
-    
-    public Vector4 Color { get; set; } = DalamudStyle.Colors[nameof(ImGuiCol.Border)];
-    
+    /// <summary>The border colour; the theme's border when not set.</summary>
+    public Vector4? Color { get; set; }
+
     public Action ContentsAction { get; set; } = null!;
     public Func<bool> ContentsFunc { get; set; } = null!;
-    public bool FuncRes { get; set; }
-    public float CurveRadius { get; set; } = 1f;
-    public float ContentsOffset { get; set; } = 0f;
-    public Vector2 Size { get; set; } = Vector2.Zero;
-    public float BorderThickness { get; set; } = 1f;
-    public int SegmentResolution { get; set; } = 10;
-    public Vector2 Offset { get; set; } = Vector2.Zero;
-    public string Label { get; set; } = " "; // Can't be a completely empty string, as it causes CTDs on API13. AIP-ing it, but leaving it in place if someone wants to build it out later
-    public bool AutoResize { get; set; } = true;
-    private static ImDrawListPtr DrawList => ImGui.GetWindowDrawList();
-    private uint ColorU32 => ImGui.GetColorU32(Color);
-    private Vector2 StartPosition { get; set; }
-    public bool HasMaxWidth { get; set; } = false;
-    public bool IsSubBox { get; set; } = false;
-    
-    public bool Debug { get; } = false;
+    public bool FuncRes { get; private set; }
+
+    /// <summary>Shrink the panel to its content's width instead of filling the row.</summary>
+    public bool HasMaxWidth { get; set; }
 
     public void Draw()
     {
-        StartPosition = ImGui.GetCursorScreenPos();
-        StartPosition += Offset;
+        var draw = ImGui.GetWindowDrawList();
+        var pad = Theme.Px(5f);
+        var start = ImGui.GetCursorScreenPos();
 
-        if (Debug)
+        draw.ChannelsSplit(2);
+        draw.ChannelsSetCurrent(1);
+
+        // Contents, inset by the padding
+        ImGui.SetCursorScreenPos(start + new Vector2(pad));
+        ImGui.PushTextWrapPos(0f);
+        using (ImRaii.Group())
         {
-            DrawList.AddCircleFilled(StartPosition, 2.0f, ImGui.GetColorU32(Colors.Purple));
-        }
-
-        DrawContents();
-
-        if (Size == Vector2.Zero)
-        {
-            Size = ImGui.GetContentRegionAvail() with { Y = ImGui.GetItemRectMax().Y - ImGui.GetItemRectMin().Y + (CurveRadius * 2.0f) };
-        }
-
-        if (AutoResize)
-        {
-            Size = Size with { Y = ImGui.GetItemRectMax().Y - ImGui.GetItemRectMin().Y + (CurveRadius * 2.0f) };
-        }
-
-        if (HasMaxWidth)
-        {
-            if ((ImGui.GetItemRectMax().X - ImGui.GetItemRectMin().X + 15f) < ImGui.GetWindowSize().X - 60f)
-                Size = Size with { X = ImGui.GetItemRectMax().X - ImGui.GetItemRectMin().X + 15f };
-        }
-
-        DrawCorners();
-
-        DrawBorders();
-    }
-
-    public void DrawCentered(float percentSize = 0.80f)
-    {
-        Vector2 region = ImGui.GetContentRegionAvail();
-        Vector2 currentPosition = ImGui.GetCursorPos();
-        Vector2 width = new(region.X * percentSize);
-        ImGui.SetCursorPos(currentPosition with { X = (region.X / 2.0f) - (width.X / 2.0f) });
-
-        Size = width;
-        Draw();
-    }
-
-    private void DrawContents()
-    {
-        Vector2 topLeftCurveCenter = new(StartPosition.X + CurveRadius + ContentsOffset, StartPosition.Y + CurveRadius + ContentsOffset);
-
-        ImGui.SetCursorScreenPos(topLeftCurveCenter);
-        ImGui.PushTextWrapPos(Size.X);
-
-        using (var group = ImRaii.Group())
-        {
-            ImGui.PushID(Label);
+            ImGui.PushID(" ");
             if (ContentsAction is not null)
                 ContentsAction();
             else if (ContentsFunc is not null)
                 FuncRes = ContentsFunc();
-            if (ContentsOffset > 0)
-                ImGuiHelpers.ScaledDummy(ContentsOffset);
             ImGui.PopID();
         }
-
         ImGui.PopTextWrapPos();
-    }
 
-    private void DrawCorners()
-    {
-        Vector2 topLeftCurveCenter = new(StartPosition.X + CurveRadius, StartPosition.Y + CurveRadius);
-        Vector2 topRightCurveCenter = new(StartPosition.X + Size.X - CurveRadius, StartPosition.Y + CurveRadius);
-        Vector2 bottomLeftCurveCenter = new(StartPosition.X + CurveRadius, StartPosition.Y + Size.Y - CurveRadius);
-        Vector2 bottomRightCurveCenter = new(StartPosition.X + Size.X - CurveRadius, StartPosition.Y + Size.Y - CurveRadius);
+        // The panel takes the contents' height, and the row's width (or the
+        // contents' width when asked to shrink)
+        var contentMin = ImGui.GetItemRectMin();
+        var contentMax = ImGui.GetItemRectMax();
+        var size = new Vector2(
+            ImGui.GetContentRegionAvail().X,
+            contentMax.Y - contentMin.Y + pad * 2f);
 
-        DrawList.PathArcTo(topLeftCurveCenter, CurveRadius, DegreesToRadians(180), DegreesToRadians(270), SegmentResolution);
-        DrawList.PathStroke(ColorU32, ImDrawFlags.None, BorderThickness);
-
-        DrawList.PathArcTo(topRightCurveCenter, CurveRadius, DegreesToRadians(360), DegreesToRadians(270), SegmentResolution);
-        DrawList.PathStroke(ColorU32, ImDrawFlags.None, BorderThickness);
-
-        DrawList.PathArcTo(bottomLeftCurveCenter, CurveRadius, DegreesToRadians(90), DegreesToRadians(180), SegmentResolution);
-        DrawList.PathStroke(ColorU32, ImDrawFlags.None, BorderThickness);
-
-        DrawList.PathArcTo(bottomRightCurveCenter, CurveRadius, DegreesToRadians(0), DegreesToRadians(90), SegmentResolution);
-        DrawList.PathStroke(ColorU32, ImDrawFlags.None, BorderThickness);
-
-        if (Debug)
+        if (HasMaxWidth)
         {
-            DrawList.AddCircleFilled(topLeftCurveCenter, 2.0f, ImGui.GetColorU32(Colors.Red));
-            DrawList.AddCircleFilled(topRightCurveCenter, 2.0f, ImGui.GetColorU32(Colors.Green));
-            DrawList.AddCircleFilled(bottomLeftCurveCenter, 2.0f, ImGui.GetColorU32(Colors.Blue));
-            DrawList.AddCircleFilled(bottomRightCurveCenter, 2.0f, ImGui.GetColorU32(Colors.Orange));
-        }
-    }
-
-    private void DrawBorders()
-    {
-        uint color = Debug ? ImGui.GetColorU32(Colors.Red) : ColorU32;
-
-        DrawList.AddLine(new Vector2(StartPosition.X - 0.5f, StartPosition.Y + CurveRadius - 0.5f), new Vector2(StartPosition.X - 0.5f, StartPosition.Y + Size.Y - CurveRadius + 0.5f), color, BorderThickness);
-        DrawList.AddLine(new Vector2(StartPosition.X + Size.X - 0.5f, StartPosition.Y + CurveRadius - 0.5f), new Vector2(StartPosition.X + Size.X - 0.5f, StartPosition.Y + Size.Y - CurveRadius + 0.5f), color, BorderThickness);
-        DrawList.AddLine(new Vector2(StartPosition.X + CurveRadius - 0.5f, StartPosition.Y + Size.Y - 0.5f), new Vector2(StartPosition.X + Size.X - CurveRadius + 0.5f, StartPosition.Y + Size.Y - 0.5f), color, BorderThickness);
-
-        //Vector2 textSize = ImGui.CalcTextSize(Label); // Label was never set up with anything, and a completely empty string is causing CTDs on API13 - will AIP, in case someone wants to actually use it later
-        Vector2 textSize = Vector2.Zero;
-        float textStartPadding;
-        float textEndPadding;
-        float textVerticalOffset;
-
-        if (textSize.X > 0)
-        {
-            textStartPadding = 7.0f * ImGuiHelpers.GlobalScale;
-            textEndPadding = 7.0f * ImGuiHelpers.GlobalScale;
-            textVerticalOffset = textSize.Y / 2.0f;
+            var wanted = contentMax.X - contentMin.X + pad * 3f;
+            if (wanted < ImGui.GetWindowSize().X - Theme.Px(60f))
+                size.X = wanted;
         }
 
-        else
-        {
-            textStartPadding = 0;
-            textEndPadding = 0;
-            textVerticalOffset = 0;
-        }
-
-        DrawList.AddText(new Vector2(StartPosition.X + CurveRadius + textStartPadding, StartPosition.Y - textVerticalOffset), ColorU32, Label);
-        DrawList.AddLine(new Vector2(StartPosition.X + CurveRadius + textStartPadding + textSize.X + textEndPadding, StartPosition.Y - 0.5f), new Vector2(StartPosition.X + Size.X - CurveRadius + 0.5f, StartPosition.Y - 0.5f), color, BorderThickness);
+        // Background and border go behind the contents
+        draw.ChannelsSetCurrent(0);
+        var rounding = Theme.Px(Theme.Radius.Sm);
+        draw.AddRectFilled(start, start + size, Theme.U32(Theme.Bg), rounding);
+        draw.AddRect(start, start + size, Theme.U32(Color ?? Theme.Border),
+            rounding, ImDrawFlags.None, 1f);
+        draw.ChannelsMerge();
     }
-
-    private static float DegreesToRadians(float degrees) => MathF.PI / 180 * degrees;
-}
-
-internal static class Colors
-{
-    public static Vector4 Purple = new(176 / 255.0f, 38 / 255.0f, 236 / 255.0f, 1.0f);
-    public static Vector4 Blue = new(37 / 255.0f, 168 / 255.0f, 1.0f, 1.0f);
-    public static Vector4 ForestGreen = new(0.133f, 0.545f, 0.1333f, 1.0f);
-    public static Vector4 White = new(1.0f, 1.0f, 1.0f, 1.0f);
-    public static Vector4 Red = new(1.0f, 0.0f, 0.0f, 1.0f);
-    public static Vector4 Green = new(0.0f, 1.0f, 0.0f, 1.0f);
-    public static Vector4 Black = new(0.0f, 0.0f, 0.0f, 1.0f);
-    public static Vector4 HealerGreen = new(33 / 255f, 193 / 255f, 0, 1.0f);
-    public static Vector4 DPSRed = new(210 / 255f, 42 / 255f, 43 / 255f, 1.0f);
-    public static Vector4 SoftRed = new(0.8f, 0.2f, 0.2f, 1.0f);
-    public static Vector4 Grey = new(0.4f, 0.4f, 0.4f, 1.0f);
-    public static Vector4 Orange = new(1.0f, 165.0f / 255.0f, 0.0f, 1.0f);
-    public static Vector4 SoftGreen = new(0.2f, 0.8f, 0.2f, 1.0f);
 }

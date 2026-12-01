@@ -187,4 +187,34 @@
   <data name="Label_searchLabelText" xml:space="preserve">
     <value>搜索：</value>
   </data>
+  <data name="Hover_BurstToggle" xml:space="preserve">
+    <value>将此选项加入或移出使用 `/wrath burst custom` 切换的选项列表</value>
+  </data>
+  <data name="IncludedBurst" xml:space="preserve">
+    <value>此选项目前包含在爆发切换中。</value>
+  </data>
+  <data name="ExcludedBurst" xml:space="preserve">
+    <value>此选项目前*不*包含在爆发切换中。</value>
+  </data>
+  <data name="Filter_All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Filter_Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Label_Jobs" xml:space="preserve">
+    <value>职业</value>
+  </data>
+  <data name="Label_LimitedJobsAndMisc" xml:space="preserve">
+    <value>特职与其他</value>
+  </data>
+  <data name="Label_Current" xml:space="preserve">
+    <value>当前</value>
+  </data>
+  <data name="Info_InvalidKeyword" xml:space="preserve">
+    <value>请确认关键词是否有效。</value>
+  </data>
+  <data name="Label_EnabledCount" xml:space="preserve">
+    <value>已启用 {0} 项</value>
+  </data>
 </root>

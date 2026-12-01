@@ -32,9 +32,6 @@ internal sealed class MOActionIPC(
         try
         {
             var actions = _retargetedActions();
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{PluginName}] Has `RetargetedActions`: " +
-                (actions.Length > 0));
             return actions;
         }
         catch (Exception e)

@@ -40,7 +40,6 @@ namespace WrathCombo.Services.IPC_Subscriber
             LastPing = j.Value<int>("LastRTT");
             AveragePing = j.Value<int>("AverageRTT");
 
-            Svc.Log.Verbose($"[PingPluginIPC] Last Ping: {LastPing}, Average Ping: {AveragePing}");
         }
 
         public static void Dispose()

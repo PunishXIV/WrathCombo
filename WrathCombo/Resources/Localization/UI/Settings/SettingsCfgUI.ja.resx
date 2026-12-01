@@ -468,18 +468,6 @@ Redirect や Reaction に近い挙動です。
   <data name="ShortDTRText_recommendedValue" xml:space="preserve">
     <value>任意</value>
   </data>
-  <data name="ShowBorderAroundOptionsWithChildren_defaultValue" xml:space="preserve">
-    <value>オン</value>
-  </data>
-  <data name="ShowBorderAroundOptionsWithChildren_helpMark" xml:space="preserve">
-    <value>子機能や子オプションを持つコンボ・機能の周囲に枠を表示します。</value>
-  </data>
-  <data name="ShowBorderAroundOptionsWithChildren_Name" xml:space="preserve">
-    <value>オプション付き項目に枠を表示</value>
-  </data>
-  <data name="ShowBorderAroundOptionsWithChildren_recommendedValue" xml:space="preserve">
-    <value>任意</value>
-  </data>
   <data name="ShowOpenerDtr_defaultValue" xml:space="preserve">
     <value>オフ</value>
   </data>
@@ -729,5 +717,105 @@ Redirect や Reaction に近い挙動です。
   </data>
   <data name="AoEDamageToast_defaultValue" xml:space="preserve">
     <value>オフ</value>
+  </data>
+  <data name="HighContrast_defaultValue" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="HighContrast_helpMark" xml:space="preserve">
+    <value>文字・枠線・入力欄をより明るく表示し、暗い背景の上でも見やすくします。</value>
+  </data>
+  <data name="HighContrast_Name" xml:space="preserve">
+    <value>ハイコントラスト</value>
+  </data>
+  <data name="HighContrast_recommendedValue" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="ReduceMotion_defaultValue" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="ReduceMotion_helpMark" xml:space="preserve">
+    <value>ウィンドウのアニメーション（ページのフェードやスライド、ホバー時の浮き上がり、メニューのマーカー移動、トグルスイッチの動き）を無効にします。ホバーや選択時の色の変化は、アニメーションなしで即座に切り替わります。</value>
+  </data>
+  <data name="ReduceMotion_Name" xml:space="preserve">
+    <value>動きを減らす</value>
+  </data>
+  <data name="ReduceMotion_recommendedValue" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="LargerControls_defaultValue" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="LargerControls_helpMark" xml:space="preserve">
+    <value>ボタン、トグル、タブなどのコントロールを大きくして余白を広げ、見やすく操作しやすくします。</value>
+  </data>
+  <data name="LargerControls_Name" xml:space="preserve">
+    <value>コントロールを大きくする</value>
+  </data>
+  <data name="LargerControls_recommendedValue" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="UIAccentColor_defaultValue" xml:space="preserve">
+    <value>コーラル（プラグインアイコンの色）</value>
+  </data>
+  <data name="UIAccentColor_helpMark" xml:space="preserve">
+    <value>ハイライト、選択中の項目、グラデーションなど、ウィンドウ全体の強調に使う色です。グラデーションの両端はこの色から自動で決まります。</value>
+  </data>
+  <data name="UIAccentColor_Name" xml:space="preserve">
+    <value>アクセントカラー</value>
+  </data>
+  <data name="UIAccentColor_recommendedValue" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="PaletteShortcut_Name" xml:space="preserve">
+    <value>クイックジャンプ検索のショートカット</value>
+  </data>
+  <data name="PaletteShortcut_helpMark" xml:space="preserve">
+    <value>このウィンドウにフォーカスがあるか、マウスが上にあるときに、クイックジャンプ検索（コマンドパレット）を開くキーの組み合わせです。ボタンをクリックしてから、新しい組み合わせを押してください。Escでキャンセルします。CtrlまたはAltを含まない場合、テキスト入力中は無効になります。クリアするとショートカットは無効になります。/wrath search でも検索を開けるので、マクロでキーに割り当てることができます。</value>
+  </data>
+  <data name="PaletteShortcut_recommendedValue" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="PaletteShortcut_defaultValue" xml:space="preserve">
+    <value>Ctrl+K</value>
+  </data>
+  <data name="UseExperimentalHP_Name" xml:space="preserve">
+    <value>実験的な HP 判定機能</value>
+  </data>
+  <data name="UseExperimentalHP_helpMark" xml:space="preserve">
+    <value>現在の HP を評価する新しい方法です。事前に取得した値を使い、ゲーム内に正しく反映される前に内部で HP の値を更新します。
+
+そのため、ダメージや回復の値はゲーム内の表示よりかなり早く生成され、予想より早く物事が起こるように見えることがあります。たとえば、スライドキャストの受付に入った時点で、その魔法の値はすでに分かっています。
+
+二重に回復を詠唱してしまう回数を減らせるため、自動ローテーションを使うヒーラーに特におすすめです。DPS の場合は、対象が正式に倒れたと認識されるのを待たず、とどめの一撃が出た瞬間に自動ローテーションが対象を切り替えます。
+
+現在は、機能と自動ローテーションの HP% 判定に使われています。</value>
+  </data>
+  <data name="UseExperimentalHP_recommendedValue" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="UseExperimentalHP_defaultValue" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="UseExperimentalHP_warningMark" xml:space="preserve">
+    <value>非常に実験的な機能で、望ましくない動作をすることがあります。注意して使い、問題があれば報告してください。</value>
+  </data>
+  <data name="PenaltyPause_Name" xml:space="preserve">
+    <value>ペナルティ時のロック時間</value>
+  </data>
+  <data name="PenaltyPause_defaultValue" xml:space="preserve">
+    <value>1.5</value>
+  </data>
+  <data name="PenaltyPause_unitLabel" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="PenaltyPause_helpMark" xml:space="preserve">
+    <value>アクションを使うとペナルティを受けるギミック（ヒートアップ、加速度爆弾、視線攻撃など）が検知され、解決までの残り時間がこの値以下になると、ホットバーのコンボをロックします。
+
+ギミックによってはこの値を上書きすることがあります。
+
+0 にすると無効になります。</value>
+  </data>
+  <data name="PenaltyPause_recommendedValue" xml:space="preserve">
+    <value>サーバーとの通信遅延が大きいほど長くする</value>
   </data>
 </root>

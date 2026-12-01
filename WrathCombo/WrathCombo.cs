@@ -216,6 +216,7 @@ public sealed partial class WrathCombo : IDalamudPlugin
 
         ConfigWindow = new ConfigWindow();
         Settings.SanitiseSettings();
+        Window.Tutorial.OnPluginLoaded();
         _majorChangesWindow = new MajorChangesWindow();
         TargetHelper = new();
         ws = new();
@@ -496,6 +497,7 @@ public sealed partial class WrathCombo : IDalamudPlugin
     {
         ActionRetargeting.Dispose();
         ConfigWindow.Dispose();
+        Window.AccentLogo.Dispose();
         Debug.Dispose();
 
         // Try to force a config save if there are some pending

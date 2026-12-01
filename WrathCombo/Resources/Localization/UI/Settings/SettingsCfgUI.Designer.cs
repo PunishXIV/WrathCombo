@@ -481,6 +481,42 @@ namespace WrathCombo.Resources.Localization.UI.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Off.
+        /// </summary>
+        internal static string HighContrast_defaultValue {
+            get {
+                return ResourceManager.GetString("HighContrast_defaultValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Makes text, borders and input boxes brighter so they stand out more against the dark background..
+        /// </summary>
+        internal static string HighContrast_helpMark {
+            get {
+                return ResourceManager.GetString("HighContrast_helpMark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to High Contrast.
+        /// </summary>
+        internal static string HighContrast_Name {
+            get {
+                return ResourceManager.GetString("HighContrast_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preference.
+        /// </summary>
+        internal static string HighContrast_recommendedValue {
+            get {
+                return ResourceManager.GetString("HighContrast_recommendedValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 0.
         /// </summary>
         internal static string InterruptDelay_defaultValue {
@@ -523,6 +559,42 @@ namespace WrathCombo.Resources.Localization.UI.Settings {
         internal static string InterruptDelay_unitLabel {
             get {
                 return ResourceManager.GetString("InterruptDelay_unitLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Off.
+        /// </summary>
+        internal static string LargerControls_defaultValue {
+            get {
+                return ResourceManager.GetString("LargerControls_defaultValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Makes buttons, toggles, tabs and other controls bigger and gives them more space, so they are easier to see and click..
+        /// </summary>
+        internal static string LargerControls_helpMark {
+            get {
+                return ResourceManager.GetString("LargerControls_helpMark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Larger Controls.
+        /// </summary>
+        internal static string LargerControls_Name {
+            get {
+                return ResourceManager.GetString("LargerControls_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preference.
+        /// </summary>
+        internal static string LargerControls_recommendedValue {
+            get {
+                return ResourceManager.GetString("LargerControls_recommendedValue", resourceCulture);
             }
         }
         
@@ -943,6 +1015,42 @@ namespace WrathCombo.Resources.Localization.UI.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ctrl+K.
+        /// </summary>
+        internal static string PaletteShortcut_defaultValue {
+            get {
+                return ResourceManager.GetString("PaletteShortcut_defaultValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The key combination that opens the quick-jump search (the command palette) while this window is focused or under the mouse. Click the button, then press the new combination; Esc cancels. Without Ctrl or Alt, the shortcut is ignored while typing in a text field. Clear it to turn the shortcut off; /wrath search still opens the search, for binding to a key with a macro..
+        /// </summary>
+        internal static string PaletteShortcut_helpMark {
+            get {
+                return ResourceManager.GetString("PaletteShortcut_helpMark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quick-Jump Search Shortcut.
+        /// </summary>
+        internal static string PaletteShortcut_Name {
+            get {
+                return ResourceManager.GetString("PaletteShortcut_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preference.
+        /// </summary>
+        internal static string PaletteShortcut_recommendedValue {
+            get {
+                return ResourceManager.GetString("PaletteShortcut_recommendedValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 1.5.
         /// </summary>
         internal static string PenaltyPause_defaultValue {
@@ -1138,6 +1246,42 @@ namespace WrathCombo.Resources.Localization.UI.Settings {
         /// <summary>
         ///   Looks up a localized string similar to Off.
         /// </summary>
+        internal static string ReduceMotion_defaultValue {
+            get {
+                return ResourceManager.GetString("ReduceMotion_defaultValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turns off the window&apos;s animations: page fades and slides, hover lifts, the sliding menu marker and the toggle switch animation. Colours still change when you hover or select something, just instantly..
+        /// </summary>
+        internal static string ReduceMotion_helpMark {
+            get {
+                return ResourceManager.GetString("ReduceMotion_helpMark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reduce Motion.
+        /// </summary>
+        internal static string ReduceMotion_Name {
+            get {
+                return ResourceManager.GetString("ReduceMotion_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preference.
+        /// </summary>
+        internal static string ReduceMotion_recommendedValue {
+            get {
+                return ResourceManager.GetString("ReduceMotion_recommendedValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Off.
+        /// </summary>
         internal static string RetargetHealingActionsToStack_defaultValue {
             get {
                 return ResourceManager.GetString("RetargetHealingActionsToStack_defaultValue", resourceCulture);
@@ -1219,42 +1363,6 @@ namespace WrathCombo.Resources.Localization.UI.Settings {
         internal static string ShortDTRText_recommendedValue {
             get {
                 return ResourceManager.GetString("ShortDTRText_recommendedValue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to On.
-        /// </summary>
-        internal static string ShowBorderAroundOptionsWithChildren_defaultValue {
-            get {
-                return ResourceManager.GetString("ShowBorderAroundOptionsWithChildren_defaultValue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Will draw a border around Combos and Features that have Features and Options of their own..
-        /// </summary>
-        internal static string ShowBorderAroundOptionsWithChildren_helpMark {
-            get {
-                return ResourceManager.GetString("ShowBorderAroundOptionsWithChildren_helpMark", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Show Borders around Combos and Features with Options.
-        /// </summary>
-        internal static string ShowBorderAroundOptionsWithChildren_Name {
-            get {
-                return ResourceManager.GetString("ShowBorderAroundOptionsWithChildren_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Preference.
-        /// </summary>
-        internal static string ShowBorderAroundOptionsWithChildren_recommendedValue {
-            get {
-                return ResourceManager.GetString("ShowBorderAroundOptionsWithChildren_recommendedValue", resourceCulture);
             }
         }
         
@@ -1585,6 +1693,42 @@ namespace WrathCombo.Resources.Localization.UI.Settings {
         internal static string TroubleshootingOptions_Category {
             get {
                 return ResourceManager.GetString("TroubleshootingOptions_Category", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coral (the plugin icon&apos;s colour).
+        /// </summary>
+        internal static string UIAccentColor_defaultValue {
+            get {
+                return ResourceManager.GetString("UIAccentColor_defaultValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The colour used for highlights, selected items and the gradient accents across the window. The two ends of the gradient are worked out from this colour..
+        /// </summary>
+        internal static string UIAccentColor_helpMark {
+            get {
+                return ResourceManager.GetString("UIAccentColor_helpMark", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Accent Colour.
+        /// </summary>
+        internal static string UIAccentColor_Name {
+            get {
+                return ResourceManager.GetString("UIAccentColor_Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preference.
+        /// </summary>
+        internal static string UIAccentColor_recommendedValue {
+            get {
+                return ResourceManager.GetString("UIAccentColor_recommendedValue", resourceCulture);
             }
         }
         

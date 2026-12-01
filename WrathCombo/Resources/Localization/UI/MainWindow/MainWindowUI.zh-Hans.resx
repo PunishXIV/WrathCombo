@@ -200,4 +200,403 @@
   <data name="Button_About" xml:space="preserve">
     <value>关于</value>
   </data>
+  <data name="Button_Tutorials" xml:space="preserve">
+    <value>教程</value>
+  </data>
+  <data name="Tutorials_Intro" xml:space="preserve">
+    <value>Wrath Combo 的引导教程。选择一个即可开始，随时可以退出。</value>
+  </data>
+  <data name="Tutorials_GettingStarted_Title" xml:space="preserve">
+    <value>入门</value>
+  </data>
+  <data name="Tutorials_GettingStarted_Description" xml:space="preserve">
+    <value>简易模式与高级模式，以及如何把连击放到热键栏上。</value>
+  </data>
+  <data name="Description_CustomActionsRotationButtons" xml:space="preserve">
+    <value>代替简易和高级模式连击的按钮</value>
+  </data>
+  <data name="Description_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>控制插件的按钮</value>
+  </data>
+  <data name="Button_CustomActions" xml:space="preserve">
+    <value>自定义技能</value>
+  </data>
+  <data name="Label_CustomActionsRotationButtons" xml:space="preserve">
+    <value>循环按钮</value>
+  </data>
+  <data name="Label_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>实用按钮</value>
+  </data>
+  <data name="Info_CustomActionsIntro" xml:space="preserve">
+    <value>此部分提供了一系列专门的“自定义技能”，可用来代替被连击替换的基础技能，或代替特定的宏。</value>
+  </data>
+  <data name="Info_CustomActionsRotationButtons" xml:space="preserve">
+    <value>有了这些按钮，所有标记为简易或高级的功能都不再需要替换技能。启用你想用自定义技能的连击类型，然后把图标拖到热键栏上。
+
+这样原本的技能就可以手动使用了，例如在空闲阶段只想打 1-2-3 连击时，或者让治疗职业随时都能使用基础治疗技能。</value>
+  </data>
+  <data name="Info_CustomActionsUtilityButtons" xml:space="preserve">
+    <value>这些按钮用于以某种方式控制插件。只需把图标拖到热键栏上即可使用。</value>
+  </data>
+  <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
+    <value>不要用职业技能覆盖图标（需要再次把技能拖到热键栏上才会生效）</value>
+  </data>
+  <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
+    <value>这会隐藏自定义技能上所有连击输出的技能，只显示这些图标。如果你想在热键栏上看到连击实际输出的技能，则不建议启用，只有在你确实需要时才使用。</value>
+  </data>
+  <data name="Palette_Hint" xml:space="preserve">
+    <value>跳转到标签页、职业、设置或功能……</value>
+  </data>
+  <data name="Palette_Tab" xml:space="preserve">
+    <value>标签页</value>
+  </data>
+  <data name="Palette_Job" xml:space="preserve">
+    <value>职业</value>
+  </data>
+  <data name="Palette_Feature" xml:space="preserve">
+    <value>功能</value>
+  </data>
+  <data name="Ipc_Controlled" xml:space="preserve">
+    <value>受控</value>
+  </data>
+  <data name="Ipc_ControlledBy" xml:space="preserve">
+    <value>受 {0} 控制</value>
+  </data>
+  <data name="Ipc_IndicatorTooltip" xml:space="preserve">
+    <value>{0} 正通过 IPC 控制此项，因此无法在这里修改。
+点击 X 可收回控制权。</value>
+  </data>
+  <data name="Ipc_IndicatorTooltipOpenJob" xml:space="preserve">
+    <value>{0} 正通过 IPC 控制此职业。
+打开该职业即可收回控制权。</value>
+  </data>
+  <data name="Ipc_RevokeTooltip" xml:space="preserve">
+    <value>收回 {0} 的控制权</value>
+  </data>
+  <data name="Ipc_OptionTooltip" xml:space="preserve">
+    <value>受 {0} 控制，因此无法在这里修改。
+请用此职业、功能或自动循环上“受控”标记中的 X 收回控制权。</value>
+  </data>
+  <data name="Palette_Help" xml:space="preserve">
+    <value>帮助</value>
+  </data>
+  <data name="Tutorial_TakeTour" xml:space="preserve">
+    <value>开始基础教程</value>
+  </data>
+  <data name="Tutorial_NotNow" xml:space="preserve">
+    <value>以后再说</value>
+  </data>
+  <data name="Tutorial_NeverAsk" xml:space="preserve">
+    <value>不再询问</value>
+  </data>
+  <data name="Tutorial_Skip" xml:space="preserve">
+    <value>结束教程</value>
+  </data>
+  <data name="Tutorial_Back" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="Tutorial_Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="Tutorial_Finish" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Tutorial_StepOf" xml:space="preserve">
+    <value>{0} / {1}</value>
+  </data>
+  <data name="Tutorial_Offer_Title" xml:space="preserve">
+    <value>欢迎使用 Wrath Combo</value>
+  </data>
+  <data name="Tutorial_Offer_Body" xml:space="preserve">
+    <value>第一次使用？简短的导览会告诉你插件如何运作，以及如何设置你的第一个一键循环。只需要一分钟。</value>
+  </data>
+  <data name="Tutorial_Welcome_Title" xml:space="preserve">
+    <value>Wrath Combo 如何运作</value>
+  </data>
+  <data name="Tutorial_Welcome_Body" xml:space="preserve">
+    <value>Wrath Combo 把许多技能浓缩到一个按钮上。
+
+启用某个功能后，热键栏上的一个技能会变成你的职业接下来应该使用的技能：连击步骤、冷却技能、增益效果等等。你一直按同一个按钮，插件每次都会选出正确的技能。</value>
+  </data>
+  <data name="Tutorial_Simple_Title" xml:space="preserve">
+    <value>简易模式</value>
+  </data>
+  <data name="Tutorial_Simple_Body" xml:space="preserve">
+    <value>这是{0}的简易模式：一键循环，单体一个、群体一个。启用其中一个，它就会用一个按钮处理这部分循环。{0}只是示例：每个职业都有自己的简易模式，所以无论你玩哪个职业，都能用上快速设置好的一键循环。</value>
+  </data>
+  <data name="Tutorial_Advanced_Title" xml:space="preserve">
+    <value>高级模式</value>
+  </data>
+  <data name="Tutorial_Advanced_Body" xml:space="preserve">
+    <value>高级模式同样是一键循环，同样是单体一个、群体一个。唯一的区别在于自定义：它们提供选项，让你精确选择使用哪些技能以及何时使用。</value>
+  </data>
+  <data name="Tutorial_Drag_Title" xml:space="preserve">
+    <value>放到热键栏上</value>
+  </data>
+  <data name="Tutorial_Drag_Body" xml:space="preserve">
+    <value>这是该功能替换的技能。把图标直接从这个窗口拖到热键栏上，然后在战斗中按下这个按钮即可使用循环。</value>
+  </data>
+  <data name="Tutorial_Finish_Title" xml:space="preserve">
+    <value>一切就绪</value>
+  </data>
+  <data name="Tutorial_Finish_Body" xml:space="preserve">
+    <value>基础内容就是这些。你可以随时通过 /wrath tutorial 或“{0}”标签页再次进行这个导览。</value>
+  </data>
+  <data name="Tutorial_Healing_Title" xml:space="preserve">
+    <value>一键治疗</value>
+  </data>
+  <data name="Tutorial_Healing_Body" xml:space="preserve">
+    <value>作为治疗职业，你还有一键治疗：单体治疗一个、群体治疗一个。和输出循环一样，它们也有简易和高级两个版本。</value>
+  </data>
+  <data name="Tutorials_AutoRotation_Title" xml:space="preserve">
+    <value>自动循环</value>
+  </data>
+  <data name="Tutorials_AutoRotation_Description" xml:space="preserve">
+    <value>让 Wrath 替你打循环，并设定它的行为方式。</value>
+  </data>
+  <data name="Tutorial_Auto_Feature_Title" xml:space="preserve">
+    <value>把功能加入自动循环</value>
+  </data>
+  <data name="Tutorial_Auto_Feature_Body" xml:space="preserve">
+    <value>自动循环会自动使用你的功能中的技能，你无需亲自按下它们的按钮。
+
+先启用功能本身（这里是{0}的“简易模式”），然后打开卡片顶部的“Auto-Mode”开关。
+
+自动循环只会使用开启了“Auto-Mode”的功能，而每个职业的一键循环都有这个开关。</value>
+  </data>
+  <data name="Tutorial_Auto_Enable_Title" xml:space="preserve">
+    <value>开启自动循环</value>
+  </data>
+  <data name="Tutorial_Auto_Enable_Body" xml:space="preserve">
+    <value>接下来，在这里用“{0}”开启自动循环本身。
+
+不必每次都回到这个标签页：你也可以用 /wrath auto 指令、“{1}”标签页里的自动循环按钮，或左键点击服务器信息栏中的 Wrath Combo 来切换它。</value>
+  </data>
+  <data name="Tutorial_Auto_Combat_Title" xml:space="preserve">
+    <value>战斗设置</value>
+  </data>
+  <data name="Tutorial_Auto_Combat_Body" xml:space="preserve">
+    <value>现在来设定自动循环的行为方式，先从“{0}”开始。
+
+“{1}”会让它等到你已经进入战斗后才行动。如果你在组队，而且不该由你开怪，请保持开启，以免意外拉到敌人。
+
+开启时，下方的选项可以让它在战斗外照样行动：“{2}”、“{3}”和“{4}”。你还可以设置“{5}”。</value>
+  </data>
+  <data name="Tutorial_Auto_Damage_Title" xml:space="preserve">
+    <value>输出设置</value>
+  </data>
+  <data name="Tutorial_Auto_Damage_Body" xml:space="preserve">
+    <value>“{0}”决定自动循环攻击什么，其中最重要的是“{1}”。
+
+“Manual”把选目标交给你：只攻击你选中的目标。其他模式会替你选择目标，例如当前体力最低的敌人（“Lowest Current”）、最近的敌人（“Nearest”）或坦克的目标（“Tank Target”）。把鼠标悬停在 (?) 上可查看所有模式。
+
+在“Manual”下还会出现两个选项：“{2}”让范围攻击选择能命中最多敌人的目标（其他模式总是这样做），“{3}”会等你先选好目标。</value>
+  </data>
+  <data name="Tutorial_Auto_Healing_Title" xml:space="preserve">
+    <value>治疗设置</value>
+  </data>
+  <data name="Tutorial_Auto_Healing_Body" xml:space="preserve">
+    <value>只要你玩治疗职业，“{0}”就会生效，所以即使现在不是治疗职业也值得设置好。治疗职业在没人需要治疗时也会使用“{1}”。
+
+“{2}”决定治疗谁：“Manual”只治疗你选中的队友，如果对方不需要治疗就改为攻击。“Highest Current”和“Lowest Current”会选择 HP% 最高或最低的队友。</value>
+  </data>
+  <data name="Tutorial_Auto_Queue_Title" xml:space="preserve">
+    <value>预输入窗口</value>
+  </data>
+  <data name="Tutorial_Auto_Queue_Body" xml:space="preserve">
+    <value>“{0}”决定自动循环在公共冷却结束前多久预输入下一个战技或魔法。
+
+它的存在是为了让你可以自己插手：在自动循环预输入它的技能之前使用一个技能，打出的就会是你的技能。
+
+窗口越小，你插手的时间越多；窗口越大，自动循环越早预输入它的技能。</value>
+  </data>
+  <data name="Tutorial_Auto_Pauses_Title" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="Tutorial_Auto_Pauses_Body" xml:space="preserve">
+    <value>这些选项会在行动弊大于利时让自动循环停下。
+
+“{0}”会在你身上有{1}或{2}这类一行动就受罚的减益时，取消目标并停止使用技能。
+
+“{3}”会在没有目标时不使用任何技能，从而避免在无敌可打时使用{4}的“{5}”之类的自用技能。</value>
+  </data>
+  <data name="Tutorial_Auto_DamageRange_Title" xml:space="preserve">
+    <value>范围攻击与距离</value>
+  </data>
+  <data name="Tutorial_Auto_DamageRange_Body" xml:space="preserve">
+    <value>“{0}”决定范围内需要有多少敌人才会使用范围攻击，适用于所有职能；设为 0 则不使用范围攻击。
+
+“{1}”限制自动选目标模式搜索敌人的距离，“{2}”会在 Boss 战中取消这个限制。</value>
+  </data>
+  <data name="Tutorial_Auto_DamagePriority_Title" xml:space="preserve">
+    <value>目标优先级</value>
+  </data>
+  <data name="Tutorial_Auto_DamagePriority_Body" xml:space="preserve">
+    <value>这些选项决定先打哪些敌人：“{0}”、“{1}”，以及按照宝物地图敌人头上的编号顺序击杀的“{2}”。
+
+“{3}”先打还没进入战斗的敌人，而“{4}”从不主动与新的敌人开战。这两项同一时间只能开启一个。</value>
+  </data>
+  <data name="Tutorial_Auto_DamageIgnored_Title" xml:space="preserve">
+    <value>固定目标与忽略的 NPC</value>
+  </data>
+  <data name="Tutorial_Auto_DamageIgnored_Body" xml:space="preserve">
+    <value>自动循环攻击时不需要切换你的目标，但开启“{0}”后，它会选中正在攻击的目标，方便你看到它在做什么。
+
+“{1}”永远不会被自动选目标模式选中，不过在“Manual”下你仍可以自己攻击它们。选中敌人后使用 /wrath ignore 即可添加，或在这里选中一个并点击“{2}”来移除。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingThresholds_Title" xml:space="preserve">
+    <value>何时治疗</value>
+  </data>
+  <data name="Tutorial_Auto_HealingThresholds_Body" xml:space="preserve">
+    <value>HP% 阈值决定某人的体力要降到多低才会使用治疗：“{0}”、给已经有{1}、{2}或{3}的目标用的更低阈值，以及“{4}”。
+
+“{5}”会把护盾算作体力。“{6}”决定需要有多少队友需要治疗才会使用群体治疗（设为 0 则不使用群体治疗）。
+
+“{7}”会在治疗前稍作停顿；1 到 2 秒看起来就像自然的反应。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingRaise_Title" xml:space="preserve">
+    <value>复活</value>
+  </data>
+  <data name="Tutorial_Auto_HealingRaise_Body" xml:space="preserve">
+    <value>“{0}”会复活倒下的队友。
+
+开启后会出现更多选项：“{1}”；避免读条复活的“{2}”；让召唤师和赤魔法师也能复活的“{3}”；以及限制这两个职业只复活治疗和其他能复活的职业的“{4}”。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingExtras_Title" xml:space="preserve">
+    <value>其他治疗选项</value>
+  </data>
+  <data name="Tutorial_Auto_HealingExtras_Body" xml:space="preserve">
+    <value>“{0}”会在完成必要的治疗后，驱散可以驱散的减益效果。
+
+{1}可以用“{2}”把心关自动转移给正被敌人攻击的人，或只转移给坦克。
+
+你还可以用“{3}”在开怪前提前施加（即使开启了“{4}”也有效），并用“{5}”在治疗职业任务等场合治疗 NPC。</value>
+  </data>
+  <data name="Tutorial_Auto_HealingMitigation_Title" xml:space="preserve">
+    <value>全屏伤害与死刑</value>
+  </data>
+  <data name="Tutorial_Auto_HealingMitigation_Body" xml:space="preserve">
+    <value>“{0}”会让治疗时选中被治疗的人，和输出选项对攻击的作用一样。
+
+“{1}”会在全队伤害到来前使用最多三个技能来减伤或把大家的体力补满，“{2}”会在死刑前使用一个技能来保护其目标。</value>
+  </data>
+  <data name="Tutorial_Auto_Finish_Title" xml:space="preserve">
+    <value>教程到此结束</value>
+  </data>
+  <data name="Tutorial_Auto_Finish_Body" xml:space="preserve">
+    <value>现在你已经知道如何把功能加入自动循环、开启它，并设置它的行为方式。
+
+你可以随时回到“{0}”标签页修改这些设置，也可以在“{1}”标签页再次学习这个教程。</value>
+  </data>
+  <data name="Tutorial_KeysHint" xml:space="preserve">
+    <value>用左右方向键或空格键切换步骤，按 Esc 结束教程。</value>
+  </data>
+  <data name="Tutorials_CustomActions_Title" xml:space="preserve">
+    <value>自定义技能</value>
+  </data>
+  <data name="Tutorials_CustomActions_Description" xml:space="preserve">
+    <value>一套适用于所有职业连击的按钮，以及控制插件的按钮。</value>
+  </data>
+  <data name="Tutorial_CA_Intro_Title" xml:space="preserve">
+    <value>自定义技能</value>
+  </data>
+  <data name="Tutorial_CA_Intro_Body" xml:space="preserve">
+    <value>自定义技能是 Wrath Combo 提供的特殊按钮，可以像其他技能一样放到热键栏上。
+
+共有两种：代替简易和高级模式连击的“{0}”，以及控制插件本身的“{1}”。</value>
+  </data>
+  <data name="Tutorial_CA_Rotation_Title" xml:space="preserve">
+    <value>循环按钮</value>
+  </data>
+  <data name="Tutorial_CA_Rotation_Body" xml:space="preserve">
+    <value>每种连击类型都有一个循环按钮：“Single Target DPS”、“AoE DPS”、“Single Target Heals”和“AoE Heals”。
+
+开启后，它会在所有职业上代替该类型连击所替换的全部按钮。你不必为每个职业的连击寻找对应的技能，只需把这一个按钮放到热键栏上。
+
+这样职业本身的技能也可以手动使用了，例如在空闲阶段打普通的 1-2-3 连击，或让治疗职业使用基础治疗。要把循环按钮放到热键栏上，就像从游戏的“{0}”窗口拖动技能一样，把它的图标直接从这个窗口拖到热键栏的格子里。</value>
+  </data>
+  <data name="Tutorial_CA_DemoOn_Title" xml:space="preserve">
+    <value>试一试</value>
+  </data>
+  <data name="Tutorial_CA_DemoOn_Body" xml:space="preserve">
+    <value>为了演示它的作用，我们暂时开启了“Single Target DPS”。教程结束前会把它关掉。</value>
+  </data>
+  <data name="Tutorial_CA_DemoReplaced_Title" xml:space="preserve">
+    <value>功能现在使用自定义技能</value>
+  </data>
+  <data name="Tutorial_CA_DemoReplaced_Body" xml:space="preserve">
+    <value>这是{0}的单体“简易模式”。“{1}”旁边的图标已经从职业本身的技能变成了“Single Target DPS”自定义技能。
+
+现在，这个功能以及所有职业的其他单体输出连击，都只需把这个按钮放到热键栏上。</value>
+  </data>
+  <data name="Tutorial_CA_DemoOff_Title" xml:space="preserve">
+    <value>关闭它</value>
+  </data>
+  <data name="Tutorial_CA_DemoOff_Body" xml:space="preserve">
+    <value>我们刚刚把“Single Target DPS”关掉了。</value>
+  </data>
+  <data name="Tutorial_CA_DemoRestored_Title" xml:space="preserve">
+    <value>回到游戏技能</value>
+  </data>
+  <data name="Tutorial_CA_DemoRestored_Body" xml:space="preserve">
+    <value>关闭后，该功能会重新替换职业本身的普通技能，所以这时你应该把那些技能放到热键栏上。</value>
+  </data>
+  <data name="Tutorial_CA_Icons_Title" xml:space="preserve">
+    <value>显示下一个技能</value>
+  </data>
+  <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
+    <value>热键栏上的循环按钮通常会像其他连击按钮一样，显示连击接下来要使用的技能图标。
+
+“{0}”会改为一直显示自定义技能本身的图标。大多数人会想保持关闭，以便看到接下来是什么。修改后需要把按钮再次拖到热键栏上才会生效。</value>
+  </data>
+  <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
+    <value>实用按钮</value>
+  </data>
+  <data name="Tutorial_CA_Utility_Body" xml:space="preserve">
+    <value>实用按钮用来控制插件本身，例如开启、关闭或切换自动循环。
+
+和循环按钮不同，这里没有需要开启的东西：直接就能用。就像从游戏的“{0}”窗口拖动技能一样，把它的图标直接从这个窗口拖到热键栏上，然后像其他技能一样按下即可。</value>
+  </data>
+  <data name="Tutorial_CA_Finish_Title" xml:space="preserve">
+    <value>教程到此结束</value>
+  </data>
+  <data name="Tutorial_CA_Finish_Body" xml:space="preserve">
+    <value>现在你已经知道循环按钮如何让所有职业的连击都使用同样的按钮，以及如何把实用按钮放到热键栏上。
+
+你可以在“{0}”标签页再次学习这个教程。</value>
+  </data>
+  <data name="Tutorial_CA_AlreadyOn_Title" xml:space="preserve">
+    <value>功能正在使用自定义技能</value>
+  </data>
+  <data name="Tutorial_CA_AlreadyOn_Body" xml:space="preserve">
+    <value>你已经开启了“Single Target DPS”，来看看它的作用。这是{0}的单体“简易模式”：“{1}”旁边的图标是“Single Target DPS”自定义技能，而不是职业本身的技能。
+
+这个功能以及所有职业的其他单体输出连击，都只需把这个按钮放到热键栏上。</value>
+  </data>
+  <data name="Tutorials_New" xml:space="preserve">
+    <value>新</value>
+  </data>
+  <data name="Conflict_ClickPlugin" xml:space="preserve">
+    <value>点击可在插件安装器中打开此插件。</value>
+  </data>
+  <data name="Conflict_ClickSetting" xml:space="preserve">
+    <value>点击可前往此设置。</value>
+  </data>
+  <data name="Conflict_ClickDalamud" xml:space="preserve">
+    <value>点击可打开 Dalamud 的服务器信息栏设置。</value>
+  </data>
+  <data name="Conflict_ClickGame" xml:space="preserve">
+    <value>点击即可自动修改此游戏设置。</value>
+  </data>
+  <data name="Tutorial_Small_Title" xml:space="preserve">
+    <value>小功能</value>
+  </data>
+  <data name="Tutorial_Small_Body" xml:space="preserve">
+    <value>不是所有东西都要把整个循环放到一个按钮上。页面下方还有像“{0}”这样的小功能，每个只把{1}的一部分技能合并到一个按钮上。
+
+它们做的事情较少，适合只想整理部分技能、其余仍自己按的情况。想开多少就开多少。</value>
+  </data>
+  <data name="Tutorial_TakeNamed" xml:space="preserve">
+    <value>开始“{0}”教程</value>
+  </data>
 </root>

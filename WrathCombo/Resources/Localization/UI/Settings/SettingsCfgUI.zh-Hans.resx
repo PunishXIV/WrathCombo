@@ -474,18 +474,6 @@
   <data name="ShortDTRText_recommendedValue" xml:space="preserve">
     <value>按偏好</value>
   </data>
-  <data name="ShowBorderAroundOptionsWithChildren_defaultValue" xml:space="preserve">
-    <value>开</value>
-  </data>
-  <data name="ShowBorderAroundOptionsWithChildren_helpMark" xml:space="preserve">
-    <value>为拥有子功能/子选项的连击与功能绘制边框。</value>
-  </data>
-  <data name="ShowBorderAroundOptionsWithChildren_Name" xml:space="preserve">
-    <value>为含子选项的连击与功能显示边框</value>
-  </data>
-  <data name="ShowBorderAroundOptionsWithChildren_recommendedValue" xml:space="preserve">
-    <value>按偏好</value>
-  </data>
   <data name="ShowOpenerDtr_defaultValue" xml:space="preserve">
     <value>关</value>
   </data>
@@ -737,5 +725,105 @@
   </data>
   <data name="AoEDamageToast_recommendedValue" xml:space="preserve">
     <value>按偏好</value>
+  </data>
+  <data name="UseExperimentalHP_Name" xml:space="preserve">
+    <value>实验性体力判断功能</value>
+  </data>
+  <data name="UseExperimentalHP_helpMark" xml:space="preserve">
+    <value>这是一种评估当前体力的新方法：使用预先获取的数值，在游戏内正确显示之前就在内部更新体力值。
+
+因此，你可能会看到某些事情比预期更早发生，因为伤害和治疗的数值远早于游戏内显示就已产生。例如，一进入滑步读条窗口，该魔法的数值就已经知道了。
+
+最推荐使用自动循环的治疗职业启用，以减少重复读条的治疗。对输出职业来说，自动循环会在致命一击打出的瞬间切换目标，而不是等目标被正式判定死亡。
+
+目前用于功能和自动循环中的 HP% 判断。</value>
+  </data>
+  <data name="UseExperimentalHP_recommendedValue" xml:space="preserve">
+    <value>按偏好</value>
+  </data>
+  <data name="UseExperimentalHP_defaultValue" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="UseExperimentalHP_warningMark" xml:space="preserve">
+    <value>这是高度实验性的功能，可能会出现不理想的行为。请保持留意并反馈问题。</value>
+  </data>
+  <data name="PenaltyPause_Name" xml:space="preserve">
+    <value>惩罚锁定窗口</value>
+  </data>
+  <data name="PenaltyPause_defaultValue" xml:space="preserve">
+    <value>1.5</value>
+  </data>
+  <data name="PenaltyPause_unitLabel" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="PenaltyPause_helpMark" xml:space="preserve">
+    <value>当检测到使用技能会受到惩罚的机制（例如热病、加速度炸弹、背对攻击等）且距离判定只剩这么多时间时，会锁定热键栏上的连击。
+
+某些机制可能会覆盖此值。
+
+设为 0 即可禁用。</value>
+  </data>
+  <data name="PenaltyPause_recommendedValue" xml:space="preserve">
+    <value>与服务器的延迟越高，设得越大</value>
+  </data>
+  <data name="HighContrast_defaultValue" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="HighContrast_helpMark" xml:space="preserve">
+    <value>让文字、边框和输入框更亮，使其在深色背景上更醒目。</value>
+  </data>
+  <data name="HighContrast_Name" xml:space="preserve">
+    <value>高对比度</value>
+  </data>
+  <data name="HighContrast_recommendedValue" xml:space="preserve">
+    <value>按偏好</value>
+  </data>
+  <data name="ReduceMotion_defaultValue" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="ReduceMotion_helpMark" xml:space="preserve">
+    <value>关闭窗口的动画：页面淡入淡出与滑动、悬停时的浮起、菜单标记的滑动以及开关动画。悬停或选择时颜色仍会变化，只是瞬间完成。</value>
+  </data>
+  <data name="ReduceMotion_Name" xml:space="preserve">
+    <value>减少动画</value>
+  </data>
+  <data name="ReduceMotion_recommendedValue" xml:space="preserve">
+    <value>按偏好</value>
+  </data>
+  <data name="LargerControls_defaultValue" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="LargerControls_helpMark" xml:space="preserve">
+    <value>让按钮、开关、标签页等控件更大，间距更宽，更容易看清和点击。</value>
+  </data>
+  <data name="LargerControls_Name" xml:space="preserve">
+    <value>更大的控件</value>
+  </data>
+  <data name="LargerControls_recommendedValue" xml:space="preserve">
+    <value>按偏好</value>
+  </data>
+  <data name="UIAccentColor_defaultValue" xml:space="preserve">
+    <value>珊瑚色（插件图标的颜色）</value>
+  </data>
+  <data name="UIAccentColor_helpMark" xml:space="preserve">
+    <value>用于高亮、选中项和窗口中渐变强调的颜色。渐变两端的颜色由此颜色计算得出。</value>
+  </data>
+  <data name="UIAccentColor_Name" xml:space="preserve">
+    <value>强调色</value>
+  </data>
+  <data name="UIAccentColor_recommendedValue" xml:space="preserve">
+    <value>按偏好</value>
+  </data>
+  <data name="PaletteShortcut_Name" xml:space="preserve">
+    <value>快速跳转搜索快捷键</value>
+  </data>
+  <data name="PaletteShortcut_helpMark" xml:space="preserve">
+    <value>在此窗口获得焦点或鼠标悬停于其上时，打开快速跳转搜索（命令面板）的组合键。点击按钮后按下新的组合键；按 Esc 取消。若不含 Ctrl 或 Alt，在文本框中输入时会忽略该快捷键。清除即可关闭快捷键；/wrath search 仍可打开搜索，方便用宏绑定到按键上。</value>
+  </data>
+  <data name="PaletteShortcut_recommendedValue" xml:space="preserve">
+    <value>按偏好</value>
+  </data>
+  <data name="PaletteShortcut_defaultValue" xml:space="preserve">
+    <value>Ctrl+K</value>
   </data>
 </root>

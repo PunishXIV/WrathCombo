@@ -51,9 +51,6 @@ public class ReActionIPC(
 
                 if (actionsToBeRetargeted == null)
                 {
-                    PluginLog.Verbose(
-                        $"[ConflictingPlugins] [{PluginName}] " +
-                        $"Stack `{name}` has no actions to retarget.");
                     continue;
                 }
 
@@ -83,9 +80,6 @@ public class ReActionIPC(
                 workingActions = workingActions.Where(a => a.Action > 2).ToList();
 
             var actions = workingActions.ToArray();
-            PluginLog.Verbose(
-                $"[ConflictingPlugins] [{PluginName}] Has `StackActions`: " +
-                (actions.Length > 0));
             return actions;
         }
         catch (Exception e)
@@ -106,9 +100,6 @@ public class ReActionIPC(
             .Where(x => x.Action == metaAction)
             .Select(x => x.stackName)
             .FirstOrDefault() ?? "";
-        PluginLog.Verbose(
-            $"[ConflictingPlugins] [{PluginName}] " +
-            $"Has `{actionType}`: {hasMetaAction}");
         return hasMetaAction;
     }
 

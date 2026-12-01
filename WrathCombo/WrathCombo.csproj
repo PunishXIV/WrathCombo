@@ -440,6 +440,14 @@
     </ItemGroup>
 
     <!-- Release Manifest -->
+    <!-- UI navigation icons: the sized folders (24/32/48/64) are loaded at runtime;
+         the 256px masters at the root of Resources\Icons are not shipped. -->
+    <ItemGroup>
+        <None Update="Resources\Icons\*\*.png">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
     <ItemGroup>
         <None Update="Resources\AoEDPS.png">
           <CopyToOutputDirectory>Always</CopyToOutputDirectory>

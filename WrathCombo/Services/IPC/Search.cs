@@ -504,7 +504,6 @@ public class Search(Leasing leasing)
                         )
                 );
 
-            Svc.Log.Verbose($"IPC Combo Built for {job}");
 
             return field ?? [];
         }

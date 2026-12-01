@@ -103,14 +103,27 @@ internal class Presets : ConfigWindow
 
             var label = "Auto-Mode";
             var labelSize = ImGui.CalcTextSize(label);
-            ImGui.SetCursorPosX(ImGui.GetContentRegionAvail().X - labelSize.X.Scale() - 64f.Scale());
+
+            // Right-aligned: switch, label, help marker. The row's width is
+            // measured, not guessed, so it stays aligned at any UI scale.
+            var rowGap = Theme.Px(Theme.Space.Sm);
+            var switchWidth = ImGui.GetFrameHeight() * 0.8f * 1.8f;
+            // (plus the plug glyph that follows the switch while another
+            // plugin controls the preset)
+            var rowWidth = switchWidth + P.UIHelper.ControlledSuffixWidth(preset) +
+                           rowGap + labelSize.X + rowGap + ImGui.GetFrameHeight();
+            ImGui.SetCursorPosX(ImGui.GetCursorPosX() +
+                                Math.Max(0f, ImGui.GetContentRegionAvail().X - rowWidth));
+
             bool autoOn = Service.Configuration.AutoActions[preset];
             if (P.UIHelper.ShowIPCControlledCheckboxIfNeeded
                 ($"###AutoAction{preset}", ref autoOn, preset, false))
                 ToggleAutoModeForPreset(preset);
-            ImGui.SameLine();
-            ImGui.Text(label);
-            ImGuiComponents.HelpMarker(FeaturesUI.Hover_AutoMode);
+            ImGui.SameLine(0, rowGap);
+            ImGui.AlignTextToFramePadding();
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+                ImGui.Text(label);
+            Widgets.HelpMarker(FeaturesUI.Hover_AutoMode);
             ImGui.Separator();
         }
 
@@ -127,7 +140,12 @@ internal class Presets : ConfigWindow
 
         if (P.UIHelper.ShowIPCControlledCheckboxIfNeeded
             ($"{presetName}###{preset}", ref enabled, preset, true))
+        {
             PresetStorage.TogglePreset(preset);
+            // A little feedback: the card flashes
+            if (enabled)
+                Widgets.FlashCard(presetData.RootParent);
+        }
 
         DrawRetargetedAttribute(presetData);
 
@@ -141,7 +159,7 @@ internal class Presets : ConfigWindow
             ImGui.SetCursorPosY(ImGui.GetCursorPosY() - 8f.Scale());
 
         Vector2 length = new();
-        using (var styleCol = ImRaii.PushColor(ImGuiCol.Text, ImGuiColors.DalamudGrey))
+        using (var styleCol = ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
         {
             if (FeaturesWindow.CurrentPreset != -1)
             {
@@ -155,7 +173,9 @@ internal class Presets : ConfigWindow
                 {
                     idForShow = " ".PadLeft(10);
                 }
-                ImGui.Text(idForShow);
+                // (the preset id is secondary to the description beside it)
+                using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextFaint))
+                    ImGui.Text(idForShow);
                 length = ImGui.CalcTextSize(idForShow);
                 ImGui.SameLine();
                 ImGui.PushItemWidth(length.Length());
@@ -179,16 +199,21 @@ internal class Presets : ConfigWindow
 
         if (conflicts.Length > 0)
         {
-            ImGui.TextColored(ImGuiColors.DalamudRed, FeaturesUI.Label_ConflictsWith);
-            ImGui.Indent();
-            foreach (var conflict in conflicts)
-                ImGuiEx.Text(GradientColor.Get(
-                        ImGuiColors.DalamudRed,
-                        CustomComboFunctions.IsEnabled(conflict)
-                            ? ImGuiColors.HealerGreen
-                            : ImGuiColors.DalamudRed, 1500),
-                    $"- {conflict.NameWithFullLineage(presetData.JobInfo.Job)}");
-            ImGui.Unindent();
+            using (Widgets.Card($"conflicts{preset}", Theme.Space.Sm,
+                       Theme.WithAlpha(Theme.Danger, 0.10f),
+                       Theme.WithAlpha(Theme.Danger, 0.40f), raised: false))
+            {
+                ImGui.TextColored(Theme.Danger, FeaturesUI.Label_ConflictsWith);
+                ImGui.Indent();
+                foreach (var conflict in conflicts)
+                    ImGuiEx.Text(GradientColor.Get(
+                            Theme.Danger,
+                            CustomComboFunctions.IsEnabled(conflict)
+                                ? Theme.Success
+                                : Theme.Danger, 1500),
+                        $"- {conflict.NameWithFullLineage(presetData.JobInfo.Job)}");
+                ImGui.Unindent();
+            }
             ImGui.Spacing();
         }
 
@@ -197,54 +222,55 @@ internal class Presets : ConfigWindow
             blueAttr.GetActions();
             if (blueAttr.Actions.Count > 0)
             {
-                ImGui.PushStyleColor(ImGuiCol.Text, blueAttr.NoneSet ? ImGuiColors.DPSRed : ImGuiColors.DalamudOrange);
-                ImGui.Text($"{(blueAttr.NoneSet ? FeaturesUI.Warning_BLUNoSpells : FeaturesUI.Warning_BLUMissingSpells)}");
-                ImGui.PopStyleColor();
-                foreach (var act in blueAttr.Actions)
+                var tone = blueAttr.NoneSet ? Theme.Danger : Theme.Warning;
+                using (Widgets.Card($"blu{preset}", Theme.Space.Sm,
+                           Theme.WithAlpha(tone, 0.10f),
+                           Theme.WithAlpha(tone, 0.40f), raised: false))
                 {
-                    var name = act.ActionName();
-                    var idx = BlueMageService.GetBLUIndex(act);
-                    string text = $"#{idx} {name}";
-                    using (ImRaii.PushColor(ImGuiCol.Text, !BlueMageService.SpellUnlocked(act) ? ImGuiColors.DPSRed : ImGuiColors.DalamudYellow))
+                    ImGui.PushStyleColor(ImGuiCol.Text, tone);
+                    ImGui.Text($"{(blueAttr.NoneSet ? FeaturesUI.Warning_BLUNoSpells : FeaturesUI.Warning_BLUMissingSpells)}");
+                    ImGui.PopStyleColor();
+                    foreach (var act in blueAttr.Actions)
                     {
-                        ImGui.Text($"- {text}");
-                    }
-                    if (ImGui.IsItemHovered())
-                    {
-                        ImGui.BeginTooltip();
-                        ImGui.TextUnformatted($"{(!BlueMageService.SpellUnlocked(act) ? "Spell Not Learned" : BlueMageService.HasFreeSpellSlot() ? "Click to Assign" : "No Free Spell Slots")}");
-                        ImGui.EndTooltip();
-
-                        if (!BlueMageService.SpellUnlocked(act) || !BlueMageService.HasFreeSpellSlot())
-                            continue;
-
-                        ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-                        if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
+                        var name = act.ActionName();
+                        var idx = BlueMageService.GetBLUIndex(act);
+                        string text = $"#{idx} {name}";
+                        using (ImRaii.PushColor(ImGuiCol.Text, !BlueMageService.SpellUnlocked(act) ? Theme.Danger : Theme.Warning))
                         {
-                            BlueMageService.AssignSpell(act);
-                            BlueMageService.PopulateBLUSpells();
+                            ImGui.Text($"- {text}");
                         }
-                    }
+                        if (ImGui.IsItemHovered())
+                        {
+                            ImGui.BeginTooltip();
+                            ImGui.TextUnformatted($"{(!BlueMageService.SpellUnlocked(act) ? "Spell Not Learned" : BlueMageService.HasFreeSpellSlot() ? "Click to Assign" : "No Free Spell Slots")}");
+                            ImGui.EndTooltip();
 
+                            if (!BlueMageService.SpellUnlocked(act) || !BlueMageService.HasFreeSpellSlot())
+                                continue;
+
+                            ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+                            if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
+                            {
+                                BlueMageService.AssignSpell(act);
+                                BlueMageService.PopulateBLUSpells();
+                            }
+                        }
+
+                    }
                 }
+                ImGui.Spacing();
             }
 
             else
             {
-                ImGui.PushStyleColor(ImGuiCol.Text, ImGuiColors.HealerGreen);
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.Success);
                 ImGui.Text(FeaturesUI.Info_BLUAllGoodSpells);
                 ImGui.PopStyleColor();
             }
         }
 
-        bool debugConfig =
-#if DEBUG
-        true;
-#else
-        false;      
-#endif
         // Draw UserOpts
-        if (enabled || debugConfig)
+        if (enabled)
         {
             if (!presetData.IsPvP)
             {
@@ -325,10 +351,21 @@ internal class Presets : ConfigWindow
 
         presetChildren.TryGetValue(preset, out var children);
 
+        // During a tutorial the Advanced Modes show just their cards, not
+        // their many options, so the page stays short enough for the tour to
+        // point at the cards around them
+        var collapsedForTutorial = Tutorial.Active && presetData.Parent is null &&
+                                   comboType is ComboType.AdvancedDPS or ComboType.AdvancedHealing;
+
         if (children != null)
         {
-            if (enabled || !Service.Configuration.HideChildren)
+            if ((enabled || !Service.Configuration.HideChildren) && !collapsedForTutorial)
             {
+                // A thin guide line down the left of the nested options ties
+                // them to their parent
+                var guideTop = ImGui.GetCursorScreenPos();
+                var guideX = guideTop.X + Theme.Px(5f);
+
                 ImGui.Indent();
 
                 foreach (var (childPreset, childInfo) in children)
@@ -337,12 +374,10 @@ internal class Presets : ConfigWindow
 
                     if (presetChildren.TryGetValue(childPreset, out var grandchildren))
                     {
-                        InfoBox box = new() { HasMaxWidth = true, CurveRadius = 4f, ContentsAction = () => { DrawPreset(childPreset, childInfo); } };
-                        Action draw = grandchildren.Length > 0 && CustomComboFunctions.IsEnabled(childPreset) && Service.Configuration.ShowBorderAroundOptionsWithChildren
-                            ? () => box.Draw()
-                            : () => DrawPreset(childPreset, childInfo);
+                        Action draw = () => DrawPreset(childPreset, childInfo);
 
-                        if (Service.Configuration.HideConflictedCombos)
+                        // (ignored during a tutorial, so whatever it points at is shown)
+                        if (Service.Configuration.HideConflictedCombos && !Tutorial.Active)
                         {
                             var conflictOriginals = childInfo.Conflicts;    // Presets that are contained within a ConflictedAttribute
 
@@ -376,6 +411,13 @@ internal class Presets : ConfigWindow
                 }
 
                 ImGui.Unindent();
+
+                var guideBottom = ImGui.GetCursorScreenPos().Y - ImGui.GetStyle().ItemSpacing.Y;
+                if (guideBottom - guideTop.Y > Theme.Px(4f))
+                    ImGui.GetWindowDrawList().AddRectFilled(
+                        new Vector2(guideX, guideTop.Y),
+                        new Vector2(guideX + Theme.Px(1.5f), guideBottom),
+                        Theme.U32(Theme.Border));
             }
             else
             {
@@ -457,19 +499,34 @@ internal class Presets : ConfigWindow
 
         bool val = Service.Configuration.BurstPresets[presetData.Preset];
 
-        var colour = val ? ImGuiColors.HealerGreen : ImGuiColors.DalamudRed;
-
-        ImGui.PushStyleColor(ImGuiCol.Button, colour);
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, colour);
-        ImGui.PushStyleColor(ImGuiCol.ButtonActive, colour);
-
-        if (ImGuiEx.Button($"###BurstCustom{presetData.Preset}"))
+        // A square toggle: green with a bolt when included, red with a ban mark
+        // when excluded. The glyph differs so it never relies on colour alone.
+        var burstId = $"###BurstCustom{presetData.Preset}";
+        var squareSize = new Vector2(ImGui.GetFrameHeight());
+        var squarePos = ImGui.GetCursorScreenPos();
+        if (ImGui.InvisibleButton(burstId, squareSize))
         {
             Service.Configuration.BurstPresets[presetData.Preset] = !val;
             Service.Configuration.Save();
         }
 
-        ImGui.PopStyleColor(3);
+        var burstHover = Anim.ForItem(Anim.Hover, ImGui.IsItemHovered());
+        var burstFocused = Widgets.HasNavFocus();
+        var tone = val ? Theme.Success : Theme.Danger;
+        var burstRounding = Theme.Px(Theme.Radius.Sm);
+        var burstDraw = ImGui.GetWindowDrawList();
+        burstDraw.AddRectFilled(squarePos, squarePos + squareSize,
+            Theme.U32(Theme.Lerp(Theme.WithAlpha(tone, 0.85f), Vector4.One, 0.12f * burstHover)),
+            burstRounding);
+        var glyph = (val ? FontAwesomeIcon.Bolt : FontAwesomeIcon.Ban).ToIconString();
+        using (ImRaii.PushFont(UiBuilder.IconFont))
+        {
+            var glyphSize = ImGui.CalcTextSize(glyph);
+            burstDraw.AddText(squarePos + (squareSize - glyphSize) / 2f,
+                Theme.U32(Theme.Bg), glyph);
+        }
+        if (burstFocused)
+            Widgets.FocusRing(squarePos, squarePos + squareSize, burstRounding);
 
         if (ImGui.IsItemHovered())
         {
@@ -515,13 +572,20 @@ internal class Presets : ConfigWindow
                 DragDropMode = true;
 
             ImGui.SameLine(start);
-            ImGui.Text($"{MiscUI.Replaces}:");
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+                ImGui.Text($"{MiscUI.Replaces}:");
             ImGui.SameLine(0, spacing);
             foreach (var icon in icons)
             {
                 var img = customEnabled ? P.CustomActions.Manager.IconTextures[icon].GetWrapOrDefault() : Svc.Texture.GetFromGameIcon(new(icon)).GetWrapOrEmpty();
                 if (img is not null)
+                {
                     ImGui.Image(img.Handle, (new Vector2(30f)) * ImGui.GetIO().FontGlobalScale);
+                    if (icon == icons[0])
+                        Tutorial.ReportReplaceIcon(presetData.Preset,
+                            ImGui.GetItemRectMin(), ImGui.GetItemRectMax());
+                    DrawIconFrame(ImGui.IsItemHovered());
+                }
                 var indexOfIcon = icons.IndexOf(icon);
                 var skillName = actionNames[indexOfIcon];
                 if (ImGui.IsItemHovered())
@@ -553,6 +617,22 @@ internal class Presets : ConfigWindow
         }
     }
 
+
+    /// <summary>
+    ///     A rounded frame around the icon just drawn, in the accent gradient
+    ///     while hovered, so the draggable action icons read as interactive.
+    /// </summary>
+    private static void DrawIconFrame(bool hovered)
+    {
+        var min = ImGui.GetItemRectMin();
+        var max = ImGui.GetItemRectMax();
+        var rounding = Theme.Px(Theme.Radius.Sm);
+
+        ImGui.GetWindowDrawList().AddRect(min, max, Theme.U32(Theme.Border),
+            rounding, ImDrawFlags.None, 1f);
+        if (hovered)
+            Widgets.GradientOutline(min, max, rounding, Theme.Px(1.5f));
+    }
 
     public static void DrawRetargetedSymbolForSettingsPage() =>
         DrawRetargetedAttribute(
@@ -592,8 +672,8 @@ internal class Presets : ConfigWindow
 
         // Color the icon for whether it is possibly or certainly retargeted
         var color = retargeted
-            ? ImGuiColors.ParsedGreen
-            : ImGuiColors.DalamudYellow;
+            ? Theme.Success
+            : Theme.Warning;
 
         using var col = new ImRaii.ColorDisposable();
         col.Push(ImGuiCol.TextDisabled, color);

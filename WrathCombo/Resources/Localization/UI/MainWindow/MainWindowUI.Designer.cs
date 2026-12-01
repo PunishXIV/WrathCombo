@@ -88,6 +88,15 @@ namespace WrathCombo.Resources.Localization.UI.MainWindow {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Custom Actions.
+        /// </summary>
+        internal static string Button_CustomActions {
+            get {
+                return ResourceManager.GetString("Button_CustomActions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Expand Sidebar.
         /// </summary>
         internal static string Button_ExpandSidebar {
@@ -120,6 +129,236 @@ namespace WrathCombo.Resources.Localization.UI.MainWindow {
         internal static string Button_Settings {
             get {
                 return ResourceManager.GetString("Button_Settings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tutorials.
+        /// </summary>
+        internal static string Button_Tutorials {
+            get {
+                return ResourceManager.GetString("Button_Tutorials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Don&apos;t Override Icons with Job Actions (drag action to hotbar again to take effect).
+        /// </summary>
+        internal static string Checkbox_CustomActionsAlwaysShowIcon {
+            get {
+                return ResourceManager.GetString("Checkbox_CustomActionsAlwaysShowIcon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click to open Dalamud&apos;s Server Info Bar settings..
+        /// </summary>
+        internal static string Conflict_ClickDalamud {
+            get {
+                return ResourceManager.GetString("Conflict_ClickDalamud", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click to change this game setting for you..
+        /// </summary>
+        internal static string Conflict_ClickGame {
+            get {
+                return ResourceManager.GetString("Conflict_ClickGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click to open this plugin in the plugin installer..
+        /// </summary>
+        internal static string Conflict_ClickPlugin {
+            get {
+                return ResourceManager.GetString("Conflict_ClickPlugin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click to go to this setting..
+        /// </summary>
+        internal static string Conflict_ClickSetting {
+            get {
+                return ResourceManager.GetString("Conflict_ClickSetting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stand-ins for Simple and Advanced combos.
+        /// </summary>
+        internal static string Description_CustomActionsRotationButtons {
+            get {
+                return ResourceManager.GetString("Description_CustomActionsRotationButtons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Buttons that control the plugin.
+        /// </summary>
+        internal static string Description_CustomActionsUtilityButtons {
+            get {
+                return ResourceManager.GetString("Description_CustomActionsUtilityButtons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This will hide all combo outputs on custom actions, leaving only these icons showing. This is not advised if you wish to see the real actions being output by the combos on your hotbar, and should only be used if you feel it&apos;s something you want..
+        /// </summary>
+        internal static string HelpText_CustomActionsAlwaysShowIcon {
+            get {
+                return ResourceManager.GetString("HelpText_CustomActionsAlwaysShowIcon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This section contains a range of bespoke &quot;Custom Actions&quot; which can be used as replacements for either base action replacements or specific macros..
+        /// </summary>
+        internal static string Info_CustomActionsIntro {
+            get {
+                return ResourceManager.GetString("Info_CustomActionsIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These buttons replace the need to replace actions for all features marked as either Simple or Advanced. Enable the type of combo you&apos;re wanting to use custom actions for, and drag the icon to your hotbar.
+        ///
+        ///This frees up the actions for manual use, for example, for downtime where you only want to use 1-2-3 combos, or for healers to always have access to basic healing actions..
+        /// </summary>
+        internal static string Info_CustomActionsRotationButtons {
+            get {
+                return ResourceManager.GetString("Info_CustomActionsRotationButtons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These are buttons which serve to control the plugin in some way. Just drag the icon to your hotbar to use them..
+        /// </summary>
+        internal static string Info_CustomActionsUtilityButtons {
+            get {
+                return ResourceManager.GetString("Info_CustomActionsUtilityButtons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Controlled.
+        /// </summary>
+        internal static string Ipc_Controlled {
+            get {
+                return ResourceManager.GetString("Ipc_Controlled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Controlled by {0}.
+        /// </summary>
+        internal static string Ipc_ControlledBy {
+            get {
+                return ResourceManager.GetString("Ipc_ControlledBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is controlling this through IPC, so it can&apos;t be changed here.
+        ///Use the X to revoke control and get it back..
+        /// </summary>
+        internal static string Ipc_IndicatorTooltip {
+            get {
+                return ResourceManager.GetString("Ipc_IndicatorTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is controlling this job through IPC.
+        ///Open the job to revoke control..
+        /// </summary>
+        internal static string Ipc_IndicatorTooltipOpenJob {
+            get {
+                return ResourceManager.GetString("Ipc_IndicatorTooltipOpenJob", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Controlled by {0}, so this can&apos;t be changed here.
+        ///Revoke control with the X on the &quot;Controlled by&quot; badge for this job, feature or Auto-Rotation..
+        /// </summary>
+        internal static string Ipc_OptionTooltip {
+            get {
+                return ResourceManager.GetString("Ipc_OptionTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Revoke control from {0}.
+        /// </summary>
+        internal static string Ipc_RevokeTooltip {
+            get {
+                return ResourceManager.GetString("Ipc_RevokeTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotation Buttons.
+        /// </summary>
+        internal static string Label_CustomActionsRotationButtons {
+            get {
+                return ResourceManager.GetString("Label_CustomActionsRotationButtons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Utility Buttons.
+        /// </summary>
+        internal static string Label_CustomActionsUtilityButtons {
+            get {
+                return ResourceManager.GetString("Label_CustomActionsUtilityButtons", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Feature.
+        /// </summary>
+        internal static string Palette_Feature {
+            get {
+                return ResourceManager.GetString("Palette_Feature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Help.
+        /// </summary>
+        internal static string Palette_Help {
+            get {
+                return ResourceManager.GetString("Palette_Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jump to a tab, job, setting or feature....
+        /// </summary>
+        internal static string Palette_Hint {
+            get {
+                return ResourceManager.GetString("Palette_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Job.
+        /// </summary>
+        internal static string Palette_Job {
+            get {
+                return ResourceManager.GetString("Palette_Job", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tab.
+        /// </summary>
+        internal static string Palette_Tab {
+            get {
+                return ResourceManager.GetString("Palette_Tab", resourceCulture);
             }
         }
         
@@ -229,6 +468,826 @@ namespace WrathCombo.Resources.Localization.UI.MainWindow {
         internal static string Tooltip_TargettingConflicts_Plugin {
             get {
                 return ResourceManager.GetString("Tooltip_TargettingConflicts_Plugin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Advanced Modes are also one-button rotations, again one for single target and one for AoE. The only difference is customisation: they come with options to choose exactly which actions are used, and when..
+        /// </summary>
+        internal static string Tutorial_Advanced_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Advanced_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Advanced Modes.
+        /// </summary>
+        internal static string Tutorial_Advanced_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Advanced_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Now choose how Auto-Rotation behaves, starting with &quot;{0}&quot;.
+        ///
+        ///&quot;{1}&quot; makes it wait until you&apos;re already in combat before it does anything. If you&apos;re playing in a group and it isn&apos;t your job to pull, leave this on so you don&apos;t pull enemies by accident.
+        ///
+        ///While it&apos;s on, the options under it let it act outside combat anyway: &quot;{2}&quot;, &quot;{3}&quot; and &quot;{4}&quot;. You can also set a &quot;{5}&quot;..
+        /// </summary>
+        internal static string Tutorial_Auto_Combat_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Combat_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Combat Settings.
+        /// </summary>
+        internal static string Tutorial_Auto_Combat_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Combat_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; control what Auto-Rotation attacks, and the most important one is the &quot;{1}&quot;.
+        ///
+        ///&quot;Manual&quot; leaves targeting to you: it only attacks what you target. The other modes pick targets for you, such as &quot;Lowest Current&quot; HP, &quot;Nearest&quot; or &quot;Tank Target&quot;. Hover the (?) to see every mode.
+        ///
+        ///In &quot;Manual&quot;, two more options appear: &quot;{2}&quot; lets AoE attacks pick whichever target hits the most enemies (the other modes always do this), and &quot;{3}&quot; waits for you to pick a target first..
+        /// </summary>
+        internal static string Tutorial_Auto_Damage_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Damage_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damage Settings.
+        /// </summary>
+        internal static string Tutorial_Auto_Damage_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Damage_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto-Rotation doesn&apos;t need to change your target to attack something, but &quot;{0}&quot; makes it target whatever it attacks, so you can see what it&apos;s doing.
+        ///
+        ///&quot;{1}&quot; are never picked by the automatic targeting modes, though you can still attack them yourself in &quot;Manual&quot;. Target an enemy and use /wrath ignore to add it, or pick one here and press &quot;{2}&quot; to remove it..
+        /// </summary>
+        internal static string Tutorial_Auto_DamageIgnored_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_DamageIgnored_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hard Targeting and Ignored NPCs.
+        /// </summary>
+        internal static string Tutorial_Auto_DamageIgnored_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_DamageIgnored_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These options decide which enemies to go for first: &quot;{0}&quot;, &quot;{1}&quot; and &quot;{2}&quot;, which follows the numbered markers on treasure map enemies.
+        ///
+        ///&quot;{3}&quot; goes for fresh enemies first, while &quot;{4}&quot; never starts a fight with something new. Only one of those last two can be on at a time..
+        /// </summary>
+        internal static string Tutorial_Auto_DamagePriority_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_DamagePriority_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Target Priorities.
+        /// </summary>
+        internal static string Tutorial_Auto_DamagePriority_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_DamagePriority_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; sets how many enemies must be in range before AoE attacks are used, for every role; set it to 0 to turn AoE attacks off.
+        ///
+        ///&quot;{1}&quot; limits how far away the automatic targeting modes look for enemies, and &quot;{2}&quot; lifts that limit during boss fights..
+        /// </summary>
+        internal static string Tutorial_Auto_DamageRange_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_DamageRange_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to AoE and Range.
+        /// </summary>
+        internal static string Tutorial_Auto_DamageRange_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_DamageRange_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next, switch Auto-Rotation itself on here with &quot;{0}&quot;.
+        ///
+        ///You don&apos;t have to come back to this tab every time: you can also toggle it with the /wrath auto command, with the Auto-Rotation buttons on the &quot;{1}&quot; tab, or by left-clicking Wrath Combo in the server info bar..
+        /// </summary>
+        internal static string Tutorial_Auto_Enable_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Enable_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn Auto-Rotation on.
+        /// </summary>
+        internal static string Tutorial_Auto_Enable_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Enable_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto-Rotation uses the actions from your features automatically, so you don&apos;t have to press their buttons yourself.
+        ///
+        ///First turn on the feature itself, here {0}&apos;s &quot;Simple Mode&quot;, then flip its &quot;Auto-Mode&quot; switch at the top of the card.
+        ///
+        ///Auto-Rotation only uses features with &quot;Auto-Mode&quot; on, and every job&apos;s one-button rotations have this switch..
+        /// </summary>
+        internal static string Tutorial_Auto_Feature_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Feature_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a feature to Auto-Rotation.
+        /// </summary>
+        internal static string Tutorial_Auto_Feature_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Feature_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You now know how to add features to Auto-Rotation, turn it on, and set how it behaves.
+        ///
+        ///You can come back to the &quot;{0}&quot; tab to change these settings at any time, and take this tutorial again from the &quot;{1}&quot; tab..
+        /// </summary>
+        internal static string Tutorial_Auto_Finish_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Finish_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That&apos;s the end of the tutorial.
+        /// </summary>
+        internal static string Tutorial_Auto_Finish_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Finish_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; apply whenever you play a healer, so they&apos;re worth setting up even if you aren&apos;t one right now. A healer uses the &quot;{1}&quot; too, for when nobody needs healing.
+        ///
+        ///The &quot;{2}&quot; chooses who gets healed: &quot;Manual&quot; only heals the party member you target, and attacks instead if they don&apos;t need it. &quot;Highest Current&quot; and &quot;Lowest Current&quot; pick the party member with the highest or lowest HP%..
+        /// </summary>
+        internal static string Tutorial_Auto_Healing_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Healing_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Healing Settings.
+        /// </summary>
+        internal static string Tutorial_Auto_Healing_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Healing_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; removes cleansable debuffs, after any healing that&apos;s needed.
+        ///
+        ///{1} can &quot;{2}&quot;, moving it to whoever enemies are attacking, or only ever to tanks.
+        ///
+        ///You can also &quot;{3}&quot; before a pull, even with &quot;{4}&quot; on, and &quot;{5}&quot;, which helps in healer quests..
+        /// </summary>
+        internal static string Tutorial_Auto_HealingExtras_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_HealingExtras_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Extra Healer Options.
+        /// </summary>
+        internal static string Tutorial_Auto_HealingExtras_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_HealingExtras_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; makes healing target whoever is being healed, like the damage option does for attacks.
+        ///
+        ///&quot;{1}&quot; uses up to three actions before incoming party-wide damage to mitigate it or top everyone up, and &quot;{2}&quot; uses one before a tankbuster to protect its target..
+        /// </summary>
+        internal static string Tutorial_Auto_HealingMitigation_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_HealingMitigation_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Raidwides and Tankbusters.
+        /// </summary>
+        internal static string Tutorial_Auto_HealingMitigation_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_HealingMitigation_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{0}&quot; raises fallen party members.
+        ///
+        ///When it&apos;s on, more options appear: &quot;{1}&quot;, &quot;{2}&quot; so you never hard-cast a raise, &quot;{3}&quot; to let those jobs raise too, and &quot;{4}&quot; to limit those two to raising healers and other raisers..
+        /// </summary>
+        internal static string Tutorial_Auto_HealingRaise_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_HealingRaise_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Raising.
+        /// </summary>
+        internal static string Tutorial_Auto_HealingRaise_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_HealingRaise_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The HP% thresholds set how low someone&apos;s HP must fall before a heal is used: &quot;{0}&quot;, lower ones for targets that already have {1}, {2} or {3}, and &quot;{4}&quot;.
+        ///
+        ///&quot;{5}&quot; counts shields as HP. &quot;{6}&quot; sets how many party members must need healing before an AoE heal is used (0 turns AoE heals off).
+        ///
+        ///&quot;{7}&quot; adds a short pause before healing; 1 to 2 seconds feels like a natural reaction..
+        /// </summary>
+        internal static string Tutorial_Auto_HealingThresholds_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_HealingThresholds_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When to Heal.
+        /// </summary>
+        internal static string Tutorial_Auto_HealingThresholds_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_HealingThresholds_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These options make Auto-Rotation stop when acting would do more harm than good.
+        ///
+        ///&quot;{0}&quot; clears your target and stops using actions while you have a debuff that punishes you for acting, like {1} or {2}.
+        ///
+        ///&quot;{3}&quot; stops it using anything while there&apos;s no target, which stops self-targeted actions like {4}&apos;s {5} being used when there&apos;s nothing to fight..
+        /// </summary>
+        internal static string Tutorial_Auto_Pauses_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Pauses_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pausing.
+        /// </summary>
+        internal static string Tutorial_Auto_Pauses_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Pauses_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The &quot;{0}&quot; sets how long before your global cooldown finishes Auto-Rotation queues up its next weaponskill or spell.
+        ///
+        ///It&apos;s there so you can step in yourself: use an action before Auto-Rotation queues its own and yours goes off instead.
+        ///
+        ///A smaller window gives you more time to step in, and a larger one has Auto-Rotation queue its action sooner..
+        /// </summary>
+        internal static string Tutorial_Auto_Queue_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Queue_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Queue Window.
+        /// </summary>
+        internal static string Tutorial_Auto_Queue_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Auto_Queue_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back.
+        /// </summary>
+        internal static string Tutorial_Back {
+            get {
+                return ResourceManager.GetString("Tutorial_Back", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You already have &quot;Single Target DPS&quot; turned on, so here&apos;s what it does. This is {0}&apos;s single-target &quot;Simple Mode&quot;: the icon next to &quot;{1}&quot; is the &quot;Single Target DPS&quot; custom action instead of the job&apos;s own action.
+        ///
+        ///That&apos;s the button to put on your hotbar for this feature, and for every other single-target DPS combo on every job..
+        /// </summary>
+        internal static string Tutorial_CA_AlreadyOn_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_AlreadyOn_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The feature uses the custom action.
+        /// </summary>
+        internal static string Tutorial_CA_AlreadyOn_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_AlreadyOn_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Now we&apos;ve turned &quot;Single Target DPS&quot; back off..
+        /// </summary>
+        internal static string Tutorial_CA_DemoOff_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_DemoOff_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turning it off.
+        /// </summary>
+        internal static string Tutorial_CA_DemoOff_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_DemoOff_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To show you what this does, we&apos;ve turned on &quot;Single Target DPS&quot; for now. It&apos;ll be turned back off before the tutorial ends..
+        /// </summary>
+        internal static string Tutorial_CA_DemoOn_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_DemoOn_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Let&apos;s try it.
+        /// </summary>
+        internal static string Tutorial_CA_DemoOn_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_DemoOn_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is {0}&apos;s single-target &quot;Simple Mode&quot;. The icon next to &quot;{1}&quot; has changed from the job&apos;s own action to the &quot;Single Target DPS&quot; custom action.
+        ///
+        ///That&apos;s now the button to put on your hotbar for this feature, and for every other single-target DPS combo on every job..
+        /// </summary>
+        internal static string Tutorial_CA_DemoReplaced_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_DemoReplaced_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The feature now uses the custom action.
+        /// </summary>
+        internal static string Tutorial_CA_DemoReplaced_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_DemoReplaced_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to With it off, the feature replaces the job&apos;s regular game actions again, so those are what you&apos;d put on your hotbar instead..
+        /// </summary>
+        internal static string Tutorial_CA_DemoRestored_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_DemoRestored_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back to the game&apos;s actions.
+        /// </summary>
+        internal static string Tutorial_CA_DemoRestored_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_DemoRestored_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You now know how Rotation Buttons let you use the same buttons for every job&apos;s combos, and how to put Utility Buttons on your hotbar.
+        ///
+        ///You can take this tutorial again from the &quot;{0}&quot; tab..
+        /// </summary>
+        internal static string Tutorial_CA_Finish_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_Finish_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That&apos;s the end of the tutorial.
+        /// </summary>
+        internal static string Tutorial_CA_Finish_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_Finish_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to On your hotbar, a Rotation Button normally shows the icon of the action its combo will use next, just like any other combo button.
+        ///
+        ///&quot;{0}&quot; keeps the custom action&apos;s own icon showing instead. Most people will want this off so they can see what&apos;s coming. If you change it, drag the button onto your hotbar again for it to take effect..
+        /// </summary>
+        internal static string Tutorial_CA_Icons_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_Icons_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Showing the Next Action.
+        /// </summary>
+        internal static string Tutorial_CA_Icons_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_Icons_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Actions are special buttons from Wrath Combo that you can put on your hotbar like any other action.
+        ///
+        ///There are two kinds: &quot;{0}&quot;, which stand in for your Simple and Advanced combos, and &quot;{1}&quot;, which control the plugin itself..
+        /// </summary>
+        internal static string Tutorial_CA_Intro_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_Intro_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Actions.
+        /// </summary>
+        internal static string Tutorial_CA_Intro_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_Intro_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There&apos;s a Rotation Button for each type of combo: &quot;Single Target DPS&quot;, &quot;AoE DPS&quot;, &quot;Single Target Heals&quot; and &quot;AoE Heals&quot;.
+        ///
+        ///Once one is turned on, it replaces all the buttons that combos of that type replace, on every job. Instead of finding the right action to use for each job&apos;s combo, you put this one button on your hotbar.
+        ///
+        ///That also frees up the job&apos;s own actions to use by hand, for example a plain 1-2-3 combo during downtime, or basic heals for a healer. To add a Rotation Button to your hotbar, drag  [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string Tutorial_CA_Rotation_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_Rotation_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotation Buttons.
+        /// </summary>
+        internal static string Tutorial_CA_Rotation_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_Rotation_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Utility Buttons control the plugin itself, such as turning Auto-Rotation on or off, or toggling it.
+        ///
+        ///Unlike Rotation Buttons, there&apos;s nothing to turn on here: they just work. Drag its icon straight from this window onto your hotbar, just like dragging an action from the game&apos;s own &quot;{0}&quot; window, then press it like any other action..
+        /// </summary>
+        internal static string Tutorial_CA_Utility_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_Utility_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Utility Buttons.
+        /// </summary>
+        internal static string Tutorial_CA_Utility_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_CA_Utility_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This is the action the feature replaces. Drag the icon straight from this window onto your hotbar, then press that button in combat to use the rotation..
+        /// </summary>
+        internal static string Tutorial_Drag_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Drag_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Put it on your hotbar.
+        /// </summary>
+        internal static string Tutorial_Drag_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Drag_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Finish.
+        /// </summary>
+        internal static string Tutorial_Finish {
+            get {
+                return ResourceManager.GetString("Tutorial_Finish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That&apos;s the basics. You can take this tour again any time with /wrath tutorial, or from the &quot;{0}&quot; tab..
+        /// </summary>
+        internal static string Tutorial_Finish_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Finish_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You&apos;re all set.
+        /// </summary>
+        internal static string Tutorial_Finish_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Finish_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to As a healer, you also get one-button healing: one for single-target heals and one for AoE heals. Like the damage rotations, they come in Simple and Advanced versions..
+        /// </summary>
+        internal static string Tutorial_Healing_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Healing_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One-button healing.
+        /// </summary>
+        internal static string Tutorial_Healing_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Healing_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Left/Right arrow keys or Space to move between steps, Esc to end the tutorial..
+        /// </summary>
+        internal static string Tutorial_KeysHint {
+            get {
+                return ResourceManager.GetString("Tutorial_KeysHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Don&apos;t ask again.
+        /// </summary>
+        internal static string Tutorial_NeverAsk {
+            get {
+                return ResourceManager.GetString("Tutorial_NeverAsk", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next.
+        /// </summary>
+        internal static string Tutorial_Next {
+            get {
+                return ResourceManager.GetString("Tutorial_Next", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not now.
+        /// </summary>
+        internal static string Tutorial_NotNow {
+            get {
+                return ResourceManager.GetString("Tutorial_NotNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New here? A quick tour shows you how the plugin works and how to set up your first one-button rotation. It only takes a minute..
+        /// </summary>
+        internal static string Tutorial_Offer_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Offer_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Welcome to Wrath Combo.
+        /// </summary>
+        internal static string Tutorial_Offer_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Offer_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These are {0}&apos;s Simple Modes: one-button rotations, one for single target and one for AoE. Turn one on and it handles that part of the rotation on a single button. {0} is just the example here: every job has its own Simple Modes, so regardless of what job you play you have access to a quick setup one-button rotation..
+        /// </summary>
+        internal static string Tutorial_Simple_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Simple_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simple Modes.
+        /// </summary>
+        internal static string Tutorial_Simple_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Simple_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to End tutorial.
+        /// </summary>
+        internal static string Tutorial_Skip {
+            get {
+                return ResourceManager.GetString("Tutorial_Skip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not everything has to be a whole rotation on one button. Further down the page are smaller features, like &quot;{0}&quot;, that each condense just one part of {1}&apos;s kit onto a button.
+        ///
+        ///They do less overall, so they&apos;re handy if you only want to tidy up some things and keep pressing the rest yourself. Turn on as many or as few as you like..
+        /// </summary>
+        internal static string Tutorial_Small_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Small_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smaller features.
+        /// </summary>
+        internal static string Tutorial_Small_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Small_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        internal static string Tutorial_StepOf {
+            get {
+                return ResourceManager.GetString("Tutorial_StepOf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Take the {0} tutorial.
+        /// </summary>
+        internal static string Tutorial_TakeNamed {
+            get {
+                return ResourceManager.GetString("Tutorial_TakeNamed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Take basic tutorial.
+        /// </summary>
+        internal static string Tutorial_TakeTour {
+            get {
+                return ResourceManager.GetString("Tutorial_TakeTour", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wrath Combo condenses many actions into one button.
+        ///
+        ///When you turn on a feature, an action on your hotbar starts changing into whatever your job should use next: combo steps, cooldowns, buffs and more. You keep pressing the same button, and the plugin picks the right action each time..
+        /// </summary>
+        internal static string Tutorial_Welcome_Body {
+            get {
+                return ResourceManager.GetString("Tutorial_Welcome_Body", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How Wrath Combo works.
+        /// </summary>
+        internal static string Tutorial_Welcome_Title {
+            get {
+                return ResourceManager.GetString("Tutorial_Welcome_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Let Wrath play your rotation for you, and choose how it behaves..
+        /// </summary>
+        internal static string Tutorials_AutoRotation_Description {
+            get {
+                return ResourceManager.GetString("Tutorials_AutoRotation_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto-Rotation.
+        /// </summary>
+        internal static string Tutorials_AutoRotation_Title {
+            get {
+                return ResourceManager.GetString("Tutorials_AutoRotation_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One set of buttons for every job&apos;s combos, and buttons that control the plugin..
+        /// </summary>
+        internal static string Tutorials_CustomActions_Description {
+            get {
+                return ResourceManager.GetString("Tutorials_CustomActions_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Actions.
+        /// </summary>
+        internal static string Tutorials_CustomActions_Title {
+            get {
+                return ResourceManager.GetString("Tutorials_CustomActions_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simple and Advanced modes, and putting combos on your hotbar..
+        /// </summary>
+        internal static string Tutorials_GettingStarted_Description {
+            get {
+                return ResourceManager.GetString("Tutorials_GettingStarted_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Getting started.
+        /// </summary>
+        internal static string Tutorials_GettingStarted_Title {
+            get {
+                return ResourceManager.GetString("Tutorials_GettingStarted_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Guided walkthroughs of Wrath Combo. Pick one to start it; you can leave at any time..
+        /// </summary>
+        internal static string Tutorials_Intro {
+            get {
+                return ResourceManager.GetString("Tutorials_Intro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New.
+        /// </summary>
+        internal static string Tutorials_New {
+            get {
+                return ResourceManager.GetString("Tutorials_New", resourceCulture);
             }
         }
         

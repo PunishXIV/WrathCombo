@@ -117,4 +117,118 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="HelpText_Retargetting1" xml:space="preserve">
+    <value>啟用後，此功能會重新指定技能的目標。</value>
+  </data>
+  <data name="HelpText_Retargetting2" xml:space="preserve">
+    <value>此功能影響的技能會自動依照
+你設定的優先順序指定到目標上。</value>
+  </data>
+  <data name="HelpText_Retargetting3" xml:space="preserve">
+    <value>使用 Redirect 或 Reaction 等外掛程式並設定
+影響相同技能時會產生衝突，可能導致問題。</value>
+  </data>
+  <data name="Info_searchHintText" xml:space="preserve">
+    <value>類別名稱、設定名稱、內部名稱等</value>
+  </data>
+  <data name="Label_searchLabelText" xml:space="preserve">
+    <value>搜尋：</value>
+  </data>
+  <data name="Button_CreateDebug" xml:space="preserve">
+    <value>建立除錯檔案</value>
+  </data>
+  <data name="HelpText_CreateDebug" xml:space="preserve">
+    <value>會在你的桌面產生除錯檔案。
+可提供給開發者協助排除問題。
+效果與使用以下指令相同：/wrath debug</value>
+  </data>
+  <data name="Header_SettingsAbout" xml:space="preserve">
+    <value>此分頁可讓你自訂 Wrath Combo 的全域設定。</value>
+  </data>
+  <data name="Text_RecommendedValue" xml:space="preserve">
+    <value>建議值：</value>
+  </data>
+  <data name="Text_DefaultValue" xml:space="preserve">
+    <value>預設值：</value>
+  </data>
+  <data name="Label_HealStack" xml:space="preserve">
+    <value>目前的治療順序：</value>
+  </data>
+  <data name="HelpText_HealStack" xml:space="preserve">
+    <value>這是 Wrath 選擇治療目標時的順序。
+如果停用「重新指定治療技能目標」選項，這只是用來檢查 HP 門檻、決定循環中出現哪些治療技能的目標。
+也就是說，如果你自己的重新指定目標方案（Redirect、Reaction 等）與此不一致，Wrath 可能會讓你陷入一直治療錯誤目標的循環！！！
+如果啟用「重新指定治療技能目標」選項，治療技能也會施放到這個目標上（即使該技能不會先檢查目標的 HP，例如連擊所替換的技能）。</value>
+  </data>
+  <data name="Warning_HealStack" xml:space="preserve">
+    <value>你必須自行確保你的重新指定目標方案與此治療順序一致！
+否則 Wrath 可能會陷入循環：檢查到 X 玩家需要治療，被治療的卻是 Y 玩家！</value>
+  </data>
+  <data name="Label_RaiseStack" xml:space="preserve">
+    <value>目前的復活順序：</value>
+  </data>
+  <data name="HelpText_RaiseStack" xml:space="preserve">
+    <value>這是 Wrath 選擇復活目標時的順序，
+適用於啟用了任何復活功能的重新指定目標時。</value>
+  </data>
+  <data name="Description_MainUIOptions" xml:space="preserve">
+    <value>視窗、提醒與顯示</value>
+  </data>
+  <data name="Description_RotationBehaviorOptions" xml:space="preserve">
+    <value>預輸入、時機與移動</value>
+  </data>
+  <data name="Description_TargetingOptions" xml:space="preserve">
+    <value>重新指定目標與治療順序</value>
+  </data>
+  <data name="Description_TroubleshootingOptions" xml:space="preserve">
+    <value>記錄與除錯檔案</value>
+  </data>
+  <data name="Theme_FeatureList" xml:space="preserve">
+    <value>功能清單</value>
+  </data>
+  <data name="Theme_OpeningTheWindow" xml:space="preserve">
+    <value>開啟視窗</value>
+  </data>
+  <data name="Theme_ServerInfoBar" xml:space="preserve">
+    <value>伺服器資訊列</value>
+  </data>
+  <data name="Theme_ChatAndMessages" xml:space="preserve">
+    <value>聊天與訊息</value>
+  </data>
+  <data name="Theme_AlertsAndHighlights" xml:space="preserve">
+    <value>提醒與醒目提示</value>
+  </data>
+  <data name="Theme_CoreBehavior" xml:space="preserve">
+    <value>核心行為</value>
+  </data>
+  <data name="Theme_QueueingAndWeaving" xml:space="preserve">
+    <value>預輸入與穿插</value>
+  </data>
+  <data name="Theme_TimingAndDistance" xml:space="preserve">
+    <value>時機與距離</value>
+  </data>
+  <data name="Theme_Other" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="Theme_Accessibility" xml:space="preserve">
+    <value>無障礙</value>
+  </data>
+  <data name="Theme_Appearance" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="Keybind_Waiting" xml:space="preserve">
+    <value>請按下按鍵……（Esc）</value>
+  </data>
+  <data name="Keybind_None" xml:space="preserve">
+    <value>無</value>
+  </data>
+  <data name="Keybind_Clear" xml:space="preserve">
+    <value>清除快速鍵</value>
+  </data>
+  <data name="Keybind_Reset" xml:space="preserve">
+    <value>重設為預設值</value>
+  </data>
+  <data name="Warning_AccentContrast" xml:space="preserve">
+    <value>這個顏色在深色視窗上不易辨識，使用它的文字和按鈕可能難以看清。請試試更亮的顏色。</value>
+  </data>
 </root>

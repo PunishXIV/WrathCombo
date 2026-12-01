@@ -117,4 +117,118 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="HelpText_Retargetting1" xml:space="preserve">
+    <value>Si elle est activée, cette fonctionnalité reciblera des actions.</value>
+  </data>
+  <data name="HelpText_Retargetting2" xml:space="preserve">
+    <value>Les actions concernées par cette fonctionnalité seront automatiquement
+ciblées sur les cibles, dans l'ordre de priorité que vous avez configuré.</value>
+  </data>
+  <data name="HelpText_Retargetting3" xml:space="preserve">
+    <value>Utiliser des plugins comme Redirect ou Reaction avec des réglages
+qui concernent les mêmes actions entrera en conflit et peut causer des problèmes.</value>
+  </data>
+  <data name="Info_searchHintText" xml:space="preserve">
+    <value>Nom de catégorie, nom de paramètre, nom interne, etc.</value>
+  </data>
+  <data name="Label_searchLabelText" xml:space="preserve">
+    <value>Rechercher :</value>
+  </data>
+  <data name="Button_CreateDebug" xml:space="preserve">
+    <value>Créer un fichier de débogage</value>
+  </data>
+  <data name="HelpText_CreateDebug" xml:space="preserve">
+    <value>Génère un fichier de débogage sur votre bureau.
+Utile à transmettre aux développeurs pour les aider à résoudre un problème.
+Équivaut à utiliser la commande suivante : /wrath debug</value>
+  </data>
+  <data name="Header_SettingsAbout" xml:space="preserve">
+    <value>Cet onglet vous permet de personnaliser les paramètres globaux de Wrath Combo.</value>
+  </data>
+  <data name="Text_RecommendedValue" xml:space="preserve">
+    <value>Valeur recommandée :</value>
+  </data>
+  <data name="Text_DefaultValue" xml:space="preserve">
+    <value>Valeur par défaut :</value>
+  </data>
+  <data name="Label_HealStack" xml:space="preserve">
+    <value>Ordre de soin actuel :</value>
+  </data>
+  <data name="HelpText_HealStack" xml:space="preserve">
+    <value>Voici l'ordre dans lequel Wrath essaie de choisir une cible de soin.
+Si l'option « Recibler les actions de soin » est désactivée, il s'agit seulement de la cible utilisée pour vérifier le seuil de PV qui déclenche l'apparition des différentes actions de soin dans leurs rotations.
+Autrement dit, si votre propre solution de reciblage (Redirect, Reaction, etc.) ne correspond pas à cet ordre, Wrath peut vous enfermer dans une boucle où vous soignez la mauvaise cible !!!
+Si l'option « Recibler les actions de soin » est activée, cette cible est aussi celle sur laquelle les actions de soin seront lancées (même quand l'action ne vérifie pas d'abord les PV de cette cible, comme l'action remplacée par le combo, par exemple).</value>
+  </data>
+  <data name="Warning_HealStack" xml:space="preserve">
+    <value>C'est à VOUS de vous assurer que votre solution de reciblage correspond à cet ordre de soin !
+Sinon, Wrath peut se retrouver coincé dans une boucle où le joueur X est vérifié et a besoin de soins, mais c'est le joueur Y qui est soigné !</value>
+  </data>
+  <data name="Label_RaiseStack" xml:space="preserve">
+    <value>Ordre de réanimation actuel :</value>
+  </data>
+  <data name="HelpText_RaiseStack" xml:space="preserve">
+    <value>Voici l'ordre dans lequel Wrath essaie de choisir une cible à réanimer,
+si le reciblage d'une fonctionnalité de réanimation est activé.</value>
+  </data>
+  <data name="Description_MainUIOptions" xml:space="preserve">
+    <value>Fenêtre, alertes et affichage</value>
+  </data>
+  <data name="Description_RotationBehaviorOptions" xml:space="preserve">
+    <value>File d'attente, timing et déplacement</value>
+  </data>
+  <data name="Description_TargetingOptions" xml:space="preserve">
+    <value>Reciblage et ordres de soin</value>
+  </data>
+  <data name="Description_TroubleshootingOptions" xml:space="preserve">
+    <value>Journaux et fichiers de débogage</value>
+  </data>
+  <data name="Theme_FeatureList" xml:space="preserve">
+    <value>Liste des fonctionnalités</value>
+  </data>
+  <data name="Theme_OpeningTheWindow" xml:space="preserve">
+    <value>Ouverture de la fenêtre</value>
+  </data>
+  <data name="Theme_ServerInfoBar" xml:space="preserve">
+    <value>Barre d'infos du serveur</value>
+  </data>
+  <data name="Theme_ChatAndMessages" xml:space="preserve">
+    <value>Chat et messages</value>
+  </data>
+  <data name="Theme_AlertsAndHighlights" xml:space="preserve">
+    <value>Alertes et surbrillances</value>
+  </data>
+  <data name="Theme_CoreBehavior" xml:space="preserve">
+    <value>Comportement de base</value>
+  </data>
+  <data name="Theme_QueueingAndWeaving" xml:space="preserve">
+    <value>File d'attente et weaving</value>
+  </data>
+  <data name="Theme_TimingAndDistance" xml:space="preserve">
+    <value>Timing et distance</value>
+  </data>
+  <data name="Theme_Other" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="Theme_Accessibility" xml:space="preserve">
+    <value>Accessibilité</value>
+  </data>
+  <data name="Theme_Appearance" xml:space="preserve">
+    <value>Apparence</value>
+  </data>
+  <data name="Keybind_Waiting" xml:space="preserve">
+    <value>Appuyez sur une touche... (Échap)</value>
+  </data>
+  <data name="Keybind_None" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="Keybind_Clear" xml:space="preserve">
+    <value>Effacer le raccourci</value>
+  </data>
+  <data name="Keybind_Reset" xml:space="preserve">
+    <value>Rétablir la valeur par défaut</value>
+  </data>
+  <data name="Warning_AccentContrast" xml:space="preserve">
+    <value>Cette couleur est peu lisible sur la fenêtre sombre : le texte et les boutons qui l'utilisent peuvent être difficiles à voir. Essayez une couleur plus claire.</value>
+  </data>
 </root>

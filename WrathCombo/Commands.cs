@@ -202,6 +202,20 @@ public partial class WrathCombo
             case "custom": // unlisted
                 HandleOpenCommand(tab: OpenWindow.CustomActions, forceOpen: true); break;
 
+            case "search":
+            case "palette": // unlisted
+                // Opens the window (if it isn't already) with the quick-jump
+                // search, the same as Ctrl+K; handy to bind to a key via a macro
+                ConfigWindow.IsOpen = true;
+                CommandPalette.Open();
+                break;
+
+            case "tutorial":
+            case "tour": // unlisted
+                // Replays the onboarding tour
+                Window.Tutorial.Start(Window.GettingStartedTutorial.Instance);
+                break;
+
             case "dbg": // unlisted
             case "debugtab": // unlisted
                 HandleOpenCommand(tab: OpenWindow.Debug, forceOpen: true); break;
