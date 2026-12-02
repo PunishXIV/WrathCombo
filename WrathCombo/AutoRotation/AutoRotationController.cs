@@ -80,7 +80,6 @@ internal unsafe class AutoRotationController
 
         bool pauseWarningFound = false;
         bool raidwideWarningFound = false;
-        var logMessages = Svc.Data.Excel.GetSheet<LogMessage>();
         switch (Content.TerritoryID)
         {
             default:
@@ -122,6 +121,7 @@ internal unsafe class AutoRotationController
     {
         OnPartyCombatChanged -= ResetError;
         Svc.Chat.ChatMessage -= ScanForWarnings;
+        OnStatusChanged -= StatusChanged;
     }
 
     private void ResetError(bool state)
@@ -130,15 +130,16 @@ internal unsafe class AutoRotationController
             Paused = false;
     }
 
+    // BattleChara searches the object table on every read, so it is read once per member
     static bool CheckRezTarget(WrathPartyMember x) =>
-        x.BattleChara is not null &&
-        x.BattleChara.IsDead &&
-        x.BattleChara.IsTargetable &&
-        (cfg.HealerSettings.AutoRezOutOfParty || GetPartyMembers().Any(y => y.GameObjectId == x.BattleChara.GameObjectId)) &&
-        GetTargetDistance(x.BattleChara) <= QueryRange &&
-        !x.BattleChara.HasRaiseStatus &&
-        !x.BattleChara.HasRaiseInvincibility &&
-        TimeSpentDead(x.BattleChara.GameObjectId).TotalSeconds > 2;
+        x.BattleChara is { } chara &&
+        chara.IsDead &&
+        chara.IsTargetable &&
+        (cfg.HealerSettings.AutoRezOutOfParty || GetPartyMembers().Any(y => y.GameObjectId == chara.GameObjectId)) &&
+        GetTargetDistance(chara) <= QueryRange &&
+        !chara.HasRaiseStatus &&
+        !chara.HasRaiseInvincibility &&
+        TimeSpentDead(chara.GameObjectId).TotalSeconds > 2;
 
     public static bool LockedST
     {
@@ -163,8 +164,52 @@ internal unsafe class AutoRotationController
         }
     }
 
-    internal static bool CombatBypass => DPSTargeting.BaseSelection.Any(x => (cfg.BypassQuest && IsQuestMob(x)) || (cfg.BypassFATE && x.Struct()->FateId != 0 && InFATE()));
-    internal static bool NotInCombat => !GetPartyMembers().Any(x => x.BattleChara is not null && x.BattleChara.Struct()->InCombat && !x.IsOutOfPartyNPC) || PartyEngageDuration().TotalSeconds < cfg.CombatDelay;
+    #region Per-frame cache
+
+    // One run asks for the same targeting answers many times over (the gates, then
+    // once or more per preset), and nothing they depend on changes within a frame.
+
+    private static uint _cacheFrame = uint.MaxValue;
+    private static bool? _combatBypass;
+    private static bool? _notInCombat;
+    private static List<IBattleChara>? _baseSelection;
+    private static (DPSRotationMode Mode, IBattleChara? Target)? _dpsTarget;
+    private static (HealerRotationMode Mode, IBattleChara? Target)? _healTarget;
+
+    /// Drops everything cached on an earlier frame.
+    private static void RefreshFrameCache()
+    {
+        var frame = FFXIVClientStructs.FFXIV.Client.System.Framework.Framework.Instance()->FrameCounter;
+        if (frame == _cacheFrame)
+            return;
+
+        _cacheFrame = frame;
+        _combatBypass = null;
+        _notInCombat = null;
+        _baseSelection = null;
+        _dpsTarget = null;
+        _healTarget = null;
+    }
+
+    #endregion
+
+    internal static bool CombatBypass
+    {
+        get
+        {
+            RefreshFrameCache();
+            return _combatBypass ??= DPSTargeting.BaseSelection.Any(x => (cfg.BypassQuest && IsQuestMob(x)) || (cfg.BypassFATE && x.Struct()->FateId != 0 && InFATE()));
+        }
+    }
+
+    internal static bool NotInCombat
+    {
+        get
+        {
+            RefreshFrameCache();
+            return _notInCombat ??= !GetPartyMembers().Any(x => x.BattleChara is { } chara && chara.Struct()->InCombat && !x.IsOutOfPartyNPC) || PartyEngageDuration().TotalSeconds < cfg.CombatDelay;
+        }
+    }
 
     /// The first condition preventing this run, or null if it should go ahead.
     private static string? SkipReason()
@@ -284,16 +329,17 @@ internal unsafe class AutoRotationController
         else if (!needsHeal)
             TimeToHeal = null;
 
-        // Check if any healing action is ready
-        bool actCheck = _autoActions.Any(x =>
+        bool healDue = TimeToHeal is not null
+                       && (DateTime.Now - TimeToHeal.Value).TotalSeconds >= cfg.HealerSettings.HealDelay;
+
+        // Check if any healing action is ready. This runs every heal rotation, so only once a heal is due
+        bool actCheck = healDue && _autoActions.Any(x =>
         {
             var attr = x.Key.Attributes();
             return attr.AutoAction?.IsHeal == true && ActionReady(AutoRotationHelper.InvokeCombo(x.Key, attr, ref _));
         });
 
-        bool canHeal = TimeToHeal is not null
-                       && (DateTime.Now - TimeToHeal.Value).TotalSeconds >= cfg.HealerSettings.HealDelay
-                       && actCheck;
+        bool canHeal = healDue && actCheck;
 
         if (AutoRotationMonitor.Active)
             AutoRotationMonitor.Heal = new(isHealer, AutoRotationMonitor.Label(healTarget), aoeheal, needsHeal, actCheck, canHeal,
@@ -458,21 +504,40 @@ internal unsafe class AutoRotationController
         return true;
     }
 
+    private static Dictionary<Preset, bool>? _orderedAutoActionsSource;
+    private static (Preset Preset, PresetStorage.PresetData Attributes)[] _orderedAutoActions = [];
+
+    /// The job's usable Auto-Mode presets with their attributes, AoE first.
+    /// Only rebuilt when the job's preset list is.
+    private static (Preset Preset, PresetStorage.PresetData Attributes)[] OrderedAutoActions
+    {
+        get
+        {
+            var source = _autoActions;
+            if (!ReferenceEquals(source, _orderedAutoActionsSource))
+            {
+                _orderedAutoActions = source
+                    .Select(x => (Preset: x.Key, Attributes: x.Key.Attributes()))
+                    .Where(x => x.Attributes is { AutoAction: not null, ReplaceSkill: not null })
+                    .OrderByDescending(x => x.Attributes!.AutoAction!.IsAoE)
+                    .Select(x => (x.Preset, x.Attributes!))
+                    .ToArray();
+                _orderedAutoActionsSource = source;
+            }
+
+            return _orderedAutoActions;
+        }
+    }
+
     private static bool ProcessAutoActions(ref uint _, bool canHeal, bool stOnly)
     {
-        // Pre-filter and cache attributes to avoid repeated lookups
-        var filteredActions = _autoActions
-            .Select(x => new { Preset = x.Key, Attributes = x.Key.Attributes() })
-            .Where(x => x.Attributes is { AutoAction: not null, ReplaceSkill: not null })
-            .Where(x => x.Attributes.AutoAction.IsHeal == canHeal)
-            .Where(x => !stOnly || x.Attributes.AutoAction.IsAoE == false)
-            .Where(x => BluAutoActionAllowed(x.Attributes))
-            .OrderByDescending(x => x.Attributes.AutoAction.IsAoE);
-
-        foreach (var entry in filteredActions)
+        foreach (var entry in OrderedAutoActions)
         {
             var attributes = entry.Attributes;
             var action = attributes.AutoAction!;
+
+            if (action.IsHeal != canHeal || (stOnly && action.IsAoE) || !BluAutoActionAllowed(attributes))
+                continue;
 
             uint gameAct = attributes.ReplaceSkill!.ActionIDs.First();
 
@@ -768,15 +833,23 @@ internal unsafe class AutoRotationController
         if (!ActionLearned(SGE.Kardia)) return;
         if (CombatEngageDuration().TotalSeconds < 3) return;
 
-        foreach (var member in GetPartyMembers().Where(x => !x.BattleChara.IsDead).OrderByDescending(x => x.BattleChara?.GetRole() is CombatRole.Tank))
-        {
-            if (cfg.HealerSettings.KardiaTanksOnly && member.BattleChara?.GetRole() is not CombatRole.Tank &&
-                !member.BattleChara.HasStatus(3615, true)) continue; // Duty Support Gosetsu Tank Stance
+        var tanksOnly = cfg.HealerSettings.KardiaTanksOnly;
 
-            var enemiesTargeting = Svc.Objects.GetBattleCharas().Count(x => x.IsTargetable && x.IsHostile() && x.TargetObjectId == member.BattleChara.GameObjectId);
-            if (enemiesTargeting > 0 && !member.BattleChara.HasStatus(SGE.Buffs.Kardion))
+        // BattleChara searches the object table on every read, so it is read once per member
+        var members = GetPartyMembers()
+            .Select(x => x.BattleChara)
+            .Where(x => x is not null && !x.IsDead)
+            .OrderByDescending(x => x!.GetRole() is CombatRole.Tank);
+
+        foreach (var chara in members)
+        {
+            if (tanksOnly && chara!.GetRole() is not CombatRole.Tank &&
+                !chara.HasStatus(3615, true)) continue; // Duty Support Gosetsu Tank Stance
+
+            var enemiesTargeting = Svc.Objects.GetBattleCharas().Count(x => x.IsTargetable && x.IsHostile() && x.TargetObjectId == chara!.GameObjectId);
+            if (enemiesTargeting > 0 && !chara!.HasStatus(SGE.Buffs.Kardion))
             {
-                UseLogged("Kardia", SGE.Kardia.Retarget(member.BattleChara), member.BattleChara.GameObjectId);
+                UseLogged("Kardia", SGE.Kardia.Retarget(chara), chara.GameObjectId);
                 return;
             }
         }
@@ -839,8 +912,13 @@ internal unsafe class AutoRotationController
     {
         public static IBattleChara? GetSingleTarget(Enum rotationMode)
         {
+            RefreshFrameCache();
+
             if (rotationMode is DPSRotationMode dpsmode)
             {
+                if (_dpsTarget is { } cachedDps && cachedDps.Mode == dpsmode)
+                    return cachedDps.Target;
+
                 if (Player.Object?.Role is CombatRole.Tank ||
                     (Player.Job is Job.BLU && BLU.HasTankMimicry))
                 {
@@ -856,6 +934,10 @@ internal unsafe class AutoRotationController
                         DPSRotationMode.Furthest => DPSTargeting.GetFurthestTarget(),
                         _ => SimpleTarget.HardTarget,
                     };
+
+                    // The hard target can be changed mid-run, so only the searched-for targets are kept
+                    if (IsSearchedMode(dpsmode) && dpsmode is not DPSRotationMode.Tank_Target)
+                        _dpsTarget = (dpsmode, target);
                     return target;
                 }
                 else
@@ -872,6 +954,9 @@ internal unsafe class AutoRotationController
                         DPSRotationMode.Furthest => DPSTargeting.GetFurthestTarget(),
                         _ => SimpleTarget.HardTarget,
                     };
+
+                    if (IsSearchedMode(dpsmode))
+                        _dpsTarget = (dpsmode, target);
                     return target;
                 }
             }
@@ -879,6 +964,13 @@ internal unsafe class AutoRotationController
             {
                 if (Player.Object?.Role != CombatRole.Healer &&
                     !(Player.Job is Job.BLU && BLU.HasHealerMimicry)) return null;
+
+                if (_healTarget is { } cachedHeal && cachedHeal.Mode == healermode)
+                {
+                    AutorotHealTarget = cachedHeal.Target;
+                    return cachedHeal.Target;
+                }
+
                 IBattleChara? target = healermode switch
                 {
                     HealerRotationMode.Manual => HealerTargeting.ManualTarget(),
@@ -886,12 +978,27 @@ internal unsafe class AutoRotationController
                     HealerRotationMode.Lowest_Current => HealerTargeting.GetLowestCurrent(),
                     _ => HealerTargeting.ManualTarget(),
                 };
+
+                if (healermode is HealerRotationMode.Highest_Current or HealerRotationMode.Lowest_Current)
+                    _healTarget = (healermode, target);
                 AutorotHealTarget = target;
                 return target;
             }
 
             return null;
         }
+
+        /// Modes that search the enemy list for a target, rather than reading the hard target.
+        private static bool IsSearchedMode(DPSRotationMode mode) =>
+            mode is DPSRotationMode.Highest_Max or DPSRotationMode.Lowest_Max
+                or DPSRotationMode.Highest_Current or DPSRotationMode.Lowest_Current
+                or DPSRotationMode.Tank_Target or DPSRotationMode.Nearest or DPSRotationMode.Furthest;
+
+        /// Whether the number of enemies an AoE hits changes with who it is aimed at.
+        /// It does not for AoEs centred on the player, so there is no best target to search for.
+        private static bool AoEHitsDependOnTarget(uint action) =>
+            ActionSheet.TryGetValue(action, out var sheet) &&
+            (sheet.CastType is 3 or 4 || (sheet.CastType == 2 && !sheet.CanTargetSelf));
 
         public static bool ExecuteAoE(Enum mode, Preset preset, PresetStorage.PresetData attributes, uint gameAct)
         {
@@ -908,14 +1015,22 @@ internal unsafe class AutoRotationController
                 return result;
             }
 
-            var autoTarget = DPSTargeting.BaseSelection.MaxBy(x => NumberOfEnemiesInRange(OriginalHook(gameAct), x, true));
             var manualTarget = SimpleTarget.HardTarget;
+            var hooked = OriginalHook(gameAct);
+            var dpsSettings = cfg.DPSSettings;
 
-            IBattleChara? target = null;
             // Determine target according to rotation mode and AoE settings
+            var useAutoTarget = cfg.DPSRotationMode != DPSRotationMode.Manual || (dpsSettings.AoEIgnoreManual && (!dpsSettings.AoEOnlyWhenTargeting || manualTarget is not null));
 
-            var useAutoTarget = cfg.DPSRotationMode != DPSRotationMode.Manual || (cfg.DPSRotationMode == DPSRotationMode.Manual && cfg.DPSSettings.AoEIgnoreManual && (!cfg.DPSSettings.AoEOnlyWhenTargeting || manualTarget is not null));
-            target = useAutoTarget ? autoTarget : manualTarget;
+            IBattleChara? target;
+            if (!useAutoTarget)
+                target = manualTarget;
+            // A heal only needs to know an enemy exists, and an AoE centred on the player hits
+            // the same number whoever it is aimed at, so the first is what the search would return
+            else if (attributes.AutoAction!.IsHeal || !AoEHitsDependOnTarget(hooked))
+                target = DPSTargeting.BaseSelection.FirstOrDefault();
+            else
+                target = DPSTargeting.BaseSelection.MaxBy(x => NumberOfEnemiesInRange(hooked, x, true));
 
             if ((target is not IBattleChara t || (!t.IsHostile() && !t.IsFriendly())) && cfg.PauseWhenNoTarget)
                 return Stop(true, "Paused: no target (Pause When No Target)");
@@ -957,15 +1072,16 @@ internal unsafe class AutoRotationController
                 if (!LockedAoE)
                 {
                     var st = GetSingleTarget(mode);
-                    var maxHit = NumberOfEnemiesInRange(DontChangeForAoe(gameAct) ? gameAct : OriginalHook(gameAct), target, true);
-                    var singleTargetModeTarget = NumberOfEnemiesInRange(OriginalHook(gameAct), st, true);
+                    var maxHit = NumberOfEnemiesInRange(DontChangeForAoe(gameAct) ? gameAct : hooked, target, true);
+                    var singleTargetModeTarget = NumberOfEnemiesInRange(hooked, st, true);
 
                     if (singleTargetModeTarget >= maxHit)
                         target = st;
 
-                    if (cfg.DPSSettings.DPSAoETargets == null || maxHit < cfg.DPSSettings.DPSAoETargets)
+                    var aoeTargets = dpsSettings.DPSAoETargets;
+                    if (aoeTargets == null || maxHit < aoeTargets)
                         return Stop(false, AutoRotationMonitor.Active
-                            ? $"Not enough enemies: would hit {maxHit}, needs {cfg.DPSSettings.DPSAoETargets?.ToString() ?? "(AoE disabled)"}"
+                            ? $"Not enough enemies: would hit {maxHit}, needs {aoeTargets?.ToString() ?? "(AoE disabled)"}"
                             : "", 0, target);
 
                 }
@@ -992,7 +1108,7 @@ internal unsafe class AutoRotationController
                 if (TimeMoving.TotalMilliseconds > 0 && castTime > 0 && !orbwalking)
                     return Stop(false, "Waiting: moving and the action has a cast time", outAct, OverrideTarget);
 
-                if (cfg.DPSSettings.DPSAlwaysHardTarget && OverrideTarget is not null)
+                if (dpsSettings.DPSAlwaysHardTarget && OverrideTarget is not null)
                     Svc.Targets.Target = OverrideTarget;
 
                 var canUseSelf = s && sheet.CanTargetSelf;
@@ -1000,17 +1116,18 @@ internal unsafe class AutoRotationController
                 var acRangeCheck = ActionManager.GetActionInRangeOrLoS(outAct, player.GameObject(), OverrideTarget is null ? player.GameObject() : OverrideTarget.Struct());
                 var inRange = acRangeCheck is 0 or 565 || canUseSelf || areaTargeted;
 
-                if (targetsHostile && OverrideTarget is not null)
-                {
-                    Svc.GameConfig.TryGet(Dalamud.Game.Config.UiControlOption.AutoFaceTargetOnAction, out uint original);
-                    Svc.GameConfig.Set(Dalamud.Game.Config.UiControlOption.AutoFaceTargetOnAction, 1);
-                    Vector3 pos = new(Player.Object.Position.X, Player.Object.Position.Y, Player.Object.Position.Z);
-                    ActionManager.Instance()->AutoFaceTargetPosition(&pos, OverrideTarget.GameObjectId);
-                    Svc.GameConfig.Set(Dalamud.Game.Config.UiControlOption.AutoFaceTargetOnAction, original);
-                }
-
                 if (inRange)
                 {
+                    // Only turn to face the target when the action is actually going out
+                    if (targetsHostile && OverrideTarget is not null)
+                    {
+                        Svc.GameConfig.TryGet(Dalamud.Game.Config.UiControlOption.AutoFaceTargetOnAction, out uint original);
+                        Svc.GameConfig.Set(Dalamud.Game.Config.UiControlOption.AutoFaceTargetOnAction, 1);
+                        Vector3 pos = new(Player.Object.Position.X, Player.Object.Position.Y, Player.Object.Position.Z);
+                        ActionManager.Instance()->AutoFaceTargetPosition(&pos, OverrideTarget.GameObjectId);
+                        Svc.GameConfig.Set(Dalamud.Game.Config.UiControlOption.AutoFaceTargetOnAction, original);
+                    }
+
                     WouldLikeToGroundTarget = areaTargeted;
                     var ret = ActionManager.Instance()->UseAction(ActionType.Action, Service.Configuration.ActionChanging ? gameAct : outAct, targetId);
                     WouldLikeToGroundTarget = false;
@@ -1141,7 +1258,7 @@ internal unsafe class AutoRotationController
             var outAct = attributes.ReplaceSkill.ActionIDs.FirstOrDefault();
             var customReplaceType = CustomActionHelper.GetTypeByAttribute(attributes.AutoAction!);
             var customReplaced = CustomActionHelper.CustomActionEnabled(customReplaceType);
-            var customCombo = Service.ActionReplacer.CustomCombos.FirstOrDefault(x => x.Preset == preset);
+            var customCombo = Service.ActionReplacer.ComboFor(preset);
             foreach (var act in attributes.ReplaceSkill.ActionIDs)
             {
                 var actToCheck = customReplaced ? CustomActionHelper.GetActionId(customReplaceType) : act;
@@ -1164,63 +1281,83 @@ internal unsafe class AutoRotationController
 
     public class DPSTargeting
     {
-        private static bool Query(IBattleChara chara) =>
+        /// Whether an enemy can be attacked. The limits are the same for every enemy, so the
+        /// caller works them out once; the cheapest checks come first.
+        private static bool Query(IBattleChara chara, float maxRange, float maxHeight, bool onlyAttackInCombat) =>
             !chara.IsDead &&
-            GetTargetCurrentHP(chara, true) > 0 &&
             chara.IsTargetable &&
             chara.IsHostile() &&
-            IsInRange(chara, InBossEncounter() && cfg.DPSSettings.IgnoreRangeInBoss ? 50f : cfg.DPSSettings.MaxDistance) &&
-            GetTargetHeightDifference(chara) <= (InBossEncounter() && cfg.DPSSettings.IgnoreRangeInBoss ? 100f : cfg.DPSSettings.MaxDistance) &&
+            GetTargetCurrentHP(chara, true) > 0 &&
+            IsInRange(chara, maxRange) &&
+            GetTargetHeightDifference(chara) <= maxHeight &&
             !chara.IsInvincible &&
             !Service.Configuration.IgnoredNPCs.ContainsKey(chara.BaseId) &&
-            ((cfg.DPSSettings.OnlyAttackInCombat && chara.Struct()->InCombat) || !cfg.DPSSettings.OnlyAttackInCombat) &&
+            (!onlyAttackInCombat || chara.Struct()->InCombat) &&
             IsInLineOfSight(chara);
 
         /// For the Debug tab: the first reason <see cref="Query" /> rejects an enemy, or null
         /// if it is a valid target. Keep in step with <see cref="Query" />.
         internal static string? WhyNotATarget(IBattleChara chara)
         {
-            var ignoreRange = InBossEncounter() && cfg.DPSSettings.IgnoreRangeInBoss;
+            var settings = cfg.DPSSettings;
+            var maxDistance = settings.MaxDistance;
+            var ignoreRange = settings.IgnoreRangeInBoss && InBossEncounter();
             if (chara.IsDead) return "Dead";
-            if (GetTargetCurrentHP(chara, true) <= 0) return "Pending HP is 0 (about to die)";
             if (!chara.IsTargetable) return "Not targetable";
             if (!chara.IsHostile()) return "Not hostile";
-            if (!IsInRange(chara, ignoreRange ? 50f : cfg.DPSSettings.MaxDistance)) return "Beyond max distance";
-            if (GetTargetHeightDifference(chara) > (ignoreRange ? 100f : cfg.DPSSettings.MaxDistance)) return "Height difference too large";
+            if (GetTargetCurrentHP(chara, true) <= 0) return "Pending HP is 0 (about to die)";
+            if (!IsInRange(chara, ignoreRange ? 50f : maxDistance)) return "Beyond max distance";
+            if (GetTargetHeightDifference(chara) > (ignoreRange ? 100f : maxDistance)) return "Height difference too large";
             if (chara.IsInvincible) return "Invincible";
             if (Service.Configuration.IgnoredNPCs.ContainsKey(chara.BaseId)) return "On the ignored NPC list";
-            if (cfg.DPSSettings.OnlyAttackInCombat && !chara.Struct()->InCombat) return "Not in combat (Only Attack in Combat)";
+            if (settings.OnlyAttackInCombat && !chara.Struct()->InCombat) return "Not in combat (Only Attack in Combat)";
             if (!IsInLineOfSight(chara)) return "Not in line of sight";
             return null;
         }
 
+        /// Every enemy Auto-Rotation may attack. Built once per frame, however often it is asked for.
         public static IEnumerable<IBattleChara> BaseSelection
         {
             get
             {
-                var validTargets = Svc.Objects.GetBattleCharas()
-                    .Where(Query)
+                RefreshFrameCache();
+                return _baseSelection ??= BuildBaseSelection();
+            }
+        }
+
+        private static List<IBattleChara> BuildBaseSelection()
+        {
+            var settings = cfg.DPSSettings;
+            var maxDistance = settings.MaxDistance;
+            var ignoreRange = settings.IgnoreRangeInBoss && InBossEncounter();
+            var maxRange = ignoreRange ? 50f : maxDistance;
+            var maxHeight = ignoreRange ? 100f : maxDistance;
+            var onlyAttackInCombat = settings.OnlyAttackInCombat;
+
+            var validTargets = Svc.Objects.GetBattleCharas()
+                .Where(x => Query(x, maxRange, maxHeight, onlyAttackInCombat))
+                .ToList();
+
+            var fatePriority = settings.FATEPriority;
+            var questPriority = settings.QuestPriority;
+            if (fatePriority || questPriority)
+            {
+                bool playerInFate = fatePriority && InFATE();
+
+                var priorityMatches = validTargets
+                    .Where(x =>
+                        (playerInFate && x.Struct()->FateId != 0) ||
+                        (questPriority && IsQuestMob(x)))
                     .ToList();
 
-                if (cfg.DPSSettings.FATEPriority || cfg.DPSSettings.QuestPriority)
-                {
-                    bool playerInFate = cfg.DPSSettings.FATEPriority && InFATE();
-
-                    var priorityMatches = validTargets
-                        .Where(x =>
-                            (playerInFate && x.Struct()->FateId != 0) ||
-                            (cfg.DPSSettings.QuestPriority && IsQuestMob(x)))
-                        .ToList();
-
-                    if (priorityMatches.Count > 0)
-                        validTargets = priorityMatches;
-                }
-
-                if (cfg.DPSSettings.TreasureHuntPriority)
-                    validTargets = RestrictToTreasureHuntKillOrder(validTargets);
-
-                return validTargets;
+                if (priorityMatches.Count > 0)
+                    validTargets = priorityMatches;
             }
+
+            if (settings.TreasureHuntPriority)
+                validTargets = RestrictToTreasureHuntKillOrder(validTargets);
+
+            return validTargets;
         }
 
         private static List<IBattleChara> RestrictToTreasureHuntKillOrder(List<IBattleChara> targets)
@@ -1352,17 +1489,25 @@ internal unsafe class AutoRotationController
 
         internal static IOrderedEnumerable<IBattleChara?> HealTargets()
         {
+            var settings = cfg.HealerSettings;
+            var includeShields = settings.IncludeShields;
+            var hpp = settings.SingleTargetHPP;
+            var regenHpp = settings.SingleTargetRegenHPP;
+            var excogHpp = settings.SingleTargetExcogHPP;
+
+            // BattleChara searches the object table on every read, so it is read once per member
             return GetPartyMembers()
-                .Where(x => !x.BattleChara.IsDead &&
-                            x.BattleChara.IsTargetable &&
-                            GetTargetDistance(x.BattleChara) <= QueryRange &&
-                            !TargetHasImmortality(x.BattleChara) &&
-                            !StatusCache.HasStatusInCacheList(StatusCache.DoNotHealStatuses, x.BattleChara) &&
-                            GetTargetHPPercent(x.BattleChara, cfg.HealerSettings.IncludeShields) <=
-                            SingleTargetThreshold(x.BattleChara) &&
-                            IsInLineOfSight(x.BattleChara))
                 .Select(x => x.BattleChara)
-                .OrderBy(x => TargetHasTrueInvuln(x));
+                .Where(x => x is not null &&
+                            !x.IsDead &&
+                            x.IsTargetable &&
+                            GetTargetDistance(x) <= QueryRange &&
+                            !TargetHasImmortality(x) &&
+                            !StatusCache.HasStatusInCacheList(StatusCache.DoNotHealStatuses, x) &&
+                            GetTargetHPPercent(x, includeShields) <=
+                            (TargetHasExcog(x) ? excogHpp : TargetHasRegen(x) ? regenHpp : hpp) &&
+                            IsInLineOfSight(x))
+                .OrderBy(x => TargetHasTrueInvuln(x!));
         }
 
         /// The HP% at or below which a party member is healed, which is lower if they have a regen or Excogitation.
@@ -1387,18 +1532,23 @@ internal unsafe class AutoRotationController
 
         internal static bool CanAoEHeal(uint outAct = 0)
         {
-            int healableCount = GetPartyMembers()
-                .Count(x => x.BattleChara is not null &&
-                            !x.BattleChara.IsDead &&
-                            x.BattleChara.IsTargetable &&
-                            !x.IsOutOfPartyNPC &&
-                            !(x.BattleChara.SafeStatusList?.Any(s => StatusCache.DoNotHealStatuses.Contains(s.StatusId)) ?? false) &&
-                            (outAct == 0
-                                ? GetTargetDistance(x.BattleChara) <= 20f
-                                : InActionRange(outAct, x.BattleChara)) &&
-                            GetTargetHPPercent(x.BattleChara, cfg.HealerSettings.IncludeShields) <= cfg.HealerSettings.AoETargetHPP);
+            var settings = cfg.HealerSettings;
+            var includeShields = settings.IncludeShields;
+            var aoeHpp = settings.AoETargetHPP;
 
-            return healableCount >= cfg.HealerSettings.AoEHealTargetCount;
+            // BattleChara searches the object table on every read, so it is read once per member
+            int healableCount = GetPartyMembers()
+                .Count(x => !x.IsOutOfPartyNPC &&
+                            x.BattleChara is { } chara &&
+                            !chara.IsDead &&
+                            chara.IsTargetable &&
+                            !(chara.SafeStatusList?.Any(s => StatusCache.DoNotHealStatuses.Contains(s.StatusId)) ?? false) &&
+                            (outAct == 0
+                                ? GetTargetDistance(chara) <= 20f
+                                : InActionRange(outAct, chara)) &&
+                            GetTargetHPPercent(chara, includeShields) <= aoeHpp);
+
+            return healableCount >= settings.AoEHealTargetCount;
         }
 
         private static bool TargetHasRegen(IBattleChara target)

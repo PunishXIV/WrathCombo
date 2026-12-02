@@ -51,9 +51,20 @@ public class AutoRotationConfigIPCWrapper(AutoRotationConfig? config)
         }
     }
 
-    public DPSSettingsIPCWrapper DPSSettings => new(config.DPSSettings);
+    private DPSSettingsIPCWrapper? _dpsSettings;
+    private HealerSettingsIPCWrapper? _healerSettings;
 
-    public HealerSettingsIPCWrapper HealerSettings => new(config.HealerSettings);
+    // These are read many times a frame, so the wrappers are kept rather than
+    // made on every read, and only remade if the settings object is swapped out
+    public DPSSettingsIPCWrapper DPSSettings =>
+        _dpsSettings is { } dps && ReferenceEquals(dps.Source, config.DPSSettings)
+            ? dps
+            : _dpsSettings = new(config.DPSSettings);
+
+    public HealerSettingsIPCWrapper HealerSettings =>
+        _healerSettings is { } healer && ReferenceEquals(healer.Source, config.HealerSettings)
+            ? healer
+            : _healerSettings = new(config.HealerSettings);
 
     public bool OrbwalkerIntegration
     {
@@ -108,6 +119,8 @@ public class AutoRotationConfigIPCWrapper(AutoRotationConfig? config)
 
 public class DPSSettingsIPCWrapper(DPSSettings settings)
 {
+    internal DPSSettings Source => settings;
+
     public bool FATEPriority
     {
         get
@@ -208,6 +221,8 @@ public class DPSSettingsIPCWrapper(DPSSettings settings)
 
 public class HealerSettingsIPCWrapper(HealerSettings settings)
 {
+    internal HealerSettings Source => settings;
+
     public int SingleTargetHPP =>
         P.UIHelper.AutoRotationConfigControlled("SingleTargetHPP")?.state
         ?? settings.SingleTargetHPP;

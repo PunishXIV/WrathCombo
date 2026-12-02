@@ -76,9 +76,6 @@ internal abstract partial class CustomComboFunctions
 
     public static unsafe bool InBossEncounter()
     {
-        if (NearbyBosses.Count() == 0)
-            return false;
-
         foreach (var boss in NearbyBosses)
         {
             var plate = boss.GetNameplateKind();

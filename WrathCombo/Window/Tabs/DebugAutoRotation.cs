@@ -389,7 +389,10 @@ internal static class DebugAutoRotation
             Debug.CustomStyleText("Heal target:", heal.Target ?? "None");
             Debug.CustomStyleText("AoE heal wanted:", heal.AoEHeal);
             Debug.CustomStyleText("Needs heal:", heal.NeedsHeal);
-            Debug.CustomStyleText("A heal action is ready:", heal.HealActionReady);
+            // The heal rotations are only run to answer this once a heal is due
+            var healDue = heal.NeedsHeal && heal.WaitedSeconds >= settings.HealDelay;
+            Debug.CustomStyleText("A heal action is ready:",
+                healDue ? heal.HealActionReady : "Not checked until a heal is due");
             Debug.CustomStyleText("Heal delay:", $"waited {heal.WaitedSeconds:F1}s of {settings.HealDelay}s");
             Debug.CustomStyleText("Healing now:", heal.CanHeal, optionalColor: heal.CanHeal ? Theme.Success : null);
         }

@@ -197,8 +197,6 @@ public class UIHelper(Leasing leasing)
     internal (string controllers, int state)? AutoRotationConfigControlled(
         string configName)
     {
-        var configOption = Enum.Parse<AutoRotationConfigOption>(configName);
-
         if (_autoRotationConfigsUpdated != _leasing.AutoRotationConfigsUpdated)
             AutoRotationConfigsControlled.Clear();
 
@@ -217,7 +215,8 @@ public class UIHelper(Leasing leasing)
         if ((AutoRotationConfigsControlled.TryGetValue(configName,
                  out var configNotControlled) &&
              string.IsNullOrEmpty(configNotControlled.controllers)) ||
-            _leasing.CheckAutoRotationConfigControlled(configOption) is null)
+            // Parsed only here: this is read many times a frame, and the cache above answers nearly all of them
+            _leasing.CheckAutoRotationConfigControlled(Enum.Parse<AutoRotationConfigOption>(configName)) is null)
         {
             if (string.IsNullOrEmpty(configNotControlled.controllers))
             {

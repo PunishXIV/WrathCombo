@@ -35,6 +35,22 @@ internal sealed class ActionReplacer : IDisposable
     private readonly Hook<IsActionReplaceableDelegate> isActionReplaceableHook;
     public readonly Dictionary<uint, uint> LastActionInvokeFor = [];
 
+    private Dictionary<Preset, CustomCombo>? _combosByPreset;
+
+    /// <summary> Gets the combo for a preset, or null if it has none. </summary>
+    public CustomCombo? ComboFor(Preset preset)
+    {
+        if (_combosByPreset is null)
+        {
+            var lookup = new Dictionary<Preset, CustomCombo>(CustomCombos.Count);
+            foreach (var combo in CustomCombos)
+                lookup.TryAdd(combo.Preset, combo);
+            _combosByPreset = lookup;
+        }
+
+        return _combosByPreset.GetValueOrDefault(preset);
+    }
+
     /// <summary> Initializes a new instance of the <see cref="ActionReplacer" /> class. </summary>
     public unsafe ActionReplacer()
     {
