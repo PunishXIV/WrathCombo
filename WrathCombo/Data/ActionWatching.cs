@@ -109,12 +109,7 @@ public static class ActionWatching
 
         if (Service.Configuration.OpCodes is { } codes && codes.GameVersion == Framework.Instance()->GameVersionString)
         {
-            var opCodeName = "";
-            try
-            {
-                opCodeName = Service.Configuration.OpCodesBackup.First(x => x.Version == codes.RetailVersion).Lists.ServerZoneIpcType.First(x => x.Opcode == opCode).Name;
-            }
-            catch { }
+            var opCodeName = GetOpCodeName(codes.RetailVersion, opCode);
 
             if (!string.IsNullOrEmpty(opCodeName))
                 Svc.Log.Verbose($"[OpCodeVerboseAf] Found {opCodeName} on {tar?.Name}");
@@ -127,24 +122,56 @@ public static class ActionWatching
                 SimpleTargetState.UpdateNaturalRegenTick(targetId, newHealth);
             }
 
-            if (opCodeName is "EffectResult" or "EffectResultBasic")
+            // The server batches results, so as well as EffectResult / EffectResultBasic there are
+            // EffectResult4/8/16 and EffectResultBasic4/8/16/32/64, all sharing one layout:
+            // a byte entry count, 3 bytes of padding, then that many fixed-size entries.
+            if (opCodeName.StartsWith("EffectResult", StringComparison.Ordinal))
             {
-                var newHealth = *(uint*)(packet + 28);
-                var globalSequence = *(uint*)(packet + 20);
-                var val = *(uint*)(packet + 16);
-                Svc.Log.Verbose($"[OpCode] Effect Resolved on {tar?.Name} with GS {globalSequence}.");
-                PendingHPChanges.RemoveAll(x => x.globalSequence == globalSequence);
-                SimpleTargetState.UpdateNaturalRegenTick(targetId, newHealth);
+                var basic = opCodeName.StartsWith("EffectResultBasic", StringComparison.Ordinal);
+                var entrySize = basic ? 0x10 : 0x58;
+                var suffix = opCodeName[(basic ? "EffectResultBasic" : "EffectResult").Length..];
+                var maxEntries = suffix.Length == 0 ? 1 : int.TryParse(suffix, out var n) ? n : 1;
+                var count = Math.Min(*(byte*)(packet + 16), maxEntries);
+
+                for (var i = 0; i < count; i++)
+                {
+                    var entry = packet + 20 + i * entrySize;
+                    var globalSequence = *(uint*)entry;
+                    var newHealth = *(uint*)(entry + 8);
+                    Svc.Log.Verbose($"[OpCode] Effect Resolved on {tar?.Name} with GS {globalSequence}.");
+
+                    // A result only resolves this actor's share of the action. Other targets of the
+                    // same AoE (and the caster, for lifesteal) share the sequence but get their own result.
+                    PendingHPChanges.RemoveAll(x => x.globalSequence == globalSequence && x.gameObjectId == targetId);
+                    SimpleTargetState.UpdateNaturalRegenTick(targetId, newHealth);
+                }
             }
 
-            if (opCodeName is "Effect")
-            {
-                //This is an interesting one, for heals you get this right away but if the heal does not actually change HP it
-                //doesn't get resolved above so maybe worth just timing these out after 1.5s if not resolved
-                var globalSequence = *(uint*)(packet + 28);
-                Svc.Framework.RunOnTick(() => PendingHPChanges.RemoveAll(x => x.globalSequence == globalSequence), TimeSpan.FromSeconds(1.5f));
-            }
+            // Effects that never get a result (e.g. a heal that doesn't change HP) are
+            // timed out in SimpleTargetState.UpdatePendingHP.
         }
+    }
+
+    private static Dictionary<int, string>? _opCodeNames;
+    private static string? _opCodeNamesVersion;
+
+    /// <summary> Gets the name of a server zone opcode for the given retail version, or an empty string if unknown. </summary>
+    private static string GetOpCodeName(string retailVersion, int opCode)
+    {
+        if (_opCodeNames is null || _opCodeNamesVersion != retailVersion)
+        {
+            var names = new Dictionary<int, string>();
+            var list = Service.Configuration.OpCodesBackup.FirstOrDefault(x => x.Version == retailVersion)?.Lists?.ServerZoneIpcType;
+            if (list is not null)
+                foreach (var code in list)
+                    if (code?.Name is not null)
+                        names.TryAdd(code.Opcode, code.Name);
+
+            _opCodeNames = names;
+            _opCodeNamesVersion = retailVersion;
+        }
+
+        return _opCodeNames.TryGetValue(opCode, out var name) ? name : "";
     }
 
     private static void ActorControlDetour(uint entityId, uint category, uint arg1, uint arg2, uint arg3, uint arg4, uint arg5, uint arg6, uint arg7, uint arg8, GameObjectId targetId, bool isRecorded)
@@ -279,11 +306,12 @@ public static class ActionWatching
 #endif
 
                     // Event: Heal or Damage
-                    if (effType is ActionEffectType.Heal or ActionEffectType.Damage)
+                    if (effType is ActionEffectType.Heal or ActionEffectType.Damage or ActionEffectType.BlockedDamage or ActionEffectType.ParriedDamage)
                     {
+                        var isHeal = effType is ActionEffectType.Heal;
                         if (partyMembers.TryGetValue(targetId, out var member))
                         {
-                            member.CurrentHP = (uint)(effType == ActionEffectType.Damage
+                            member.CurrentHP = (uint)(!isHeal
                                 ? Math.Min(member.BattleChara.MaxHp, member.CurrentHP - eff.DamageHealValue)
                                 : Math.Min(member.BattleChara.MaxHp, member.CurrentHP + eff.DamageHealValue));
 
@@ -292,7 +320,7 @@ public static class ActionWatching
                         }
 
                         if (Service.Configuration.OpCodes is { } codes && codes.GameVersion == Framework.Instance()->GameVersionString)
-                            PendingHPChanges.Add(new PendingHPChange(effObjectId, eff.DamageHealValue, effType == ActionEffectType.Heal, header->GlobalSequence));
+                            PendingHPChanges.Add(new PendingHPChange(effObjectId, eff.DamageHealValue, isHeal, header->GlobalSequence, currentTick));
                     }
 
                     // Event: MP Gain or MP Loss
@@ -788,5 +816,5 @@ public static class ActionWatching
         Ability = 4,
     }
 
-    public record struct PendingHPChange(ulong gameObjectId, int value, bool positiveChange, uint globalSequence = 0);
+    public record struct PendingHPChange(ulong gameObjectId, int value, bool positiveChange, uint globalSequence = 0, long createdTick = 0);
 }

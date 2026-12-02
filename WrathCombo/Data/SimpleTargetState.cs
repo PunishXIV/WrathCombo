@@ -48,8 +48,15 @@ namespace WrathCombo.Data
 
         }
 
+        // How long an effect may stay pending without the server resolving it,
+        // e.g. a heal that doesn't change HP never gets a result.
+        private const long PendingTimeoutMs = 1500;
+
         public unsafe static void UpdatePendingHP()
         {
+            var now = Environment.TickCount64;
+            ActionWatching.PendingHPChanges.RemoveAll(x => now - x.createdTick > PendingTimeoutMs);
+
             foreach (var o in TargetStates)
             {
                 if (o.GameObjectID.GetObject() is IBattleChara t)
