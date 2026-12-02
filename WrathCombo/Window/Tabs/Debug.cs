@@ -102,7 +102,7 @@ internal class Debug : ConfigWindow, IDisposable
         return $"{status} ({variantControlled})";
     }
 
-    internal new static unsafe void Draw()
+    internal new static void Draw()
     {
         ImGui.Text("This is where you can figure out where it all went wrong.");
         if (PingPluginIPC.CanGetPing)
@@ -110,6 +110,44 @@ internal class Debug : ConfigWindow, IDisposable
 
         ImGuiEx.Spacing(new Vector2(0f, SpacingMedium));
 
+        if (!ImGui.BeginTabBar("###debugTabs"))
+            return;
+
+        if (ImGui.BeginTabItem("General###debugGeneral"))
+        {
+            ImGuiEx.Spacing(new Vector2(0f, SpacingSmall));
+            DrawGeneral();
+            ImGui.EndTabItem();
+        }
+
+        if (ImGui.BeginTabItem("Auto-Rotation###debugAutoRotation"))
+        {
+            ImGuiEx.Spacing(new Vector2(0f, SpacingSmall));
+            DrawAutoRotation();
+            ImGui.EndTabItem();
+        }
+
+        ImGui.EndTabBar();
+    }
+
+    private static void DrawAutoRotation()
+    {
+        DebugAutoRotation.Draw();
+
+        if (AutoRotationController.cfg is not null && ImGui.CollapsingHeader("Heal Targets"))
+        {
+            ImGui.Indent();
+            foreach (var t in AutoRotationController.HealerTargeting.HealTargets())
+            {
+                if (ImGui.CollapsingHeader($"{t.Name} ({t.SafeGameObjectId})###{t.SafeGameObjectId}"))
+                    DrawTargetInfo(t);
+            }
+            ImGui.Unindent();
+        }
+    }
+
+    private static unsafe void DrawGeneral()
+    {
         DebugDiagnostics.Draw();
 
         #region Debug Walking
@@ -1411,22 +1449,6 @@ internal class Debug : ConfigWindow, IDisposable
             ImGui.Unindent();
         }
 
-        if (ImGui.CollapsingHeader("Auto-Rotation Info"))
-        {
-            ImGui.Indent();
-            if (ImGui.CollapsingHeader("Heal Targets"))
-            {
-                ImGui.Indent();
-                foreach (var t in AutoRotationController.HealerTargeting.HealTargets())
-                {
-                    if (ImGui.CollapsingHeader($"{t.Name}###{t.SafeGameObjectId}"))
-                        DrawTargetInfo(t);
-                }
-                ImGui.Unindent();
-            }
-            ImGui.Unindent();
-        }
-
         if (ImGui.CollapsingHeader("Pending HP"))
         {
             ImGui.Indent();
@@ -1903,7 +1925,7 @@ internal class Debug : ConfigWindow, IDisposable
     }
 
     // Custom 2-Column Styling
-    static void CustomStyleText(string firstColumn, object? secondColumn, bool useMonofont = false, Vector4? optionalColor = null)
+    internal static void CustomStyleText(string firstColumn, object? secondColumn, bool useMonofont = false, Vector4? optionalColor = null)
     {
         ImGui.Columns(2, border: false);
         if (!string.IsNullOrEmpty(firstColumn))

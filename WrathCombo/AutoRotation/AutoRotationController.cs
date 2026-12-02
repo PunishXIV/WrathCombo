@@ -46,9 +46,9 @@ internal unsafe class AutoRotationController
     static bool _lockedST = false;
     static bool _lockedAoE = false;
 
-    static DateTime? TimeToHeal;
+    internal static DateTime? TimeToHeal;
 
-    const float QueryRange = 30f;
+    internal const float QueryRange = 30f;
 
     public static bool WouldLikeToGroundTarget;
     public static bool Paused;
@@ -59,7 +59,7 @@ internal unsafe class AutoRotationController
     public static int AutorotRaidwides = 0;
     public static bool TankbusterHandled = false;
 
-    private static Dictionary<Preset, bool> _autoActions => Presets.GetJobAutorots;
+    internal static Dictionary<Preset, bool> _autoActions => Presets.GetJobAutorots;
 
     public AutoRotationController()
     {
@@ -163,20 +163,32 @@ internal unsafe class AutoRotationController
         }
     }
 
-    static bool CombatBypass => DPSTargeting.BaseSelection.Any(x => (cfg.BypassQuest && IsQuestMob(x)) || (cfg.BypassFATE && x.Struct()->FateId != 0 && InFATE()));
-    static bool NotInCombat => !GetPartyMembers().Any(x => x.BattleChara is not null && x.BattleChara.Struct()->InCombat && !x.IsOutOfPartyNPC) || PartyEngageDuration().TotalSeconds < cfg.CombatDelay;
+    internal static bool CombatBypass => DPSTargeting.BaseSelection.Any(x => (cfg.BypassQuest && IsQuestMob(x)) || (cfg.BypassFATE && x.Struct()->FateId != 0 && InFATE()));
+    internal static bool NotInCombat => !GetPartyMembers().Any(x => x.BattleChara is not null && x.BattleChara.Struct()->InCombat && !x.IsOutOfPartyNPC) || PartyEngageDuration().TotalSeconds < cfg.CombatDelay;
 
-    private static bool ShouldSkipAutorotation()
+    /// The first condition preventing this run, or null if it should go ahead.
+    private static string? SkipReason()
     {
-        return !cfg.Enabled
-               || !Player.Available
-               || Player.Object.IsDead
-               || IsOccupied()
-               || Player.Mounted
-               || !EzThrottler.Throttle("Autorot", cfg.Throttler)
-               || (ActionManager.Instance()->QueuedActionId > 0)
-               || Player.Object.HasRaiseInvincibility
-               || Paused;
+        if (!cfg.Enabled) return "Auto-Rotation is disabled";
+        if (!Player.Available) return "Player is not available";
+        if (Player.Object.IsDead) return "Player is dead";
+        if (IsOccupied()) return "Player is occupied";
+        if (Player.Mounted) return "Player is mounted";
+        if (!EzThrottler.Throttle("Autorot", cfg.Throttler)) return AutoRotationMonitor.Throttled;
+        if (ActionManager.Instance()->QueuedActionId > 0) return "An action is already queued";
+        if (Player.Object.HasRaiseInvincibility) return "Player has raise invincibility";
+        if (Paused) return "Auto-Rotation is paused";
+        return null;
+    }
+
+    /// Uses an action outside of the preset pipeline, and records it for the Debug tab.
+    private static bool UseLogged(string source, uint action, ulong? targetId = null)
+    {
+        var ret = targetId is { } id
+            ? ActionManager.Instance()->UseAction(ActionType.Action, action, id)
+            : ActionManager.Instance()->UseAction(ActionType.Action, action);
+        AutoRotationMonitor.Used(source, action, targetId.GetObject(), ret);
+        return ret;
     }
 
     internal static void Run()
@@ -187,8 +199,11 @@ internal unsafe class AutoRotationController
             OverrideTarget = null;
 
         // Early exit for all conditions that should prevent autorotation
-        if (ShouldSkipAutorotation())
+        if (SkipReason() is { } skipReason)
+        {
+            AutoRotationMonitor.RunStopped(skipReason);
             return;
+        }
 
         uint _ = 0;
 
@@ -208,11 +223,17 @@ internal unsafe class AutoRotationController
 
         // Only run in combat if required
         if (cfg.InCombatOnly && NotInCombat && !CombatBypass)
+        {
+            AutoRotationMonitor.RunStopped("Only in Combat is on and the party is not in combat (or the combat delay has not passed)");
             return;
+        }
 
         // Check for Pyretic / Reasons to stop
         if (cfg.DPSSettings.UnTargetAndDisableForPenalty && PlayerHasActionPenalty(true))
+        {
+            AutoRotationMonitor.RunStopped("Player has an action penalty status (Pyretic, Acceleration Bomb, ...)");
             return;
+        }
 
         // Healer logic
         bool isHealer = Player.Object?.Role is CombatRole.Healer ||
@@ -274,6 +295,10 @@ internal unsafe class AutoRotationController
                        && (DateTime.Now - TimeToHeal.Value).TotalSeconds >= cfg.HealerSettings.HealDelay
                        && actCheck;
 
+        if (AutoRotationMonitor.Active)
+            AutoRotationMonitor.Heal = new(isHealer, AutoRotationMonitor.Label(healTarget), aoeheal, needsHeal, actCheck, canHeal,
+                TimeToHeal is null ? 0 : (DateTime.Now - TimeToHeal.Value).TotalSeconds, Environment.TickCount64);
+
         // Healer cleanse/rez logic
         if (isHealer ||
             (Player.Job is Job.SMN or Job.RDM && cfg.HealerSettings.AutoRezDPSJobs) ||
@@ -307,6 +332,7 @@ internal unsafe class AutoRotationController
         }
 
         ProcessAutoActions(ref _, canHeal, false);
+        AutoRotationMonitor.RunCompleted();
     }
 
     public static IEnumerable<uint> TankbusterActions =
@@ -341,7 +367,7 @@ internal unsafe class AutoRotationController
                 if (act == AST.Bole) act = AST.Play2;
                 if (act == AST.Spire) act = AST.Play3;
                 WouldLikeToGroundTarget = ActionSheet.TryGetValue(act, out var s) && s.TargetArea;
-                ActionManager.Instance()->UseAction(ActionType.Action, act is SGE.Eukrasia ? act.Retarget(SimpleTarget.Self) : act.Retarget(safeGameObjectId.GetObject()), safeGameObjectId!.Value);
+                UseLogged("Tankbuster", act is SGE.Eukrasia ? act.Retarget(SimpleTarget.Self) : act.Retarget(safeGameObjectId.GetObject()), safeGameObjectId!.Value);
                 WouldLikeToGroundTarget = false;
                 if (act != SGE.Eukrasia)
                     TankbusterHandled = true;
@@ -408,7 +434,7 @@ internal unsafe class AutoRotationController
             if (AbleToCast(spell))
             {
                 WouldLikeToGroundTarget = ActionSheet.TryGetValue(spell, out var s) && s.TargetArea;
-                ActionManager.Instance()->UseAction(ActionType.Action, spell);
+                UseLogged("Raidwide", spell);
                 WouldLikeToGroundTarget = false;
                 return;
             }
@@ -448,15 +474,24 @@ internal unsafe class AutoRotationController
             var attributes = entry.Attributes;
             var action = attributes.AutoAction!;
 
+            uint gameAct = attributes.ReplaceSkill!.ActionIDs.First();
+
             // Skip if locked
             if ((action.IsAoE && LockedST) || (!action.IsAoE && LockedAoE))
+            {
+                AutoRotationMonitor.Trace(entry.Preset, attributes, gameAct, 0, null,
+                    action.IsAoE ? "Skipped: locked to single target" : "Skipped: locked to AoE");
                 continue;
+            }
 
-            uint gameAct = attributes.ReplaceSkill!.ActionIDs.First();
             var status = ActionManager.Instance()->GetActionStatus(ActionType.Action, gameAct, checkCastingActive: false, checkRecastActive: false);
 
             if (!ActionLearned(gameAct) || status == 581)
+            {
+                AutoRotationMonitor.Trace(entry.Preset, attributes, gameAct, 0, null,
+                    status == 581 ? "Skipped: replaced action is unusable here (status 581)" : "Skipped: replaced action is not learned");
                 continue;
+            }
 
             if (action.IsHeal)
             {
@@ -517,7 +552,7 @@ internal unsafe class AutoRotationController
 
                 if (Player.Object is not null && ActionManager.CanUseActionOnTarget(spell, SimpleTarget.FocusTarget.GameObject()) && !OutOfRange(spell, Player.Object, SimpleTarget.FocusTarget) && ActionManager.Instance()->GetActionStatus(ActionType.Action, spell) == 0)
                 {
-                    ActionManager.Instance()->UseAction(ActionType.Action, regenSpell, SimpleTarget.FocusTarget.GameObjectId);
+                    UseLogged("Pre-emptive HoT", regenSpell, SimpleTarget.FocusTarget.GameObjectId);
                     return;
                 }
             }
@@ -560,7 +595,7 @@ internal unsafe class AutoRotationController
 
                 if (ActionManager.Instance()->GetActionStatus(ActionType.Action, spell) == 0)
                 {
-                    ActionManager.Instance()->UseAction(ActionType.Action, prepSpell);
+                    UseLogged("Pre-emptive Shield", prepSpell);
                     return;
                 }
             }
@@ -582,7 +617,7 @@ internal unsafe class AutoRotationController
 
                 if (Player.Object is not null && ActionManager.CanUseActionOnTarget(spell, SimpleTarget.FocusTarget.GameObject()) && !OutOfRange(spell, Player.Object, SimpleTarget.FocusTarget) && ActionManager.Instance()->GetActionStatus(ActionType.Action, spell) == 0)
                 {
-                    ActionManager.Instance()->UseAction(ActionType.Action, spell, SimpleTarget.FocusTarget.GameObjectId);
+                    UseLogged("Pre-emptive Shield", spell, SimpleTarget.FocusTarget.GameObjectId);
                     return;
                 }
             }
@@ -643,7 +678,7 @@ internal unsafe class AutoRotationController
             {
                 if (resSpell == OccultCrescent.Revive || resSpell == OccultCrescent.OccultRaise)
                 {
-                    ActionManager.Instance()->UseAction(ActionType.Action, resSpell, member.BattleChara.GameObjectId);
+                    UseLogged("Raise", resSpell, member.BattleChara.GameObjectId);
                     return;
                 }
 
@@ -656,7 +691,7 @@ internal unsafe class AutoRotationController
                         {
                             if (ActionManager.Instance()->GetActionStatus(ActionType.Action, RoleActions.Magic.Swiftcast) == 0)
                             {
-                                ActionManager.Instance()->UseAction(ActionType.Action, RoleActions.Magic.Swiftcast);
+                                UseLogged("Raise", RoleActions.Magic.Swiftcast);
                                 return;
                             }
                         }
@@ -664,7 +699,7 @@ internal unsafe class AutoRotationController
 
                     if (LocalPlayer.HasStatus(RoleActions.Magic.Buffs.Swiftcast) || LocalPlayer.HasStatus(RDM.Buffs.Dualcast) || !IsMoving())
                     {
-                        ActionManager.Instance()->UseAction(ActionType.Action, resSpell, member.BattleChara.GameObjectId);
+                        UseLogged("Raise", resSpell, member.BattleChara.GameObjectId);
                         return;
                     }
                 }
@@ -673,13 +708,13 @@ internal unsafe class AutoRotationController
                 {
                     if (ActionReady(RoleActions.Magic.Swiftcast) && !LocalPlayer.HasStatus(RDM.Buffs.Dualcast))
                     {
-                        ActionManager.Instance()->UseAction(ActionType.Action, RoleActions.Magic.Swiftcast);
+                        UseLogged("Raise", RoleActions.Magic.Swiftcast);
                         return;
                     }
 
                     if (ActionManager.GetAdjustedCastTime(ActionType.Action, resSpell) == 0)
                     {
-                        ActionManager.Instance()->UseAction(ActionType.Action, resSpell, member.BattleChara.GameObjectId);
+                        UseLogged("Raise", resSpell, member.BattleChara.GameObjectId);
                     }
 
                 }
@@ -689,7 +724,7 @@ internal unsafe class AutoRotationController
                     {
                         if (ActionManager.Instance()->GetActionStatus(ActionType.Action, RoleActions.Magic.Swiftcast) == 0)
                         {
-                            ActionManager.Instance()->UseAction(ActionType.Action, RoleActions.Magic.Swiftcast);
+                            UseLogged("Raise", RoleActions.Magic.Swiftcast);
                             return;
                         }
                     }
@@ -699,7 +734,7 @@ internal unsafe class AutoRotationController
 
                         if ((cfg is not null) && ((cfg.HealerSettings.AutoRezRequireSwift && ActionManager.GetAdjustedCastTime(ActionType.Action, resSpell) == 0) || !cfg.HealerSettings.AutoRezRequireSwift))
                         {
-                            ActionManager.Instance()->UseAction(ActionType.Action, resSpell, member.BattleChara.GameObjectId);
+                            UseLogged("Raise", resSpell, member.BattleChara.GameObjectId);
                         }
                     }
                 }
@@ -721,7 +756,7 @@ internal unsafe class AutoRotationController
             if (res is 0 or 565)
             {
                 Svc.Log.Debug($"Cleansing {memberBC.Name}");
-                ActionManager.Instance()->UseAction(ActionType.Action, cleanseSpell.Retarget(memberBC), memberBC.GameObjectId);
+                UseLogged("Cleanse", cleanseSpell.Retarget(memberBC), memberBC.GameObjectId);
             }
         }
     }
@@ -741,7 +776,7 @@ internal unsafe class AutoRotationController
             var enemiesTargeting = Svc.Objects.GetBattleCharas().Count(x => x.IsTargetable && x.IsHostile() && x.TargetObjectId == member.BattleChara.GameObjectId);
             if (enemiesTargeting > 0 && !member.BattleChara.HasStatus(SGE.Buffs.Kardion))
             {
-                ActionManager.Instance()->UseAction(ActionType.Action, SGE.Kardia.Retarget(member.BattleChara), member.BattleChara.GameObjectId);
+                UseLogged("Kardia", SGE.Kardia.Retarget(member.BattleChara), member.BattleChara.GameObjectId);
                 return;
             }
         }
@@ -777,8 +812,16 @@ internal unsafe class AutoRotationController
     private static bool AutomateHealing(Preset preset, PresetStorage.PresetData attributes, uint gameAct)
     {
         var mode = cfg.HealerRotationMode;
-        if (Player.Object?.IsCasting() is true) return false;
-        if (Environment.TickCount64 < HealThrottle) return false;
+        if (Player.Object?.IsCasting() is true)
+        {
+            AutoRotationMonitor.Trace(preset, attributes, gameAct, 0, null, "Waiting: player is casting");
+            return false;
+        }
+        if (Environment.TickCount64 < HealThrottle)
+        {
+            AutoRotationMonitor.Trace(preset, attributes, gameAct, 0, null, "Waiting: heal throttle");
+            return false;
+        }
 
         if (attributes.AutoAction!.IsAoE)
         {
@@ -856,7 +899,14 @@ internal unsafe class AutoRotationController
                 return false;
 
             if (ActionManager.Instance()->QueuedActionId != 0)
-                return true;
+                return Stop(true, "Waiting: an action is already queued");
+
+            // Records why this preset did (not) act, for the Debug tab
+            bool Stop(bool result, string outcome, uint outAction = 0, IGameObject? on = null)
+            {
+                AutoRotationMonitor.Trace(preset, attributes, gameAct, outAction, on, outcome);
+                return result;
+            }
 
             var autoTarget = DPSTargeting.BaseSelection.MaxBy(x => NumberOfEnemiesInRange(OriginalHook(gameAct), x, true));
             var manualTarget = SimpleTarget.HardTarget;
@@ -867,7 +917,8 @@ internal unsafe class AutoRotationController
             var useAutoTarget = cfg.DPSRotationMode != DPSRotationMode.Manual || (cfg.DPSRotationMode == DPSRotationMode.Manual && cfg.DPSSettings.AoEIgnoreManual && (!cfg.DPSSettings.AoEOnlyWhenTargeting || manualTarget is not null));
             target = useAutoTarget ? autoTarget : manualTarget;
 
-            if ((target is not IBattleChara t || (!t.IsHostile() && !t.IsFriendly())) && cfg.PauseWhenNoTarget) return true;
+            if ((target is not IBattleChara t || (!t.IsHostile() && !t.IsFriendly())) && cfg.PauseWhenNoTarget)
+                return Stop(true, "Paused: no target (Pause When No Target)");
 
             if (attributes.AutoAction!.IsHeal)
             {
@@ -876,27 +927,30 @@ internal unsafe class AutoRotationController
 
                 uint outAct = OriginalHook(InvokeCombo(preset, attributes, ref gameAct, Player.Object));
                 if (!ActionReady(outAct))
-                    return false;
+                    return Stop(false, "Action not ready", outAct, player);
 
                 var canQueue = outAct.ActionAttackType() is { } type && (type is ActionAttackType.Ability || type is not ActionAttackType.Ability && RemainingGCD <= cfg.QueueWindow);
                 if (!canQueue)
-                    return false;
+                    return Stop(false, "Waiting: outside the queue window", outAct, player);
 
                 if (HealerTargeting.CanAoEHeal(outAct))
                 {
                     var castTime = ActionManager.GetAdjustedCastTime(ActionType.Action, outAct);
                     bool orbwalking = cfg.OrbwalkerIntegration && OrbwalkerIPC.CanOrbwalk;
                     if (TimeMoving.TotalMilliseconds > 0 && castTime > 0 && !orbwalking)
-                        return false;
+                        return Stop(false, "Waiting: moving and the action has a cast time", outAct, player);
 
                     var targetId = player.GameObjectId;
                     var changed = CheckForChangedTarget(gameAct, ref targetId, out var replacedWith);
                     WouldLikeToGroundTarget = ActionSheet.TryGetValue(outAct, out var s) && s.TargetArea;
                     var ret = ActionManager.Instance()->UseAction(ActionType.Action, Service.Configuration.ActionChanging ? gameAct : outAct, targetId);
                     WouldLikeToGroundTarget = false;
+                    AutoRotationMonitor.Used("AoE heal", outAct, targetId.GetObject(), ret, preset);
 
-                    return true;
+                    return Stop(true, ret ? "Used" : "Tried, but the game rejected it", outAct, targetId.GetObject());
                 }
+
+                Stop(false, "Not enough party members need healing in range", outAct, player);
             }
             else
             {
@@ -910,7 +964,9 @@ internal unsafe class AutoRotationController
                         target = st;
 
                     if (cfg.DPSSettings.DPSAoETargets == null || maxHit < cfg.DPSSettings.DPSAoETargets)
-                        return false;
+                        return Stop(false, AutoRotationMonitor.Active
+                            ? $"Not enough enemies: would hit {maxHit}, needs {cfg.DPSSettings.DPSAoETargets?.ToString() ?? "(AoE disabled)"}"
+                            : "", 0, target);
 
                 }
                 ulong targetId = target?.GameObjectId ?? 0;
@@ -919,13 +975,13 @@ internal unsafe class AutoRotationController
 
                 OverrideTarget = target ?? OverrideTarget;
                 uint outAct = OriginalHook(InvokeCombo(preset, attributes, ref gameAct, OverrideTarget));
-                if (outAct is All.Cease) return true;
+                if (outAct is All.Cease) return Stop(true, "Rotation returned Cease (hold everything)", outAct, OverrideTarget);
                 if (!ActionReady(outAct))
-                    return false;
+                    return Stop(false, "Action not ready", outAct, OverrideTarget);
 
                 var canQueue = outAct.ActionAttackType() is { } type && ((type is ActionAttackType.Ability && AnimationLock <= cfg.QueueWindow) || (type is not ActionAttackType.Ability && RemainingGCD <= cfg.QueueWindow));
                 if (!canQueue)
-                    return false;
+                    return Stop(false, "Waiting: outside the queue window", outAct, OverrideTarget);
 
                 var s = ActionSheet.TryGetValue(outAct, out var sheet);
                 var targetsHostile = s && sheet.CanTargetHostile;
@@ -934,7 +990,7 @@ internal unsafe class AutoRotationController
                 bool orbwalking = cfg.OrbwalkerIntegration && OrbwalkerIPC.CanOrbwalk;
 
                 if (TimeMoving.TotalMilliseconds > 0 && castTime > 0 && !orbwalking)
-                    return false;
+                    return Stop(false, "Waiting: moving and the action has a cast time", outAct, OverrideTarget);
 
                 if (cfg.DPSSettings.DPSAlwaysHardTarget && OverrideTarget is not null)
                     Svc.Targets.Target = OverrideTarget;
@@ -963,8 +1019,11 @@ internal unsafe class AutoRotationController
                     else
                         _lockedAoE = false;
 
-                    return true;
+                    AutoRotationMonitor.Used("AoE", outAct, targetId.GetObject(), ret, preset);
+                    return Stop(true, ret ? "Used" : "Tried, but the game rejected it", outAct, targetId.GetObject());
                 }
+
+                Stop(false, AutoRotationMonitor.Active ? $"Out of range or line of sight (game check {acRangeCheck})" : "", outAct, OverrideTarget);
 
             }
             return false;
@@ -981,11 +1040,19 @@ internal unsafe class AutoRotationController
                 return false;
 
             if (ActionManager.Instance()->QueuedActionId != 0)
-                return true;
+                return Stop(true, "Waiting: an action is already queued");
+
+            // Records why this preset did (not) act, for the Debug tab
+            bool Stop(bool result, string outcome, uint outAction = 0, IGameObject? on = null)
+            {
+                AutoRotationMonitor.Trace(preset, attributes, gameAct, outAction, on, outcome);
+                return result;
+            }
 
             var target = GetSingleTarget(mode);
 
-            if ((target is not { } t || (!t.IsHostile() && !t.IsFriendly())) && cfg.PauseWhenNoTarget) return true;
+            if ((target is not { } t || (!t.IsHostile() && !t.IsFriendly())) && cfg.PauseWhenNoTarget)
+                return Stop(true, "Paused: no target (Pause When No Target)");
 
             ulong targetId = target?.GameObjectId ?? 0;
             var changed = CheckForChangedTarget(gameAct, ref targetId, out var replacedWith) && targetId != target?.GameObjectId;
@@ -996,13 +1063,14 @@ internal unsafe class AutoRotationController
             if (outAct >= All.Items)
             {
                 Svc.Log.Debug($"Using item {outAct.ActionName()}");
-                ActionManager.Instance()->UseAction(ActionType.Action, outAct, extraParam: 0xFFFF);
-                return true;
+                var usedItem = ActionManager.Instance()->UseAction(ActionType.Action, outAct, extraParam: 0xFFFF);
+                AutoRotationMonitor.Used("Item", outAct, null, usedItem, preset);
+                return Stop(true, usedItem ? "Used item" : "Tried to use item, but the game rejected it", outAct);
             }
 
             if (!ActionReady(outAct))
             {
-                return false;
+                return Stop(false, "Action not ready", outAct, target);
             }
 
             if (outAct is DNC.ClosedPosition && DNC.DancePartnerResolver() is IBattleChara dp)
@@ -1015,10 +1083,10 @@ internal unsafe class AutoRotationController
             var blockedSelfBuffs = GetCooldown(outAct).CooldownTotal >= 5;
 
             if (cfg.InCombatOnly && NotInCombat && !CombatBypass && !(canUseSelf && cfg.BypassBuffs && !blockedSelfBuffs))
-                return false;
+                return Stop(false, "Not in combat, and not a self-buff allowed out of combat", outAct, target);
 
             if (target is null && !canUseSelf)
-                return false;
+                return Stop(false, "No target, and the action cannot be used on self", outAct);
 
             var areaTargeted = ActionSheet.TryGetValue(outAct, out var s) && s.TargetArea;
             var canUseTarget = target is not null && ActionManager.CanUseActionOnTarget(outAct, target.GameObject());
@@ -1038,7 +1106,7 @@ internal unsafe class AutoRotationController
             var castTime = ActionManager.GetAdjustedCastTime(ActionType.Action, outAct);
             bool orbwalking = cfg.OrbwalkerIntegration && OrbwalkerIPC.CanOrbwalk;
             if (TimeMoving.TotalMilliseconds > 0 && castTime > 0 && !orbwalking)
-                return false;
+                return Stop(false, "Waiting: moving and the action has a cast time", outAct, target);
 
             if (canUse && (inRange || areaTargeted))
             {
@@ -1053,10 +1121,18 @@ internal unsafe class AutoRotationController
                 else
                     _lockedST = false;
 
-                return true;
+                AutoRotationMonitor.Used(isHeal ? "ST heal" : "ST", outAct, targetId.GetObject(), ret, preset);
+                return Stop(true, ret ? "Used" : "Tried, but the game rejected it", outAct, targetId.GetObject());
             }
 
-            return false;
+            if (!AutoRotationMonitor.Active)
+                return false;
+
+            return Stop(false,
+                !(canUseSelf || canUseTarget || areaTargeted) ? "Action cannot be used on this target"
+                : !canUse ? "Waiting: outside the queue window"
+                : $"Out of range or line of sight (game check {acRangeCheck})",
+                outAct, target);
         }
 
         public static uint InvokeCombo(Preset preset, PresetStorage.PresetData attributes, ref uint originalAct, IGameObject? optionalTarget = null)
@@ -1099,6 +1175,24 @@ internal unsafe class AutoRotationController
             !Service.Configuration.IgnoredNPCs.ContainsKey(chara.BaseId) &&
             ((cfg.DPSSettings.OnlyAttackInCombat && chara.Struct()->InCombat) || !cfg.DPSSettings.OnlyAttackInCombat) &&
             IsInLineOfSight(chara);
+
+        /// For the Debug tab: the first reason <see cref="Query" /> rejects an enemy, or null
+        /// if it is a valid target. Keep in step with <see cref="Query" />.
+        internal static string? WhyNotATarget(IBattleChara chara)
+        {
+            var ignoreRange = InBossEncounter() && cfg.DPSSettings.IgnoreRangeInBoss;
+            if (chara.IsDead) return "Dead";
+            if (GetTargetCurrentHP(chara, true) <= 0) return "Pending HP is 0 (about to die)";
+            if (!chara.IsTargetable) return "Not targetable";
+            if (!chara.IsHostile()) return "Not hostile";
+            if (!IsInRange(chara, ignoreRange ? 50f : cfg.DPSSettings.MaxDistance)) return "Beyond max distance";
+            if (GetTargetHeightDifference(chara) > (ignoreRange ? 100f : cfg.DPSSettings.MaxDistance)) return "Height difference too large";
+            if (chara.IsInvincible) return "Invincible";
+            if (Service.Configuration.IgnoredNPCs.ContainsKey(chara.BaseId)) return "On the ignored NPC list";
+            if (cfg.DPSSettings.OnlyAttackInCombat && !chara.Struct()->InCombat) return "Not in combat (Only Attack in Combat)";
+            if (!IsInLineOfSight(chara)) return "Not in line of sight";
+            return null;
+        }
 
         public static IEnumerable<IBattleChara> BaseSelection
         {
@@ -1265,12 +1359,30 @@ internal unsafe class AutoRotationController
                             !TargetHasImmortality(x.BattleChara) &&
                             !StatusCache.HasStatusInCacheList(StatusCache.DoNotHealStatuses, x.BattleChara) &&
                             GetTargetHPPercent(x.BattleChara, cfg.HealerSettings.IncludeShields) <=
-                            (TargetHasExcog(x.BattleChara) ? cfg.HealerSettings.SingleTargetExcogHPP :
-                                TargetHasRegen(x.BattleChara) ? cfg.HealerSettings.SingleTargetRegenHPP :
-                                cfg.HealerSettings.SingleTargetHPP) &&
+                            SingleTargetThreshold(x.BattleChara) &&
                             IsInLineOfSight(x.BattleChara))
                 .Select(x => x.BattleChara)
                 .OrderBy(x => TargetHasTrueInvuln(x));
+        }
+
+        /// The HP% at or below which a party member is healed, which is lower if they have a regen or Excogitation.
+        internal static int SingleTargetThreshold(IBattleChara target) =>
+            TargetHasExcog(target) ? cfg.HealerSettings.SingleTargetExcogHPP :
+            TargetHasRegen(target) ? cfg.HealerSettings.SingleTargetRegenHPP :
+            cfg.HealerSettings.SingleTargetHPP;
+
+        /// For the Debug tab: the first reason <see cref="HealTargets" /> leaves a party member out,
+        /// or null if they are a heal target. Keep in step with <see cref="HealTargets" />.
+        internal static string? WhyNotAHealTarget(IBattleChara chara)
+        {
+            if (chara.IsDead) return "Dead";
+            if (!chara.IsTargetable) return "Not targetable";
+            if (GetTargetDistance(chara) > QueryRange) return "Out of range";
+            if (TargetHasImmortality(chara)) return "Has an immortality buff (Living Dead / Holmgang)";
+            if (StatusCache.HasStatusInCacheList(StatusCache.DoNotHealStatuses, chara)) return "Has a do-not-heal status";
+            if (GetTargetHPPercent(chara, cfg.HealerSettings.IncludeShields) > SingleTargetThreshold(chara)) return "Above the heal threshold";
+            if (!IsInLineOfSight(chara)) return "Not in line of sight";
+            return null;
         }
 
         internal static bool CanAoEHeal(uint outAct = 0)
