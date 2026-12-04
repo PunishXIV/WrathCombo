@@ -9,6 +9,7 @@ using ECommons.GameHelpers;
 using ECommons.Throttlers;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
+using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -64,10 +65,70 @@ internal sealed class ActionReplacer : IDisposable
         getActionHook = Svc.Hook.HookFromAddress<ActionManager.Delegates.GetAdjustedActionId>((nint)ActionManager.Addresses.GetAdjustedActionId.Value, GetAdjustedActionDetour);
         isActionReplaceableHook = Svc.Hook.HookFromAddress<IsActionReplaceableDelegate>(Service.Address.IsActionIdReplaceable, IsActionReplaceableDetour);
 
+        // Always on: the game only asks this when a slot is assigned, so it has to
+        // answer correctly even while action replacing is switched off.
+        isActionReplaceableHook.Enable();
+
         if (Service.Configuration.ActionChanging)
-        {
             getActionHook.Enable();
-            isActionReplaceableHook.Enable();
+
+        // Slots assigned before the hook existed were never asked.
+        Svc.Framework.RunOnFrameworkThread(RefreshHotbarSlots);
+    }
+
+    /// <summary>
+    ///     Makes the hotbar slots that are already assigned agree with
+    ///     <see cref="IsActionReplaceableDetour" />.
+    /// </summary>
+    /// <remarks>
+    ///     The game decides whether a slot's icon follows the adjusted action
+    ///     once, when the slot is assigned. A slot assigned while the hook was
+    ///     not active, or before a setting the hook reads was changed, keeps
+    ///     showing the wrong icon until it is assigned again.<br />
+    ///     Must be called on the framework thread.
+    /// </remarks>
+    public unsafe void RefreshHotbarSlots()
+    {
+        try
+        {
+            var module = RaptureHotbarModule.Instance();
+            if (module == null)
+                return;
+
+            foreach (ref var hotbar in module->Hotbars)
+                RefreshHotbar(ref hotbar);
+            RefreshHotbar(ref module->PetHotbar);
+            RefreshHotbar(ref module->PetCrossHotbar);
+        }
+        catch (Exception e)
+        {
+            e.Log();
+        }
+    }
+
+    private unsafe void RefreshHotbar(ref RaptureHotbarModule.Hotbar hotbar)
+    {
+        foreach (ref var slot in hotbar.Slots)
+        {
+            // Macros showing an action's icon count too, hence the apparent type
+            if (slot.CommandId == 0 ||
+                slot.OriginalApparentSlotType != RaptureHotbarModule.HotbarSlotType.Action)
+                continue;
+
+            var follow = IsActionReplaceableDetour(slot.OriginalApparentActionId);
+
+            if (follow && slot.ApparentActionMode == HotbarSlotApparentActionMode.None)
+            {
+                slot.ApparentActionMode = HotbarSlotApparentActionMode.AdjustedAction;
+            }
+            else if (!follow && slot.ApparentActionMode == HotbarSlotApparentActionMode.AdjustedAction)
+            {
+                // The game stops resolving the slot, so put the base icon back
+                slot.ApparentActionMode = HotbarSlotApparentActionMode.None;
+                slot.ApparentSlotType = slot.OriginalApparentSlotType;
+                slot.ApparentActionId = slot.OriginalApparentActionId;
+                slot.IsLoaded = true;
+            }
         }
     }
 

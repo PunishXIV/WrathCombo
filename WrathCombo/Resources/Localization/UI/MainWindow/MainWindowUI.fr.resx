@@ -238,7 +238,7 @@ Les actions d'origine restent ainsi libres pour un usage manuel, par exemple pen
     <value>Ces boutons servent à contrôler le plugin d'une manière ou d'une autre. Faites simplement glisser l'icône sur votre barre de raccourcis pour les utiliser.</value>
   </data>
   <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
-    <value>Ne pas remplacer les icônes par les actions du job (faites de nouveau glisser l'action sur la barre pour appliquer)</value>
+    <value>Ne pas remplacer les icônes par les actions du job</value>
   </data>
   <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
     <value>Masque toutes les actions renvoyées par les combos sur les actions personnalisées, pour n'afficher que ces icônes. C'est déconseillé si vous voulez voir sur votre barre de raccourcis les actions réellement utilisées par les combos ; ne l'activez que si c'est vraiment ce que vous voulez.</value>
@@ -546,7 +546,7 @@ C'est désormais le bouton à placer sur votre barre pour cette fonctionnalité,
   <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
     <value>Sur votre barre de raccourcis, un bouton de rotation affiche normalement l'icône de l'action que son combo utilisera ensuite, comme n'importe quel autre bouton de combo.
 
-« {0} » garde à la place l'icône de l'action personnalisée. La plupart des joueurs voudront la laisser désactivée pour voir ce qui arrive. Si vous la modifiez, faites de nouveau glisser le bouton sur votre barre pour que ce soit pris en compte.</value>
+« {0} » garde à la place l'icône de l'action personnalisée. La plupart des joueurs voudront la laisser désactivée pour voir ce qui arrive. Tout changement s'applique immédiatement.</value>
   </data>
   <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
     <value>Boutons utilitaires</value>

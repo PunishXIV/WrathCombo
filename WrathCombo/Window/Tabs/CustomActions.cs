@@ -127,7 +127,10 @@ namespace WrathCombo.Window.Tabs
                 if (Widgets.ToggleSwitchLabeled(
                         MainWindowUI.Checkbox_CustomActionsAlwaysShowIcon,
                         ref Service.Configuration.CustomActionSettings.AlwaysShowIcon))
+                {
                     Service.Configuration.Save();
+                    Service.ActionReplacer.RefreshHotbarSlots();
+                }
 
                 Widgets.HelpMarker(MainWindowUI.HelpText_CustomActionsAlwaysShowIcon);
             }

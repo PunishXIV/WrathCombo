@@ -238,7 +238,7 @@
     <value>這些按鈕用於以某種方式控制外掛程式。只要把圖示拖曳到快捷列上即可使用。</value>
   </data>
   <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
-    <value>不要以職業技能覆蓋圖示（需再次把技能拖曳到快捷列上才會生效）</value>
+    <value>不要以職業技能覆蓋圖示</value>
   </data>
   <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
     <value>這會隱藏自訂技能上所有連擊輸出的技能，只顯示這些圖示。如果你想在快捷列上看到連擊實際輸出的技能，不建議啟用，請只在確實需要時使用。</value>
@@ -546,7 +546,7 @@
   <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
     <value>快捷列上的循環按鈕通常會像其他連擊按鈕一樣，顯示連擊接下來要使用的技能圖示。
 
-「{0}」會改為一直顯示自訂技能本身的圖示。大多數人會想保持關閉，以便看到接下來是什麼。變更後需要把按鈕再次拖曳到快捷列上才會生效。</value>
+「{0}」會改為一直顯示自訂技能本身的圖示。大多數人會想保持關閉，以便看到接下來是什麼。變更後會立即生效。</value>
   </data>
   <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
     <value>實用按鈕</value>

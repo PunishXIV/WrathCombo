@@ -239,7 +239,7 @@
     <value>这些按钮用于以某种方式控制插件。只需把图标拖到热键栏上即可使用。</value>
   </data>
   <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
-    <value>不要用职业技能覆盖图标（需要再次把技能拖到热键栏上才会生效）</value>
+    <value>不要用职业技能覆盖图标</value>
   </data>
   <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
     <value>这会隐藏自定义技能上所有连击输出的技能，只显示这些图标。如果你想在热键栏上看到连击实际输出的技能，则不建议启用，只有在你确实需要时才使用。</value>
@@ -547,7 +547,7 @@
   <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
     <value>热键栏上的循环按钮通常会像其他连击按钮一样，显示连击接下来要使用的技能图标。
 
-“{0}”会改为一直显示自定义技能本身的图标。大多数人会想保持关闭，以便看到接下来是什么。修改后需要把按钮再次拖到热键栏上才会生效。</value>
+“{0}”会改为一直显示自定义技能本身的图标。大多数人会想保持关闭，以便看到接下来是什么。修改后会立即生效。</value>
   </data>
   <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
     <value>实用按钮</value>

@@ -194,7 +194,7 @@
     <value>プラグインを操作するためのボタンです。アイコンをホットバーにドラッグするだけで使えます。</value>
   </data>
   <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
-    <value>アイコンをジョブアクションで上書きしない（反映するにはアクションをもう一度ホットバーへドラッグしてください）</value>
+    <value>アイコンをジョブアクションで上書きしない</value>
   </data>
   <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
     <value>カスタムアクション上のコンボ出力アクションの表示をすべて隠し、これらのアイコンだけを表示します。ホットバー上でコンボが実際に出力しているアクションを確認したい場合はおすすめしません。必要だと感じる場合にのみ使用してください。</value>
@@ -502,7 +502,7 @@ Xで制御を解除すると、操作できるようになります。</value>
   <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
     <value>ホットバー上のローテーションボタンは、通常のコンボボタンと同じように、コンボが次に使うアクションのアイコンを表示します。
 
-「{0}」をオンにすると、代わりにカスタムアクション自体のアイコンを表示し続けます。次に何が来るか見えるよう、通常はオフのままがおすすめです。変更した場合は、ボタンをもう一度ホットバーへドラッグすると反映されます。</value>
+「{0}」をオンにすると、代わりにカスタムアクション自体のアイコンを表示し続けます。次に何が来るか見えるよう、通常はオフのままがおすすめです。変更はすぐに反映されます。</value>
   </data>
   <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
     <value>ユーティリティボタン</value>

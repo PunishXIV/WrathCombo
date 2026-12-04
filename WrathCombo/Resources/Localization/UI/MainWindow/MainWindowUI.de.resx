@@ -238,7 +238,7 @@ So bleiben die ursprünglichen Aktionen für die manuelle Nutzung frei, zum Beis
     <value>Diese Tasten steuern das Plugin auf die eine oder andere Weise. Ziehe einfach das Symbol auf deine Hotbar, um sie zu benutzen.</value>
   </data>
   <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
-    <value>Symbole nicht durch Jobaktionen ersetzen (Aktion erneut auf die Hotbar ziehen, damit es wirkt)</value>
+    <value>Symbole nicht durch Jobaktionen ersetzen</value>
   </data>
   <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
     <value>Blendet alle Kombo-Ausgaben auf eigenen Aktionen aus, sodass nur noch diese Symbole angezeigt werden. Nicht empfohlen, wenn du auf deiner Hotbar sehen möchtest, welche Aktionen die Kombos tatsächlich ausgeben; nutze es nur, wenn du das wirklich willst.</value>
@@ -546,7 +546,7 @@ Das ist jetzt die Taste, die du für diese Funktion auf deine Hotbar legst, und 
   <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
     <value>Auf deiner Hotbar zeigt eine Rotationstaste normalerweise das Symbol der Aktion, die ihre Kombo als Nächstes einsetzt, genau wie jede andere Kombotaste.
 
-„{0}“ zeigt stattdessen weiter das Symbol der eigenen Aktion. Die meisten möchten das ausgeschaltet lassen, um zu sehen, was als Nächstes kommt. Wenn du es änderst, ziehe die Taste erneut auf deine Hotbar, damit es wirkt.</value>
+„{0}“ zeigt stattdessen weiter das Symbol der eigenen Aktion. Die meisten möchten das ausgeschaltet lassen, um zu sehen, was als Nächstes kommt. Änderungen wirken sofort.</value>
   </data>
   <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
     <value>Hilfstasten</value>

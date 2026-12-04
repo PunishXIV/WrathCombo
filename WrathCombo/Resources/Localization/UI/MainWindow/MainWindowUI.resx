@@ -239,7 +239,7 @@ This frees up the actions for manual use, for example, for downtime where you on
     <value>These are buttons which serve to control the plugin in some way. Just drag the icon to your hotbar to use them.</value>
   </data>
   <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
-    <value>Don't Override Icons with Job Actions (drag action to hotbar again to take effect)</value>
+    <value>Don't Override Icons with Job Actions</value>
   </data>
   <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
     <value>This will hide all combo outputs on custom actions, leaving only these icons showing. This is not advised if you wish to see the real actions being output by the combos on your hotbar, and should only be used if you feel it's something you want.</value>
@@ -547,7 +547,7 @@ That's now the button to put on your hotbar for this feature, and for every othe
   <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
     <value>On your hotbar, a Rotation Button normally shows the icon of the action its combo will use next, just like any other combo button.
 
-"{0}" keeps the custom action's own icon showing instead. Most people will want this off so they can see what's coming. If you change it, drag the button onto your hotbar again for it to take effect.</value>
+"{0}" keeps the custom action's own icon showing instead. Most people will want this off so they can see what's coming. Changing it takes effect straight away.</value>
   </data>
   <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
     <value>Utility Buttons</value>

@@ -142,7 +142,7 @@ namespace WrathCombo.Resources.Localization.UI.MainWindow {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Don&apos;t Override Icons with Job Actions (drag action to hotbar again to take effect).
+        ///   Looks up a localized string similar to Don&apos;t Override Icons with Job Actions.
         /// </summary>
         internal static string Checkbox_CustomActionsAlwaysShowIcon {
             get {

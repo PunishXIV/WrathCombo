@@ -230,7 +230,7 @@
     <value>플러그인을 조작하는 데 쓰는 버튼입니다. 아이콘을 단축바로 끌어다 놓기만 하면 사용할 수 있습니다.</value>
   </data>
   <data name="Checkbox_CustomActionsAlwaysShowIcon" xml:space="preserve">
-    <value>아이콘을 직업 기술로 덮어쓰지 않기 (적용하려면 기술을 단축바로 다시 끌어다 놓으세요)</value>
+    <value>아이콘을 직업 기술로 덮어쓰지 않기</value>
   </data>
   <data name="HelpText_CustomActionsAlwaysShowIcon" xml:space="preserve">
     <value>사용자 지정 기술에서 콤보가 출력하는 기술을 모두 숨기고 이 아이콘만 표시합니다. 단축바에서 콤보가 실제로 출력하는 기술을 보고 싶다면 권장하지 않으며, 꼭 필요하다고 느낄 때만 사용하세요.</value>
@@ -538,7 +538,7 @@ X를 눌러 제어권을 회수하세요.</value>
   <data name="Tutorial_CA_Icons_Body" xml:space="preserve">
     <value>단축바의 순환 버튼은 보통 다른 콤보 버튼처럼 콤보가 다음에 사용할 기술의 아이콘을 표시합니다.
 
-"{0}"를 켜면 대신 사용자 지정 기술 자체의 아이콘을 계속 표시합니다. 다음에 무엇이 나올지 볼 수 있도록 대부분은 꺼 두는 것이 좋습니다. 바꾼 경우에는 버튼을 단축바로 다시 끌어다 놓아야 적용됩니다.</value>
+"{0}"를 켜면 대신 사용자 지정 기술 자체의 아이콘을 계속 표시합니다. 다음에 무엇이 나올지 볼 수 있도록 대부분은 꺼 두는 것이 좋습니다. 변경하면 바로 적용됩니다.</value>
   </data>
   <data name="Tutorial_CA_Utility_Title" xml:space="preserve">
     <value>유틸리티 버튼</value>
